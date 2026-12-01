@@ -127,10 +127,10 @@ def division_page(d):
   <div class="dvfs">{feats}</div>
 </div></section>
 
-<section class="sec wash2"><div class="wrap">
+{(f'''<section class="sec wash2"><div class="wrap">
   <div class="sh rv"><h2>{d.get('scenes_title','应用场景')[:2]}<em>{d.get('scenes_title','应用场景')[2:]}</em></h2><p>不确定是否适用？把您的应用场景告诉我们，工程师会给出建议。</p></div>
   <div class="dvscenes rv">{scenes}</div>
-</div></section>
+</div></section>''') if d['scenes'] else ''}
 
 {FTS_EXTRA if d.get('extra') == 'fts' else ''}
 {cases_html(d)}
@@ -166,7 +166,7 @@ def products_page():
 <ul>{lis}</ul><a class="go" href="{d['file']}">查看全部产品{ARW}</a></div></div></div>'''
     rows = ""
     for d in DIVS:
-        rows += f'''<a class="dvrow rv" href="{d['file']}"><span class="num">{d['no']}</span><b>{d['cat']}</b><em>{d['tag']}</em><i>{'、'.join(d['scenes'][:4])}</i>{ARW}</a>'''
+        rows += f'''<a class="dvrow rv" href="{d['file']}"><span class="num">{d['no']}</span><b>{d['cat']}</b><em>{d['tag']}</em><i>{'、'.join(d['scenes'][:4]) or d['tag']}</i>{ARW}</a>'''
     html = head(
         "产品中心 | 收油净化装备 · 滤芯 · 烧结毡 · 金属纤维纱线 · 耐高温织物 — 强纶新材",
         "强纶新材产品中心：净化事业部（收油系统）、机加工事业部（滤芯、滤片）、滤材事业部（金属纤维、烧结毡）、纱线事业部（金属纤维纱线）、热动事业部（耐高温金属纤维织物）。",

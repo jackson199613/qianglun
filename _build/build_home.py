@@ -8,28 +8,24 @@ from news_data import NEWS
 
 ARW = '<svg class="i"><use href="#i-arrow"/></svg>'
 
+# 2026.12.01 甲方：服务行业与 7 个行业入口一一对应——每个行业只归入一个入口，入口卡片的「应用场景」即该组行业
 INDS = [
-    ("a-filtration.html", "img/fts-site-huayou.webp", "过滤分离", "化纤与聚酯薄膜 · 石油化工 · 有色冶金 · 新能源 · 环保 · 高温烟气",
+    ("a-filtration.html", "img/fts-site-huayou.webp", "过滤分离",
+     ["化纤与聚酯薄膜", "石油化工", "化工", "有色冶金", "新能源", "环保", "油脂", "高温过滤"],
      "熔体、料液与烟气的精密过滤，以及萃取料液的除油与油份回收。", "叶片滤片 · 烧结滤芯 · 烧结毡 · 收油系统"),
-    ("a-glass.html", "img/yarn-glassbelt.webp", "玻璃深加工", "玻璃制造 · 汽车玻璃 · 高温设备",
+    ("a-glass.html", "img/yarn-glassbelt.webp", "玻璃深加工", ["玻璃制造"],
      "高温成型与输送时保护玻璃表面，不划伤、不留痕。", "金属纤维织带 · 编织套管 · 金属纤维布"),
-    ("a-emi.html", "img/yarn-cloth.webp", "电磁屏蔽与防静电", "防静电织造 · 精密电子 · 电子通讯 · 电线电缆",
+    ("a-emi.html", "img/yarn-cloth.webp", "电磁屏蔽与防静电", ["防静电织造", "精密电子", "电子通讯", "电线电缆", "半导体封装"],
      "释放静电、屏蔽电磁干扰，耐水洗、效果持久。", "金属纤维纱 · 混纺纱 · 缝纫用线"),
-    ("a-aero.html", "img/jlw-felt.webp", "航空航天与特种材料", "航空航天 · 船舶 · 燃气轮机",
-     "强纶金属纤维材料已应用于航空航天领域，满足耐温、减震与可靠性要求。", "金属纤维毡制品 · 金属纤维烧结毡"),
-    ("a-auto.html", "img/yarn-carseat.webp", "汽车", "汽车工业 · 汽车玻璃",
+    ("a-aero.html", "img/jlw-felt.webp", "航空航天与特种材料", ["航空航天", "船舶", "燃气轮机", "核动力"],
+     "强纶自研金属纤维毡制品已应用于航空航天领域；金属纤维烧结毡可用于飞机、舰船燃油过滤与液压系统过滤。", "金属纤维毡制品 · 金属纤维烧结毡"),
+    ("a-auto.html", "img/yarn-carseat.webp", "汽车", ["汽车工业"],
      "导电、发热、耐弯折的金属纤维线材，以及耐高温的玻璃成型包覆材料。", "强纶金属纤维线 · 耐高温套管"),
-    ("a-textile.html", "img/yarn-wearable.webp", "功能纺织与智能穿戴", "智能穿戴 · 柔性信号传输 · 特种防护 · 特种服饰",
+    ("a-textile.html", "img/yarn-wearable.webp", "功能纺织与智能穿戴", ["智能穿戴", "柔性信号传输", "特种防护"],
      "导电、发热又柔软耐弯折，能直接织进、缝进衣物。", "强纶金属纤维线 · 包胶线 · 导电纱"),
-    ("a-other.html", "img/other-network.webp", "其他应用", "您的行业，也许就是下一个",
-     "金属纤维理论上可以用在各行各业。您的行业不在上面？欢迎带着需求来，和我们一起找到新的可能。", "金属纤维 · 烧结毡 · 纱线与织物，按需开发"),
+    ("a-other.html", "img/other-network.webp", "其他应用", ["包装印刷", "更多行业"],
+     "您的行业不在上面？欢迎带着需求来，和我们一起找到新的可能。", "金属纤维 · 烧结毡 · 纱线与织物，按需开发"),
 ]
-
-# 2026.12.01 甲方6.0：按各事业部简介列全服务行业（只列行业名，不写具体用途）
-INDUSTRIES = ["化纤与聚酯薄膜", "石油化工", "化工", "有色冶金", "新能源", "环保", "油脂", "玻璃制造",
-              "汽车工业", "精密电子", "电子通讯", "电线电缆", "半导体封装", "包装印刷", "高温过滤",
-              "防静电织造", "柔性信号传输", "特种防护", "智能穿戴", "航空航天", "船舶", "燃气轮机", "核动力"]
-ALL_INDS = "".join(f"<i>{x}</i>" for x in INDUSTRIES)
 
 FAQ = [
     ("强纶主要做哪些产品？", "强纶专注金属纤维及其制品，产品覆盖五大类：收油系统等净化装备、滤芯与滤片、金属纤维与烧结毡、金属纤维纱线，以及耐高温金属纤维织物。"),
@@ -51,13 +47,14 @@ def news_cards():
 
 
 def inds_html():
-    tabs = "".join(f'<a href="{u}">{t}</a>' for u, _, t, *_ in INDS)
+    tabs = "".join(f'<a href="{u}" data-i="{i}"><b>{t}</b><span>{" · ".join(inds)}</span></a>' for i, (u, _, t, inds, *_) in enumerate(INDS))
     pans = ""
-    for i, (u, im, t, sc, val, rec) in enumerate(INDS):
+    for i, (u, im, t, inds, val, rec) in enumerate(INDS):
+        sc = " · ".join(inds)
         pans += f'''<div class="pan2{' on' if i == 0 else ''}" tabindex="0" data-go="{u}"><i class="bg" style="background-image:url('{im}')"></i>
 <div class="vt"><b>{i+1:02d}</b>{t}</div>
 <div class="full"><div class="n">{i+1:02d} / {len(INDS):02d}</div><h3>{t}</h3>
-{(f'<p class="lead2">{sc}</p><p>{val}</p>' if u == 'a-other.html' else f'<p><b>应用场景</b>{sc}</p><p>{val}</p><p><b>推荐产品</b>{rec}</p>')}
+{(f'<p><b>应用场景</b>{sc}</p><p>{val}</p>' if u == 'a-other.html' else f'<p><b>应用场景</b>{sc}</p><p>{val}</p><p><b>推荐产品</b>{rec}</p>')}
 <a class="go" href="{u}">{'探索更多可能' if u == 'a-other.html' else f'查看{t}方案'}{ARW}</a></div></div>'''
     return tabs, pans
 
@@ -154,8 +151,7 @@ html = head(
   <div class="wrap">
     <div class="head rv"><div><span class="eb">INDUSTRY · 按行业找产品</span><h2 class="t">您在哪个行业？<br><em>从这里直接找到适合的产品</em></h2>
       <p class="lead2">选择您所在的行业，查看应用场景与推荐产品；点击进入行业方案页。</p></div></div>
-    <div class="ind-all rv"><span>服务行业</span>{ALL_INDS}</div>
-    <div class="ind-tabs rv">{tabs}</div>
+    <div class="ind-grid rv">{tabs.replace('data-i="0">', 'data-i="0" class="on">', 1)}</div>
     <div class="acc2 rv" id="acc">{pans}</div>
   </div>
 </section>
@@ -297,11 +293,15 @@ html = head(
   /* 行业入口：悬停展开，点击进入 */
   var pans=[].slice.call(document.querySelectorAll('#acc .pan2'));
   pans.forEach(function(p){
-    function act(){pans.forEach(function(x){x.classList.toggle('on',x===p)})}
+    function act(){pans.forEach(function(x){x.classList.toggle('on',x===p)});var k=pans.indexOf(p);[].slice.call(document.querySelectorAll('.ind-grid a')).forEach(function(a,j){a.classList.toggle('on',j===k)})}
     p.addEventListener('mouseenter',function(){if(innerWidth>980)act()});
     p.addEventListener('focus',act);
     p.addEventListener('click',function(e){if(e.target.closest('a'))return;if(p.classList.contains('on'))location.href=p.getAttribute('data-go');else act()});
     p.addEventListener('keydown',function(e){if(e.key==='Enter'){p.classList.contains('on')?location.href=p.getAttribute('data-go'):act()}});
+  });
+  /* 服务行业分组：悬停即展开对应行业卡片，点击进入行业方案 */
+  [].slice.call(document.querySelectorAll('.ind-grid a')).forEach(function(a){
+    a.addEventListener('mouseenter',function(){var i=+a.getAttribute('data-i');pans.forEach(function(x,k){x.classList.toggle('on',k===i)});[].slice.call(document.querySelectorAll('.ind-grid a')).forEach(function(b){b.classList.toggle('on',b===a)})});
   });
 })();
 </script>''')

@@ -259,3 +259,10 @@ html.qi-lock,html.qi-lock body{overflow:hidden}
 .ind-all{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;margin:-4px 0 22px;padding:16px 18px;border-radius:14px;background:var(--gold-soft,#fbf6e9);border:1px solid var(--line)}
 .ind-all span{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:.06em;margin-right:6px}
 .ind-all i{font-style:normal;font-size:13.5px;color:var(--graphite);padding:4px 11px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+/* 2026.12.01 服务行业按 7 个入口分组，与下方行业卡片一一对应 */
+.ind-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.ind-grid a{display:block;padding:13px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);transition:all .2s}
+.ind-grid a b{display:block;font-size:15px;color:var(--ink);margin-bottom:4px}
+.ind-grid a span{display:block;font-size:12.5px;line-height:1.6;color:var(--graphite)}
+.ind-grid a:hover,.ind-grid a.on{background:var(--gold-soft,#fbf6e9);border-color:var(--gold)}
+@media(max-width:980px){.ind-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
