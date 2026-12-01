@@ -23,10 +23,10 @@ def check(files):
         errs=list(p.err)+[f'未闭合 <{t}>(第{n}行)' for t,n in p.st]
         # 图片存在
         for m in re.findall(r'<img[^>]+src="([^"]+)"', s):
-            if not m.startswith(('http','data:')) and not os.path.exists(os.path.join(ROOT,m)):
+            if not m.startswith(('http','data:')) and not os.path.exists(os.path.join(ROOT,m.split('?')[0])):
                 errs.append(f'图片不存在: {m}')
         for m in re.findall(r"url\('([^']+)'\)", s):
-            if not m.startswith(('http','data:')) and not os.path.exists(os.path.join(ROOT,m)):
+            if not m.startswith(('http','data:')) and not os.path.exists(os.path.join(ROOT,m.split('?')[0])):
                 errs.append(f'背景图不存在: {m}')
         # 内链存在
         for m in set(re.findall(r'href="([^"#?][^"]*?\.html)(?:[#?][^"]*)?"', s)):

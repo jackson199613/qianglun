@@ -48,7 +48,7 @@ w('about.html', head(
     <article class="card rv"><span class="n">01</span><h3>金属纤维</h3><p>复合拉拔制备的微米级纤维，不锈钢、镍、钛、铁铬铝、铜等多种材质。</p></article>
     <article class="card rv d1"><span class="n">02</span><h3>纱线与织物</h3><p>导电纱、缝纫线、金属纤维线、编织带、套管与机织布，可纺可织。</p></article>
     <article class="card rv d2"><span class="n">03</span><h3>烧结滤材</h3><p>多层梯度孔结构高温烧结，耐温、耐腐蚀、可清洗再生。</p></article>
-    <article class="card rv d3"><span class="n">04</span><h3>元件与设备</h3><p>熔体 / 水 / 除尘滤芯、滤盘，直至收油系统等成套净化装备。</p></article>
+    <article class="card rv d3"><span class="n">04</span><h3>元件与设备</h3><p>熔体 / 水 / 除尘滤芯、滤片，直至收油系统等成套净化装备。</p></article>
   </div>
 </div></section>"""
  + film_block("二十余年，<em>一根纤维</em>的来路", "宣传片完整记录了公司从金属复合丝拉拔、压制烧结到纺纱编织的全链条，以及净化成套装备在湿法冶金现场的实际应用。") + vr_block("img/plant-02.webp", "线上走一遍厂区与研究院", "VR 全景支持在电脑与手机上自由漫游车间、实验室与成品区，不便到场时也能先看清生产现场。")

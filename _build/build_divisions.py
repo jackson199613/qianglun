@@ -160,7 +160,7 @@ def products_page():
         rows += f'''<a class="dvrow rv" href="{d['file']}"><span class="num">{d['no']}</span><b>{d['cat']}</b><em>{d['tag']}</em><i>{'、'.join(d['scenes'][:4])}</i>{ARW}</a>'''
     html = head(
         "产品中心 | 收油净化装备 · 滤芯 · 烧结毡 · 金属纤维纱线 · 耐高温织物 — 强纶新材",
-        "强纶新材产品中心：净化事业部（收油系统）、机加工事业部（滤芯、滤盘）、滤材事业部（金属纤维、烧结毡）、纱线事业部（金属纤维纱线）、热动事业部（耐高温金属纤维织物）。",
+        "强纶新材产品中心：净化事业部（收油系统）、机加工事业部（滤芯、滤片）、滤材事业部（金属纤维、烧结毡）、纱线事业部（金属纤维纱线）、热动事业部（耐高温金属纤维织物）。",
         "强纶产品中心,金属纤维制品,收油系统,金属滤芯,烧结毡,金属纤维线,耐高温套管",
         "products.html", extra_css='<link rel="stylesheet" href="home.css">', og_img="img/hero-jl-cart.webp"
     ) + header("products.html") + crumb([("产品中心", None)]) + page_hero(

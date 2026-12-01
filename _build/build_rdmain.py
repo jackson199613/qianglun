@@ -13,7 +13,7 @@ ARW = '<svg class="i"><use href="#i-arrow"/></svg>'
 TECH = [
     ("01", "超细金属纤维制备", "img/pc-yarn-fiber.webp", "自主研发集束拉拔工艺，把金属拉成微米级纤维：细而均匀，比表面积大，是全部产品的起点。", "p-yarn.html", "金属纤维与纱线"),
     ("02", "金属纤维烧结成型", "img/pc-media-felt.webp", "金属纤维无纺铺制、叠层与真空烧结，形成梯度孔结构，兼顾过滤精度与纳污量。", "p-felt.html", "金属纤维烧结毡"),
-    ("03", "过滤元器件与净化装备", "img/pc-purify-tank.webp", "从滤芯、滤盘到收油系统，把滤材做成能装上设备的产品与成套装备。", "p-equipment.html", "收油净化装备 · 滤芯"),
+    ("03", "过滤元器件与净化装备", "img/pc-purify-tank.webp", "从滤芯、滤片到收油系统，把滤材做成能装上设备的产品与成套装备。", "p-equipment.html", "收油净化装备 · 滤芯"),
     ("04", "导电与发热应用", "img/pc-yarn-coat.webp", "利用金属纤维导电、耐温、柔软可织的特性，开发导电线、包胶线与功能织物。", "p-yarn.html", "纱线 · 耐高温金属纤维制品"),
 ]
 tech = "".join(f'''<a class="tpl rv" href="{u}"><div class="im"><img loading="lazy" src="{im}" alt="{t}"></div>
@@ -54,7 +54,7 @@ html = head(
       <ul class="pts">
         <li>设流体净化、氢能源、金属橡胶、电化学、金属学、多孔介质燃烧 6 个研究室</li>
         <li>省级新型研发机构、省级企业技术中心、省级博士后创新实践基地</li>
-        <li>研究成果服务化纤、石化、新能源与航空航天等领域</li>
+        <li>研究成果服务化纤、石油化工、冶金、新能源、环保、玻璃制造、汽车、电子通讯与航空航天等行业</li>
       </ul>
       <div class="btns"><a class="pill pill-gold" href="lab.html">研发中心与实验室{ARW}</a><a class="pill pill-line" href="testing.html">检测能力</a></div>
     </div>

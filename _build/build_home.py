@@ -10,7 +10,7 @@ ARW = '<svg class="i"><use href="#i-arrow"/></svg>'
 
 INDS = [
     ("a-filtration.html", "img/fts-site-huayou.webp", "过滤分离", "化纤熔体 · 石油化工 · 高温烟气 · 湿法冶金",
-     "熔体、料液与烟气的精密过滤，以及萃取料液的除油与油份回收。", "叶片滤盘 · 烧结滤芯 · 烧结毡 · 收油系统"),
+     "熔体、料液与烟气的精密过滤，以及萃取料液的除油与油份回收。", "叶片滤片 · 烧结滤芯 · 烧结毡 · 收油系统"),
     ("a-glass.html", "img/yarn-glassbelt.webp", "玻璃深加工", "钢化炉辊道 · 热弯成型 · 夹具与吸盘包覆",
      "高温成型与输送时保护玻璃表面，不划伤、不留痕。", "金属纤维织带 · 编织套管 · 金属纤维布"),
     ("a-emi.html", "img/yarn-cloth.webp", "电磁屏蔽与防静电", "防静电工作服 · 屏蔽面料 · 设备接地",
@@ -26,7 +26,7 @@ INDS = [
 ]
 
 FAQ = [
-    ("强纶主要做哪些产品？", "强纶专注金属纤维及其制品，产品覆盖五大类：收油系统等净化装备、滤芯与滤盘、金属纤维与烧结毡、金属纤维纱线，以及耐高温金属纤维织物。"),
+    ("强纶主要做哪些产品？", "强纶专注金属纤维及其制品，产品覆盖五大类：收油系统等净化装备、滤芯与滤片、金属纤维与烧结毡、金属纤维纱线，以及耐高温金属纤维织物。"),
     ("烧结毡和滤布怎么选？", "高温、高粘度或有腐蚀性的场合选金属纤维烧结毡：耐温耐腐蚀、可清洗再生；常温、要求不高的场合可用滤布。"),
     ("金属纤维滤芯能清洗再用吗？", "可以。金属纤维滤材耐高温、耐腐蚀，可反复清洗再生，使用寿命长。"),
     ("强纶收油系统适合什么场合？", "适合镍钴湿法冶金、化工萃取等溶液的预除油：纯物理分离不加药剂，分离出的油可回收复用。"),
@@ -104,8 +104,8 @@ cats = "".join(f"<option>{d['name']} · {d['tag']}</option>" for d in DIVS)
 
 html = head(
     "福建强纶新材料股份有限公司 | 金属纤维制品领跑者",
-    "福建强纶新材料股份有限公司（证券代码 872336）创立于2002年，专注金属纤维及其制品、过滤成套装备，产品涵盖净化装备、滤芯、烧结毡、纱线与耐高温织物，用于过滤分离、玻璃深加工、电磁屏蔽、汽车、智能穿戴与航空航天等领域。",
-    "金属纤维,金属纤维制品,收油系统,烧结滤芯,叶片滤盘,金属纤维烧结毡,金属纤维线,耐高温套管,强纶新材",
+    "福建强纶新材料股份有限公司（证券代码 872336）创立于2002年，专注金属纤维及其制品、过滤成套装备，产品涵盖净化装备、滤芯、烧结毡、纱线与耐高温织物，服务化纤与薄膜、石油化工、冶金、新能源、环保、玻璃制造、汽车、电子通讯、智能穿戴与航空航天等行业。",
+    "金属纤维,金属纤维制品,收油系统,烧结滤芯,叶片滤片,金属纤维烧结毡,金属纤维线,耐高温套管,强纶新材",
     "", extra_css='<link rel="stylesheet" href="home.css">', schema=schema, og_img="img/campus-gate-bright.webp"
 ) + INTRO + header("index.html") + f"""
 <main id="top" class="hm">
@@ -115,7 +115,7 @@ html = head(
     <div>
       <div class="kick">Leading Metal Fiber Products · Since 2002</div>
       <h1><em>金属纤维制品</em><br>领跑者</h1>
-      <p class="lead">二十余年专注金属纤维及其制品。从一根金属纤维，到烧结毡、滤芯滤盘、纱线织物与成套净化装备，服务过滤分离、玻璃深加工、新能源与航空航天等领域。</p>
+      <p class="lead">二十余年专注金属纤维及其制品。从一根金属纤维，到烧结毡、滤芯滤片、金属纤维纱/线与成套净化装备，服务化纤与薄膜、石油化工、冶金、新能源、环保、玻璃制造、汽车、电子通讯与航空航天等行业。</p>
       <div class="ctas">
         <a class="pill pill-gold" href="#industry">按行业找产品{ARW}</a>
         <a class="pill pill-line" href="products.html">产品中心</a>
@@ -129,9 +129,9 @@ html = head(
       </div>
     </div>
     <div class="mosaic">
-      <figure><img src="img/pc-media-felt-tall.webp" alt="金属纤维烧结毡"><figcaption>金属纤维烧结毡</figcaption></figure>
+      <figure><img src="img/home-felt-v5.webp" alt="金属纤维烧结毡"><figcaption>金属纤维烧结毡</figcaption></figure>
       <figure><img src="img/pc-mach-fluid-sq.webp" alt="金属滤芯"><figcaption>金属滤芯</figcaption></figure>
-      <figure><img src="img/pc-yarn-spun-sq.webp" alt="金属纤维纱线"><figcaption>金属纤维纱线</figcaption></figure>
+      <figure><img src="img/pc-yarn-spun-sq.webp" alt="金属纤维纱/线"><figcaption>金属纤维纱/线</figcaption></figure>
     </div>
   </div>
 </section>
@@ -202,7 +202,7 @@ html = head(
       <ul class="pts">
         <li>国家级专精特新“小巨人”企业、国家高新技术企业</li>
         <li>产品涵盖收油净化装备、滤芯、烧结毡、金属纤维纱线与耐高温织物</li>
-        <li>产品服务化纤、石化、玻璃、新能源、汽车与航空航天等领域</li>
+        <li>产品服务化纤与聚酯薄膜、石油化工、有色冶金、新能源、环保、玻璃制造、汽车、精密电子与电子通讯、电线电缆、半导体封装、包装印刷、航空航天与船舶、燃气轮机、特种防护与智能穿戴等行业</li>
       </ul>
       <div class="btns"><a class="pill pill-gold" href="about.html">企业简介{ARW}</a><a class="pill pill-line" href="history.html">发展历程</a><a class="pill pill-line" href="#film">观看宣传片</a></div>
     </div>
