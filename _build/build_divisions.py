@@ -14,6 +14,15 @@ from contacts import BY_KEY, dept_block
 ARW = '<svg class="i"><use href="#i-arrow"/></svg>'
 
 
+# 2026.12.01 甲方7.0：关键词以性能特点为主（潜在用户会搜的词）
+KW = {
+    "purify": ["除油", "油水分离", "聚结除油", "不加药剂", "油份回收", "萃取料液除油"],
+    "machining": ["金属滤芯", "耐高温", "耐腐蚀", "可清洗再生", "过滤精度", "非标定制"],
+    "media": ["金属纤维烧结毡", "耐高温", "耐腐蚀", "高孔隙率", "纳污量大", "可清洗再生", "过滤精度"],
+    "yarn": ["不锈钢纤维", "导电纱", "导电", "防静电", "电磁屏蔽", "耐高温", "耐水洗", "柔软耐弯折"],
+    "thermo": ["耐高温", "耐腐蚀", "耐磨损", "抗静电", "柔软不掉毛", "耐高温套管", "玻璃钢化"],
+}
+
 def divbar(cur):
     return '<nav class="pillbar dvbar" aria-label="产品类别">' + "".join(
         f'<a class="pb {"on" if d["file"] == cur else ""}" href="{d["file"]}">{d["cat"]}</a>' for d in DIVS) + "</nav>"
@@ -95,7 +104,7 @@ def division_page(d):
     html = head(
         f"{d['cat']} | {'、'.join(p['name'] for p in d['products'][:4])} — 强纶新材",
         f"强纶新材{d['cat']}（{d['name']}）：{d['what']}主要产品：{'、'.join(p['name'] for p in d['products'])}。",
-        ",".join([d["name"]] + [p["name"] for p in d["products"]] + ["强纶新材"]),
+        ",".join([p["name"] for p in d["products"]] + KW.get(d["key"], []) + ["强纶新材"]),
         d["file"], extra_css='<link rel="stylesheet" href="home.css">', schema=schema + '</script><script type="application/ld+json">' + faq_schema, og_img=d["cover"]
     ) + header(d["file"]) + crumb([("产品中心", "products.html"), (d["name"], None)]) + f'''
 <main>

@@ -70,20 +70,18 @@ w('patents.html', head(
  + ENDCTA + footer())
 
 # ════════ 产学研合作
-COOP = [  # 2026.11.23 客户要求：知名院校在前，闽江学院排在龙岩学院前
- ("福厦泉国家自主创新示范区先进核反应堆用关键材料研制与应用协同创新平台","厦门大学"),
- ("《新型一体化催化电极的制备及其电解槽研发与产业化》","同济大学、闽西职业技术学院"),
- ("广龙联合金属橡胶研发中心","广东粤港澳大湾区黄埔材料研究院"),
+COOP = [  # 2026.12.01 甲方7.0：只列合作机构与合作形式，不公开具体课题（避免暴露研发方向）；知名院校在前，闽江学院在龙岩学院前
+ ("协同创新平台","厦门大学"),
+ ("联合研发","同济大学、闽西职业技术学院"),
+ ("联合研发中心","广东粤港澳大湾区黄埔材料研究院"),
  ("颗粒与筛网联合实验","中机研标准技术研究院（北京）有限公司"),
- ("三元锂电池镍再生工作液深度脱油技术研究","安徽理工大学"),
- ("校企产学研合作框架协议","厦门理工学院"),
- ("行星减速器用铁基粉末冶金传动齿轮高可靠性技术研究及测试体系开发","厦门理工学院"),
- ("共建孵化器合作","集美大学产业技术研究院、龙岩拓鼎科技有限公司"),
- ("超细金属纤维基聚合物电磁屏蔽复合材料的研发与应用","闽江学院、内蒙古工业大学"),
- ("钨丝拉拔工艺技术研发","龙岩学院化学与材料学院"),
- ("共建「研究生专业实践基地」","龙岩学院"),
+ ("联合研发","安徽理工大学"),
+ ("校企产学研合作框架协议 · 联合研发","厦门理工学院"),
+ ("共建孵化器","集美大学产业技术研究院"),
+ ("联合研发","闽江学院、内蒙古工业大学"),
+ ("联合研发 · 共建研究生专业实践基地","龙岩学院"),
 ]
-coop_rows = "".join(f'<div class="row-i"><span class="dt">产学研</span><div><h4>{t}</h4><p>合作机构：{o}</p></div></div>' for t, o in COOP)
+coop_rows = "".join(f'<div class="row-i"><span class="dt">产学研</span><div><h4>{o}</h4><p>合作形式：{t}</p></div></div>' for t, o in COOP)
 
 w('coop.html', head(
     "产学研合作 | 厦门大学 · 同济大学 · 闽江学院 — 强纶新材",
@@ -94,10 +92,10 @@ w('coop.html', head(
  + crumb([("科研创新", "rd.html"), ("产学研合作", None)])
  + page_hero("06", "COOPERATION", "产学研合作",
              "把高校的理论，<em>放进车间验证</em>",
-             "公司与多所高校及科研院所保持长期合作：既有联合攻关的具体课题，也有共建平台、实践基地与孵化器。", bg="img/lab-wide-01.webp")
+             "公司与多所高校及科研院所保持长期合作：包括联合研发、共建平台、实践基地与孵化器。", bg="img/lab-wide-01.webp")
  + f"""<section class="sec"><div class="wrap">{rnav(5)}
   <div class="g4" style="margin-bottom:34px">
-    <div class="card rv"><span class="n">11</span><h3>合作项目</h3><p>覆盖材料、装备、新能源与标准化</p></div>
+    <div class="card rv"><span class="n">11</span><h3>合作项目</h3><p>联合研发、共建平台与标准化合作</p></div>
     <div class="card rv d1"><span class="n">9</span><h3>合作机构</h3><p>高校、科研院所与标准研究机构</p></div>
     <div class="card rv d2"><span class="n">1</span><h3>博士后基地</h3><p>省级博士后创新实践基地</p></div>
     <div class="card rv d3"><span class="n">1</span><h3>研究生基地</h3><p>研究生专业实践基地（龙岩学院）</p></div>
@@ -108,22 +106,9 @@ w('coop.html', head(
  + ENDCTA + footer())
 
 # ════════ 科研成果
-PROV = [
- ("2026","高效能金属聚结除油装置的研发及产业化","创新资金项目","2025-12-04","已立项",""),
- ("2023","智能穿戴用柔性功能材料及器件研发与产业化","大赛获奖项目","2022-08-19","已立项",""),
- ("2020","电磁屏蔽用金属纤维织物的研发","STS 项目","2020-03-18","已立项","中国科学院宁波材料技术与工程研究所"),
- ("2019","共轭微天线导电纤维吸波超结构材料研发","创新资金项目","2018-07-01","已立项",""),
-]
-CITY = [
- ("2022","智能穿戴用柔性金属纤维线的研发与产业化","重大项目（龙岩）","2022-10-22","已立项",""),
- ("2018","新型金属纱研发与产业化","科技小巨人认定资助项目（龙岩）","2018-08-22","已立项",""),
-]
-def prows(rs):
-    return "".join(f'<tr><td class="num">{y}</td><td><b>{t}</b></td><td>{ty}</td><td>{c or "—"}</td><td class="num">{d}</td><td>{s}</td></tr>' for y, t, ty, d, s, c in rs)
-
 w('achievements.html', head(
     "科研成果 | 省市级科技计划项目 — 强纶新材",
-    "强纶承担省级科技计划项目 4 项、市级 2 项，涵盖高效能金属聚结除油装置、智能穿戴柔性功能材料、电磁屏蔽金属纤维织物与吸波超结构材料等方向。",
+    "强纶承担省级科技计划项目 4 项、市级 2 项，授权专利 57 项，研发成果已应用于过滤净化、功能纺织与航空航天等领域。",
     "强纶科研成果,科技计划项目,省级项目,STS项目,成果转化",
     "achievements.html")
  + header('rd.html')
@@ -133,17 +118,12 @@ w('achievements.html', head(
              "公司承担的省市级科技计划项目大多与在产产品线直接相关——立项课题的目标，就是解决产线上已经遇到的问题。",
              [("4","项","省级科技计划项目"),("2","项","市级科技计划项目"),("57","项","授权专利"),("12","%+","研发投入占收入")], bg="img/lab-wide-01.webp")
  + f"""<section class="sec"><div class="wrap">{rnav(6)}
-  <div class="sec-h"><h2>省级科技计划项目</h2></div>
-  <div class="tbl-wrap"><table class="tbl">
-    <thead><tr><th class="num">年度</th><th>项目名称</th><th>项目类型</th><th>合作单位</th><th class="num">申请日期</th><th>状态</th></tr></thead>
-    <tbody>{prows(PROV)}</tbody>
-  </table></div>
-
-  <div class="sec-h" style="margin:72px 0 24px"><h2>市级科技计划项目</h2></div>
-  <div class="tbl-wrap"><table class="tbl">
-    <thead><tr><th class="num">年度</th><th>项目名称</th><th>项目类型</th><th>合作单位</th><th class="num">申请日期</th><th>状态</th></tr></thead>
-    <tbody>{prows(CITY)}</tbody>
-  </table></div>
+  <div class="sec-h"><h2>科技计划项目</h2><p>项目均围绕公司在产的过滤净化与功能纺织产品线开展。</p></div>
+  <div class="g3">
+    <article class="card rv"><span class="n">4</span><h3>省级科技计划项目</h3><p>含福建省创新资金项目、STS 项目等，均已立项。</p></article>
+    <article class="card rv d1"><span class="n">2</span><h3>市级科技计划项目</h3><p>含龙岩市重大项目、科技小巨人认定资助项目。</p></article>
+    <article class="card rv d2"><span class="n">57</span><h3>授权专利</h3><p>覆盖金属纤维制备、烧结滤材、过滤元件与净化装备。</p></article>
+  </div>
   <p class="tnote">推荐单位均为龙岩高新技术产业开发区。</p>
 
   <div class="sec-h" style="margin:82px 0 24px"><h2>代表性成果转化</h2></div>

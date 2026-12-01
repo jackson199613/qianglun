@@ -158,3 +158,53 @@
   from = "/*"
   to = "/404.html"
   status = 404
+
+# 2026.12.01 甲方7.0：撤下应用经验类技术文章，旧链接 301 到技术专栏
+[[redirects]]
+  from = "/article-3.html"
+  to = "/insights.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/article-3"
+  to = "/insights.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/article-4.html"
+  to = "/insights.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/article-4"
+  to = "/insights.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/article-5.html"
+  to = "/insights.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/article-5"
+  to = "/insights.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/article-7.html"
+  to = "/insights.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/article-7"
+  to = "/insights.html"
+  status = 301
+  force = true
+

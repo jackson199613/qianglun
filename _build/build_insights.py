@@ -16,6 +16,7 @@ ARTS = [
  ("选型","金属纤维线怎么定米电阻：从电压和功率反推","2026-08-08","给出按工作电压与目标功率计算米电阻的方法，以及常规规格范围。","article-7.html"),
  ("对比","金属纤维烧结毡 vs 金属丝网：强度、精度与再生性","2026-07-25","两类金属滤材的结构差异，决定了它们各自适合的应用场景边界。","article-8.html"),
 ]
+ARTS = [a for a in ARTS if not any(a[4].startswith(x+".") for x in ("article-3","article-4","article-5","article-7"))]  # 2026.12.01 甲方7.0
 art_rows = "".join(f'<a class="row-i" href="{u}" data-tag="{c}"><span class="dt">{d}</span><div><h4>{t}</h4><p>{s}</p></div><span class="tg">{c}</span></a>' for c, t, d, s, u in ARTS)
 
 w('insights.html', head(
@@ -30,7 +31,7 @@ w('insights.html', head(
              "不讲概念，只讲应用场景。这里整理的是客户在选型、调试与运行中真正会遇到的问题，以及我们给出的判断依据。", bg="img/hero-jl-felt.webp")
  + f"""<section class="sec"><div class="wrap">{inav(0)}
   <nav class="pillbar" data-filter=".row-i" aria-label="文章分类">
-    <button class="on" data-v="all">全部</button><button data-v="选型">选型</button><button data-v="对比">对比</button><button data-v="应用">应用</button><button data-v="原理">原理</button>
+    <button class="on" data-v="all">全部</button><button data-v="选型">选型</button><button data-v="对比">对比</button><button data-v="原理">原理</button>
   </nav>
   <div class="rows">{art_rows}</div>
   <div class="note" style="margin-top:40px"><b>内容更新</b>：技术文章由公司技术团队持续撰写，后台可自主发布与编辑。欢迎提出您关心的选型话题。</div>
@@ -111,7 +112,7 @@ ENC = [
  ("针刺毡","Needle-punched Felt","通过机械针刺使纤维层互相缠结成毡，不经烧结即具备一定强度。强纶金属纤维毡制品已应用于航空航天领域。"),
  ("KKF 滤机烧结毡","KKF Filter Press Felt","用于 KKF 型滤机的专用烧结毡。强纶先后研制出国内首张 KKF 滤机烧结毡与大规格 KKF 滤机烧结毡。"),
  ("亲油疏水改性","Oleophilic-Hydrophobic Modification","通过表面处理使金属纤维对油相亲和、对水相排斥，从而高效捕捉并聚结水中的微细油滴。是强纶收油系统的核心技术之一。"),
- ("多孔材料","Porous Material","内部含有大量孔隙的材料。金属多孔材料兼具金属强度与孔隙功能，可用于催化、储能储热、吸声消音与过滤分离。"),
+ ("多孔材料","Porous Material","内部含有大量孔隙的材料。金属多孔材料兼具金属强度与孔隙功能，可用于过滤分离、催化与吸声降噪等领域。"),
 ]
 enc_rows = "".join(f'<div class="row-i"><span class="dt">{en}</span><div><h4>{t}</h4><p>{d}</p></div></div>' for t, en, d in ENC)
 sc2 = '{"@context":"https://schema.org","@type":"DefinedTermSet","name":"金属纤维术语百科","hasDefinedTerm":[%s]}' % ",".join(

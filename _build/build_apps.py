@@ -59,13 +59,13 @@ IND = [
       cases="智能发热马甲、围脖、鞋袜、抱枕、毯子、手套；RFID 水洗标"),
  dict(f="a-other.html", en="OTHERS", zh="其他应用", img="img/media-04.webp", hero="img/plant-06.webp",
       claim="还有很多应用场景，<em>金属纤维都能上</em>",
-      pain="多孔催化、储能储热、吸声消音、氢能电池等新兴方向，对兼具导电、耐高温与多孔结构的材料有持续需求。",
-      sol="金属纤维同时具备导电导热导磁、耐高温耐腐蚀与多孔高比表面积特性，可作为多孔催化材料、储能储热材料、吸声消音材料、红外辐射发热材料与氢能电池核心材料。",
-      prods=[("滤材事业部","p-felt.html","制氢设备气体扩散层用毡、燃烧器用毡"),
-             ("纱线事业部","p-yarn.html","导电刷、机器人用线"),
-             ("机加工事业部","p-element.html","催化剂回收、医药食品气液分离")],
-      kpis=[("10","大","系列产品"),("5","大","技术方向"),("6","个","研究室")],
-      cases="催化剂回收、医药食品饮料过滤、燃气燃烧器、储热式热交换器多孔材料"),
+      pain="新能源、环保、燃气燃烧、医药食品等更多行业，对兼具导电、耐高温与多孔结构的材料有持续需求。",
+      sol="金属纤维同时具备导电导热导磁、耐高温耐腐蚀与多孔高比表面积特性，可按不同行业需求加工成纤维、毡、纱线与织物等形态。",
+      prods=[("滤材事业部","p-felt.html","金属纤维烧结毡"),
+             ("纱线事业部","p-yarn.html","金属纤维与纱线"),
+             ("机加工事业部","p-element.html","各类定制滤芯")],
+      kpis=[("5","类","产品"),("57","项","授权专利")],
+      cases="新能源、环保、燃气燃烧、医药食品、电子通讯等"),
 ]
 
 REL = {'a-filtration.html': {'prods': [('media', 'felt'), ('media', 'composite'), ('media', 'alloy'), ('machining', 'fluid'), ('machining', 'hydraulic'), ('machining', 'dust'), ('machining', 'air'), ('machining', 'parts'), ('purify', 'tank'), ('purify', 'trough'), ('purify', 'retrofit'), ('yarn', 'thread')], 'img': 'img/pc-mach-fluid.webp', 'hero': 'img/hero-jl-cart.webp'}, 'a-glass.html': {'prods': [('thermo', 'elastic'), ('thermo', 'braid'), ('thermo', 'tape'), ('thermo', 'rope'), ('thermo', 'felt'), ('thermo', 'thread'), ('yarn', 'tape'), ('yarn', 'cloth')], 'img': 'img/sleeve-06.webp', 'hero': 'img/yarn-glassbelt.webp'}, 'a-emi.html': {'prods': [('yarn', 'spun'), ('yarn', 'thread'), ('yarn', 'cloth'), ('yarn', 'tape'), ('thermo', 'braid'), ('thermo', 'tape')], 'img': 'img/yarn-cloth.webp', 'hero': 'img/hero-jl-blend.webp'}, 'a-aero.html': {'prods': [('media', 'felt'), ('media', 'alloy'), ('thermo', 'felt')], 'img': 'img/pc-media-felt.webp', 'hero': 'img/hero-jl-felt.webp'}, 'a-auto.html': {'prods': [('yarn', 'thread'), ('yarn', 'coat'), ('yarn', 'cloth'), ('thermo', 'rope')], 'img': 'img/yarn-carseat.webp', 'hero': 'img/hero-jl-yarn.webp'}, 'a-textile.html': {'prods': [('yarn', 'thread'), ('yarn', 'coat'), ('yarn', 'spun'), ('yarn', 'fiber'), ('yarn', 'cloth'), ('thermo', 'thread')], 'img': 'img/yarn-wearable.webp', 'hero': 'img/hero-jl-yarn.webp'}, 'a-other.html': {'prods': [('media', 'felt'), ('media', 'alloy'), ('yarn', 'fiber'), ('yarn', 'thread'), ('yarn', 'cloth'), ('thermo', 'felt')], 'img': 'img/other-network.webp', 'hero': 'img/other-network.webp'}}
@@ -154,21 +154,21 @@ OTHER_PROPS = [
     ("可烧结 · 可成型", "做成毡、滤芯、滤片、套管与各类异形件。"),
     ("可复合 · 可定制", "材质、纤维直径与产品形态，可按需求组合开发。"),
 ]
-OTHER_DIRS = [
-    ("燃气燃烧器", "燃烧器用金属纤维毡"), ("氢能", "制氢设备气体扩散层用毡"), ("吸声降噪", "金属纤维吸声消音材料"),
-    ("储能储热", "储热式热交换器多孔材料"), ("催化", "多孔催化材料、催化剂回收"), ("红外发热", "红外辐射发热材料"),
-    ("医药食品", "医药、食品、饮料过滤与气液分离"), ("机器人与电子", "导电刷、机器人用线"),
+OTHER_DIRS = [  # 2026.12.01 甲方7.0：只列行业名称，不写具体用途、不写未公开的新方向
+    ("新能源", ""), ("石油化工", ""), ("有色冶金", ""), ("环保", ""),
+    ("燃气燃烧", ""), ("医药食品", ""), ("电子通讯", ""), ("电线电缆", ""),
+    ("半导体封装", ""), ("包装印刷", ""), ("燃气轮机", ""), ("船舶", ""),
 ]
 
 
 def other_page(n, i):
     props = "".join(f'<div class="oprop rv"><span class="num">{k+1:02d}</span><h3>{t}</h3><p>{d}</p></div>' for k, (t, d) in enumerate(OTHER_PROPS))
-    dirs = "".join(f'<div class="odir rv"><b>{t}</b><span>{d}</span></div>' for t, d in OTHER_DIRS)
+    dirs = "".join(f'<div class="odir rv"><b>{t}</b></div>' for t, d in OTHER_DIRS)
     done = "".join(f'<a href="{x["f"]}">{x["zh"]}</a>' for x in IND if x["f"] != "a-other.html")
     w(i['f'], head(
         "其他应用 | 金属纤维的无限可能 — 强纶新材",
         "金属纤维兼具导电导热、耐高温耐腐蚀、多孔与可纺可织等特性，理论上可以用在各行各业。您的行业不在我们已列出的领域？欢迎带着需求联系强纶，一起开发新的应用。",
-        "金属纤维新应用,金属纤维定制开发,金属纤维燃烧器,气体扩散层,吸声材料,强纶新材",
+        "金属纤维,耐高温,耐腐蚀,导电,多孔材料,金属纤维定制,强纶新材",
         i['f'], og_img=i['img'])
      + header('applications.html')
      + crumb([("应用方案", "applications.html"), (i['zh'], None)])
@@ -186,8 +186,8 @@ def other_page(n, i):
 </div></section>
 
 <section class="sec alt"><div class="wrap">
-  <div class="sh rv"><h2>已经在探索的新方向</h2>
-  <p>除了前面六个行业，金属纤维也已经用在这些方向上。下一个方向，可能就来自您的需求。</p></div>
+  <div class="sh rv"><h2>更多应用领域</h2>
+  <p>除了前面六个行业，金属纤维材料还服务于以下行业。下一个，可能就是您的行业。</p></div>
   <div class="odirs">{dirs}</div>
 </div></section>
 

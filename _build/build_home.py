@@ -9,21 +9,27 @@ from news_data import NEWS
 ARW = '<svg class="i"><use href="#i-arrow"/></svg>'
 
 INDS = [
-    ("a-filtration.html", "img/fts-site-huayou.webp", "过滤分离", "化纤熔体 · 石油化工 · 高温烟气 · 湿法冶金",
+    ("a-filtration.html", "img/fts-site-huayou.webp", "过滤分离", "化纤与聚酯薄膜 · 石油化工 · 有色冶金 · 新能源 · 环保 · 高温烟气",
      "熔体、料液与烟气的精密过滤，以及萃取料液的除油与油份回收。", "叶片滤片 · 烧结滤芯 · 烧结毡 · 收油系统"),
-    ("a-glass.html", "img/yarn-glassbelt.webp", "玻璃深加工", "钢化炉辊道 · 热弯成型 · 夹具与吸盘包覆",
+    ("a-glass.html", "img/yarn-glassbelt.webp", "玻璃深加工", "玻璃制造 · 汽车玻璃 · 高温设备",
      "高温成型与输送时保护玻璃表面，不划伤、不留痕。", "金属纤维织带 · 编织套管 · 金属纤维布"),
-    ("a-emi.html", "img/yarn-cloth.webp", "电磁屏蔽与防静电", "防静电工作服 · 屏蔽面料 · 设备接地",
+    ("a-emi.html", "img/yarn-cloth.webp", "电磁屏蔽与防静电", "防静电织造 · 精密电子 · 电子通讯 · 电线电缆",
      "释放静电、屏蔽电磁干扰，耐水洗、效果持久。", "金属纤维纱 · 混纺纱 · 缝纫用线"),
-    ("a-aero.html", "img/jlw-felt.webp", "航空航天与特种材料", "航空航天领域 · 特种耐温材料",
+    ("a-aero.html", "img/jlw-felt.webp", "航空航天与特种材料", "航空航天 · 船舶 · 燃气轮机",
      "强纶金属纤维材料已应用于航空航天领域，满足耐温、减震与可靠性要求。", "金属纤维毡制品 · 金属纤维烧结毡"),
-    ("a-auto.html", "img/yarn-carseat.webp", "汽车", "座椅加热 · 汽车玻璃热弯成型",
-     "柔软均匀的发热线材，以及耐高温、不划伤的玻璃成型包覆材料。", "强纶金属纤维线 · 耐高温套管"),
-    ("a-textile.html", "img/yarn-wearable.webp", "功能纺织与智能穿戴", "发热服饰 · 电子标签 · 智能穿戴",
+    ("a-auto.html", "img/yarn-carseat.webp", "汽车", "汽车工业 · 汽车玻璃",
+     "导电、发热、耐弯折的金属纤维线材，以及耐高温的玻璃成型包覆材料。", "强纶金属纤维线 · 耐高温套管"),
+    ("a-textile.html", "img/yarn-wearable.webp", "功能纺织与智能穿戴", "智能穿戴 · 柔性信号传输 · 特种防护 · 特种服饰",
      "导电、发热又柔软耐弯折，能直接织进、缝进衣物。", "强纶金属纤维线 · 包胶线 · 导电纱"),
     ("a-other.html", "img/other-network.webp", "其他应用", "您的行业，也许就是下一个",
      "金属纤维理论上可以用在各行各业。您的行业不在上面？欢迎带着需求来，和我们一起找到新的可能。", "金属纤维 · 烧结毡 · 纱线与织物，按需开发"),
 ]
+
+# 2026.12.01 甲方6.0：按各事业部简介列全服务行业（只列行业名，不写具体用途）
+INDUSTRIES = ["化纤与聚酯薄膜", "石油化工", "化工", "有色冶金", "新能源", "环保", "油脂", "玻璃制造",
+              "汽车工业", "精密电子", "电子通讯", "电线电缆", "半导体封装", "包装印刷", "高温过滤",
+              "防静电织造", "柔性信号传输", "特种防护", "智能穿戴", "航空航天", "船舶", "燃气轮机", "核动力"]
+ALL_INDS = "".join(f"<i>{x}</i>" for x in INDUSTRIES)
 
 FAQ = [
     ("强纶主要做哪些产品？", "强纶专注金属纤维及其制品，产品覆盖五大类：收油系统等净化装备、滤芯与滤片、金属纤维与烧结毡、金属纤维纱线，以及耐高温金属纤维织物。"),
@@ -105,7 +111,7 @@ cats = "".join(f"<option>{d['name']} · {d['tag']}</option>" for d in DIVS)
 html = head(
     "福建强纶新材料股份有限公司 | 金属纤维制品领跑者",
     "福建强纶新材料股份有限公司（证券代码 872336）创立于2002年，专注金属纤维及其制品、过滤成套装备，产品涵盖净化装备、滤芯、烧结毡、纱线与耐高温织物，服务化纤与薄膜、石油化工、冶金、新能源、环保、玻璃制造、汽车、电子通讯、智能穿戴与航空航天等行业。",
-    "金属纤维,金属纤维制品,收油系统,烧结滤芯,叶片滤片,金属纤维烧结毡,金属纤维线,耐高温套管,强纶新材",
+    "金属纤维,金属纤维制品,耐高温,耐腐蚀,导电,防静电,电磁屏蔽,高孔隙率,可清洗再生,过滤精度,金属纤维烧结毡,金属滤芯,收油系统,金属纤维线,耐高温套管,强纶新材",
     "", extra_css='<link rel="stylesheet" href="home.css">', schema=schema, og_img="img/campus-gate-bright.webp"
 ) + INTRO + header("index.html") + f"""
 <main id="top" class="hm">
@@ -148,6 +154,7 @@ html = head(
   <div class="wrap">
     <div class="head rv"><div><span class="eb">INDUSTRY · 按行业找产品</span><h2 class="t">您在哪个行业？<br><em>从这里直接找到适合的产品</em></h2>
       <p class="lead2">选择您所在的行业，查看应用场景与推荐产品；点击进入行业方案页。</p></div></div>
+    <div class="ind-all rv"><span>服务行业</span>{ALL_INDS}</div>
     <div class="ind-tabs rv">{tabs}</div>
     <div class="acc2 rv" id="acc">{pans}</div>
   </div>
@@ -172,10 +179,10 @@ html = head(
     <div class="rv">
       <span class="eb">R&amp;D · 科研创新</span>
       <h2 class="t">研发源于车间实践，<br><em>创新用于高端领域</em></h2>
-      <p class="lead2">依托强纶新材料创新研究院，设流体净化、氢能源、金属橡胶等研究室，配备完善的实验室与检测设备，并与厦门大学、同济大学等高校院所开展产学研合作，持续把新材料从实验室带进产线。</p>
+      <p class="lead2">依托强纶新材料创新研究院（省级新型研发机构），配备完善的实验室与检测设备，并与厦门大学、同济大学等高校院所开展产学研合作，持续把新材料从实验室带进产线。</p>
       <div class="rdk">
         <a href="patents.html"><b class="num">57<sup>项</sup></b><span>授权专利</span></a>
-        <a href="lab.html"><b class="num">6<sup>个</sup></b><span>研究室</span></a>
+        <a href="lab.html"><b class="num">3<sup>项</sup></b><span>省级研发平台</span></a>
         <a href="patents.html"><b class="num">5<sup>+1</sup></b><span>参与制修订国家 / 行业标准</span></a>
         <a href="coop.html"><b class="num">13<sup>项</sup></b><span>产学研合作</span></a>
       </div>

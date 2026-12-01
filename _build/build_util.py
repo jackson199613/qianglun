@@ -20,7 +20,7 @@ INDEX = [
  ("航空航天与特种材料","a-aero.html","金属纤维毡制品已应用于航空航天领域","方案"),
  ("汽车应用","a-auto.html","座椅加热、SCR 加热系统与尾气微粒过滤","方案"),
  ("功能纺织与智能穿戴","a-textile.html","发热马甲、围脖、鞋袜、手套与 RFID 水洗标，电热面料应用广泛","方案"),
- ("科研创新","rd.html","强纶新材料创新研究院、六个研究室、实验室与展厅","科研"),
+ ("科研创新","rd.html","强纶新材料创新研究院、实验室与展厅","科研"),
  ("专利与标准","patents.html","授权专利 57 项，参与制修订国家标准 5 项、行业标准 1 项","科研"),
  ("研发中心与实验室","lab.html","省级新型研发机构、省级企业技术中心与博士后创新实践基地","科研"),
  ("检测能力","testing.html","过滤精度、气泡点、透气度、孔隙率等检测项目与检测设备","科研"),
@@ -35,11 +35,7 @@ INDEX = [
   ("技术专栏","insights.html","选型、对比、应用与原理类技术文章","支持"),
   ("烧结毡和滤布到底怎么选？四个判断条件","article-1.html","温度、腐蚀性、精度与再生需求四个判断条件，附滤材选择速查表","技术"),
   ("气泡点压和透气值，为什么总是此消彼长","article-2.html","孔径决定精度与通过能力，用 KIA3 系列实测数据看这条曲线","技术"),
-  ("化纤熔体过滤：精度选高了会怎样","article-3.html","精度收紧的代价：压差、换网周期与熔体停留时间","技术"),
-  ("预除油为什么能省下深度除油的钱","article-4.html","溶解油与非溶解油、聚结除油原理，除油率 70%、1—2 年回收","技术"),
-  ("玻璃钢化炉上的金属纤维套管，解决的是哪三个问题","article-5.html","划伤、掉屑与老化；350℃ 长期、1100℃ 短时，封边处理建议","技术"),
   ("为什么金属纤维的屏蔽能力不会被洗掉","article-6.html","涂层导电与本体导电的区别，混纺织物屏蔽率 99% 以上，可机洗","技术"),
-  ("金属纤维线怎么定米电阻：从电压和功率反推","article-7.html","R=U²/P 计算方法，100/275/1000 与 1—100Ω/m 米电阻","技术"),
   ("金属纤维烧结毡 vs 金属丝网：强度、精度与再生性","article-8.html","深层过滤与表面过滤、纳污量与反洗性能对比，典型滤芯配置","技术"),
  ("新闻动态","news.html","企业新闻、展会活动与媒体报道","关于"),
  *[(n["title"], n["slug"]+".html", n["sum"], "新闻") for n in NEWS],
@@ -140,7 +136,7 @@ w('privacy.html', head(
 # ════════ 网站地图
 GROUPS = [(name, ([(name, href)] if not subs else [(sn, sh) for sn, sh in subs])) for name, href, subs in NAV]
 GROUPS = [(g, i) for g, i in GROUPS if g not in ("新闻动态",)]
-GROUPS.insert(6, ("技术文章", [("烧结毡和滤布怎么选","article-1.html"),("气泡点压与透气值","article-2.html"),("化纤熔体过滤精度","article-3.html"),("预除油","article-4.html"),("玻璃钢化炉金属纤维套管","article-5.html"),("屏蔽能力为什么洗不掉","article-6.html"),("金属纤维线米电阻","article-7.html"),("烧结毡与金属丝网","article-8.html")]))
+GROUPS.insert(6, ("技术文章", [("烧结毡和滤布怎么选","article-1.html"),("气泡点压与透气值","article-2.html"),("屏蔽能力为什么洗不掉","article-6.html"),("烧结毡与金属丝网","article-8.html")]))
 GROUPS += [("新闻动态", [("新闻列表","news.html")] + [(n["title"], n["slug"]+".html") for n in NEWS]),
            ("全站通用", [("站内搜索","search.html"),("隐私政策与法律声明","privacy.html"),("网站地图","sitemap.html"),("岗位详情","job-detail.html")])]
 sm = "".join('<div class="sm-g rv"><h3>%s</h3><ul>%s</ul></div>' % (g, "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in items)) for g, items in GROUPS)
