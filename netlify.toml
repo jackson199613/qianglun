@@ -147,18 +147,6 @@
   status = 301
   force = true
 
-[[redirects]]
-  from = "/:page"
-  to = "/:page.html"
-  status = 200
-  force = false
-
-# 其余未匹配路径返回 404 页面
-[[redirects]]
-  from = "/*"
-  to = "/404.html"
-  status = 404
-
 # 2026.12.01 甲方7.0：撤下应用经验类技术文章，旧链接 301 到技术专栏
 [[redirects]]
   from = "/article-3.html"
@@ -208,3 +196,14 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "/:page"
+  to = "/:page.html"
+  status = 200
+  force = false
+
+# 其余未匹配路径返回 404 页面
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
