@@ -16,9 +16,9 @@ CO_EN = "FUJIAN QL METAL FIBER CO., LTD."
 NAV = [
     ("首页", "index.html", []),
     ("关于强纶", "about.html", [("企业简介", "about.html"), ("发展历程", "history.html"), ("制造能力", "manufacturing.html"),
-                            ("质量体系", "quality.html"), ("资质荣誉", "honors.html"), ("企业文化", "culture.html"), ("投资者关系", "investor.html")]),
-    ("产品中心", "products.html", [("净化事业部", "p-equipment.html"), ("机加工事业部", "p-element.html"), ("滤材事业部", "p-felt.html"),
-                             ("纱线事业部", "p-yarn.html"), ("热动事业部", "p-fabric.html")]),
+                            ("质量体系", "quality.html"), ("资质荣誉", "honors.html")]),  # 2026.12.02 甲方8.0：去掉企业文化、投资者关系
+    ("产品中心", "products.html", [("收油净化装备", "p-equipment.html"), ("滤芯与精密机加工件", "p-element.html"), ("金属纤维烧结毡", "p-felt.html"),
+                             ("金属纤维与纱线", "p-yarn.html"), ("耐高温金属纤维制品", "p-fabric.html")]),  # 8.0：弱化事业部
     ("应用领域", "applications.html", [("过滤分离", "a-filtration.html"), ("玻璃深加工", "a-glass.html"), ("电磁屏蔽与防静电", "a-emi.html"),
                                 ("航空航天与特种材料", "a-aero.html"), ("汽车", "a-auto.html"), ("功能纺织与智能穿戴", "a-textile.html"), ("其他应用", "a-other.html")]),
     ("科研创新", "rd.html", [("科研总览", "rd.html"), ("研发中心与实验室", "lab.html"), ("检测能力", "testing.html"),
@@ -154,7 +154,7 @@ def page_hero(idx, en, zh, h1, lead, kpis=None, bg=""):
     return f"""<section class="{cls}"{style}><div class="wrap">
   <div class="idx"><b>{idx}</b>{en} · {zh}</div>
   <h1>{h1}</h1>
-  <p class="ph-lead">{lead}</p>
+  {f'<p class="ph-lead">{lead}</p>' if lead else ""}
   {k}
 </div></section>"""
 

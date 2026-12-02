@@ -212,11 +212,11 @@ h2.t em{font-style:normal;background:linear-gradient(transparent 58%,var(--gold)
    ========================================================= */
 html.qi-lock,html.qi-lock body{overflow:hidden}
 #qlintro{position:fixed;inset:0;z-index:9999;background:radial-gradient(120vw 90vh at 50% 50%,#2a2316 0%,#14120e 45%,#0b0a08 100%);overflow:hidden;cursor:pointer;
-  transition:opacity .6s ease .1s}
+  transition:opacity .3s ease}
 #qlintro canvas{position:absolute;inset:0;display:block}
 #qlintro::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px)}
 /* 成字后叠加清晰的 logo 与公司全称（金属渐变） */
-#qlintro .qi-name{position:absolute;left:0;right:0;top:0;height:0;opacity:0;transition:opacity .9s ease}
+#qlintro .qi-name{position:absolute;left:0;right:0;top:0;height:0;opacity:0;transition:opacity .35s ease}
 #qlintro .qi-mark{position:absolute;left:50%;top:var(--qly);width:var(--qlr);height:var(--qlr);margin:calc(var(--qlr)/-2) 0 0 calc(var(--qlr)/-2);border-radius:50%;
   box-shadow:0 0 0 2px rgba(255,212,0,.9),0 0 40px rgba(255,200,40,.55),0 0 120px rgba(255,190,0,.35);background:#fff;display:grid;place-items:center}
 #qlintro .qi-mark img{width:88%;height:88%;border-radius:50%}
@@ -227,22 +227,22 @@ html.qi-lock,html.qi-lock body{overflow:hidden}
 #qlintro h2 .w{display:inline}
 #qlintro.qi-narrow h2 .w{display:block}
 #qlintro.qi-s2 .qi-name{opacity:1}
-#qlintro.qi-s2 h2{animation:qiShine 1.6s ease-in-out forwards}
+#qlintro.qi-s2 h2{animation:qiShine .55s ease-in-out forwards}
 @keyframes qiShine{from{background-position:100% 0}to{background-position:0 0}}
-#qlintro .qi-sub{position:absolute;left:0;right:0;top:calc(var(--qty) + var(--qfs) * 1.05);text-align:center;opacity:0;transform:translateY(10px);transition:opacity .8s ease .35s,transform .8s ease .35s}
+#qlintro .qi-sub{position:absolute;left:0;right:0;top:calc(var(--qty) + var(--qfs) * 1.05);text-align:center;opacity:0;transform:translateY(10px);transition:opacity .35s ease .1s,transform .35s ease .1s}
 #qlintro.qi-narrow .qi-sub{top:calc(var(--qty) + var(--qfs) * 1.7)}
 #qlintro.qi-s2 .qi-sub{opacity:1;transform:none}
 #qlintro p{text-align:center}
 #qlintro .qi-en{margin:0;font-family:"Barlow Condensed",Arial,sans-serif;letter-spacing:.5em;font-size:clamp(11px,1vw,14px);color:#d9c27a;padding-left:.5em}
 #qlintro .qi-rule{display:block;height:1px;width:min(440px,70vw);margin:16px auto 14px;background:linear-gradient(90deg,transparent,#ffd400,transparent)}
 #qlintro .qi-tag{margin:0;font-size:clamp(15px,1.5vw,20px);letter-spacing:.6em;color:#fff6d6;padding-left:.6em}
-#qlintro .qi-meta{position:absolute;left:0;right:0;bottom:6vh;display:flex;justify-content:center;gap:34px;font-size:12.5px;letter-spacing:.2em;color:rgba(230,215,170,.75);opacity:0;transition:opacity .8s ease .6s}
+#qlintro .qi-meta{position:absolute;left:0;right:0;bottom:6vh;display:flex;justify-content:center;gap:34px;font-size:12.5px;letter-spacing:.2em;color:rgba(230,215,170,.75);opacity:0;transition:opacity .35s ease .15s}
 #qlintro.qi-s2 .qi-meta{opacity:1}
 /* 炸散：金光从中心铺开，露出明亮首页 */
 #qlintro .qi-flash{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;
   background:radial-gradient(circle,#fff 0%,#fff9e0 35%,#ffe680 60%,rgba(255,212,0,0) 72%);transform:scale(0);opacity:0}
-#qlintro.qi-s3 .qi-name,#qlintro.qi-s3 .qi-sub,#qlintro.qi-s3 .qi-meta{opacity:0;transition:opacity .35s ease}
-#qlintro.qi-s3 .qi-flash{animation:qiFlash .9s cubic-bezier(.4,0,.2,1) forwards}
+#qlintro.qi-s3 .qi-name,#qlintro.qi-s3 .qi-sub,#qlintro.qi-s3 .qi-meta{opacity:0;transition:opacity .2s ease}
+#qlintro.qi-s3 .qi-flash{animation:qiFlash .3s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes qiFlash{0%{opacity:0;transform:scale(0)}25%{opacity:1}100%{opacity:1;transform:scale(400)}}
 #qlintro.qi-out{opacity:0;pointer-events:none}
 /* v7：阶段说明（拉丝 / 加捻 / 织造 / 烧结） */
@@ -266,3 +266,9 @@ html.qi-lock,html.qi-lock body{overflow:hidden}
 .ind-grid a span{display:block;font-size:12.5px;line-height:1.6;color:var(--graphite)}
 .ind-grid a:hover,.ind-grid a.on{background:var(--gold-soft,#fbf6e9);border-color:var(--gold)}
 @media(max-width:980px){.ind-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 2026.12.02 甲方8.0 第3条：弱化事业部，产品名重点加粗、更显眼 */
+.bcard ul{gap:8px}
+.bcard li a{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:.02em;padding:8px 12px;border-radius:10px;background:#fbf6e6;border:1px solid #f1e3b0;transition:background .2s,border-color .2s}
+.bcard li a::before{width:7px;height:7px}
+.bcard li a:hover{background:var(--gold-soft,#fff3c4);border-color:var(--gold);text-decoration:none}
+.bcard h3{font-size:19px}

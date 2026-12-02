@@ -3,6 +3,7 @@
 import json
 from common import w
 from layout import head, header, footer, SITE, TEL, TEL_RAW, ADDR, LOGO
+from build_divisions_data import INTRO, CAT_DESC
 from divisions import DIVS
 from news_data import NEWS
 
@@ -65,8 +66,8 @@ def tree_html():
         cls = " contain" if d.get("cover_fit") == "contain" else ""
         lis = "".join(f'<li><a href="{d["file"]}#{p["id"]}">{p["name"]}</a></li>' for p in d["products"][:5])
         out += f'''<div class="br rv"><div class="bcard">
-<a class="im{cls}" href="{d['file']}"><img loading="lazy" src="{d['cover']}" alt="{d['name']}"></a>
-<div class="bd"><span class="no">{d['name']}</span><h3><a href="{d['file']}">{d['cat']}</a></h3><p class="what">{d['what']}</p>
+<a class="im{cls}" href="{d['file']}"><img loading="lazy" src="{d['cover']}" alt="{d['cat']}"></a>
+<div class="bd"><h3><a href="{d['file']}">{d['cat']}</a></h3><p class="what">{CAT_DESC[d['key']]}</p>
 <ul>{lis}</ul><a class="go" href="{d['file']}">查看全部产品{ARW}</a></div></div></div>'''
     return out
 
@@ -81,7 +82,7 @@ schema = json.dumps({"@context": "https://schema.org", "@graph": [
     {"@type": "WebSite", "@id": f"{SITE}/#site", "url": f"{SITE}/", "name": "强纶新材中文官网", "publisher": {"@id": f"{SITE}/#org"},
      "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": f"{SITE}/search.html?q={{search_term_string}}"}, "query-input": "required name=search_term_string"}},
     {"@type": "ItemList", "name": "强纶产品中心", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "name": d["name"], "url": f"{SITE}/{d['file']}"} for i, d in enumerate(DIVS)]},
+        {"@type": "ListItem", "position": i + 1, "name": d["cat"], "url": f"{SITE}/{d['file']}"} for i, d in enumerate(DIVS)]},
     {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
 ]}, ensure_ascii=False)
 
@@ -103,7 +104,7 @@ INTRO = """<div id="qlintro" aria-hidden="true" style="display:none">
 
 tabs, pans = inds_html()
 faq = "".join(f'<details class="rv"><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)
-cats = "".join(f"<option>{d['name']} · {d['tag']}</option>" for d in DIVS)
+cats = "".join(f"<option>{d['cat']}</option>" for d in DIVS)
 
 html = head(
     "福建强纶新材料股份有限公司 | 金属纤维制品领跑者",
@@ -177,7 +178,7 @@ html = head(
       <h2 class="t">研发源于车间实践，<br><em>创新用于高端领域</em></h2>
       <p class="lead2">依托强纶新材料创新研究院（省级新型研发机构），配备完善的实验室与检测设备，并与厦门大学、同济大学等高校院所开展产学研合作，持续把新材料从实验室带进产线。</p>
       <div class="rdk">
-        <a href="patents.html"><b class="num">57<sup>项</sup></b><span>授权专利</span></a>
+        <a href="patents.html"><b class="num">62<sup>项</sup></b><span>授权专利</span></a>
         <a href="lab.html"><b class="num">3<sup>项</sup></b><span>省级研发平台</span></a>
         <a href="patents.html"><b class="num">5<sup>+1</sup></b><span>参与制修订国家 / 行业标准</span></a>
         <a href="coop.html"><b class="num">13<sup>项</sup></b><span>产学研合作</span></a>
@@ -190,14 +191,14 @@ html = head(
       <figure><img loading="lazy" src="img/lab-chem-03.webp" alt="化学分析"><figcaption>化学分析</figcaption></figure>
       <figure><img loading="lazy" src="img/lab-op-01.webp" alt="检测分析"><figcaption>检测分析</figcaption></figure>
       <figure><img loading="lazy" src="img/eq-sem.webp" alt="扫描电镜"><figcaption>扫描电镜</figcaption></figure>
-      <figure class="w"><img loading="lazy" src="img/news/news03-3.webp" alt="研究院展厅"><figcaption>研究院展厅</figcaption></figure>
+      <figure class="w"><img loading="lazy" src="img/lab-chem-04.webp" alt="化学分析实验台"><figcaption>化学分析实验台</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section class="sec wash" id="about">
   <div class="wrap abt">
-    <div class="pic rv"><img loading="lazy" src="img/campus-gate-bright.webp" alt="福建强纶新材料股份有限公司 · 强纶新材料创新研究院"></div>
+    <div class="pic rv"><img loading="lazy" src="img/news/news14-0.webp" alt="福建强纶新材料股份有限公司 · 强纶新材料创新研究院"></div>
     <div class="rv">
       <span class="eb">ABOUT · 关于强纶</span>
       <h2 class="t">二十余年，<br><em>专注把金属做成纤维</em></h2>

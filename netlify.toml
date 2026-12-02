@@ -196,6 +196,31 @@
   status = 301
   force = true
 
+# 2026.12.02 甲方8.0：去掉企业文化、投资者关系
+[[redirects]]
+  from = "/culture.html"
+  to = "/about.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/culture"
+  to = "/about.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/investor.html"
+  to = "/about.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/investor"
+  to = "/about.html"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/:page"
   to = "/:page.html"

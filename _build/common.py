@@ -21,7 +21,7 @@ def w(name, html):
     print('  ✓', name)
 
 _ABOUT_NAV = """<nav class="pillbar" style="margin-top:0">
-<a class="pb {a0}" href="about.html">企业简介</a><a class="pb {a1}" href="history.html">发展历程</a><a class="pb {a2}" href="manufacturing.html">制造能力</a><a class="pb {a3}" href="quality.html">质量体系</a><a class="pb {a4}" href="honors.html">资质荣誉</a><a class="pb {a5}" href="culture.html">企业文化与社会责任</a><a class="pb {a6}" href="investor.html">投资者关系</a></nav>"""
+<a class="pb {a0}" href="about.html">企业简介</a><a class="pb {a1}" href="history.html">发展历程</a><a class="pb {a2}" href="manufacturing.html">制造能力</a><a class="pb {a3}" href="quality.html">质量体系</a><a class="pb {a4}" href="honors.html">资质荣誉</a></nav>"""
 def anav(i):
     return _ABOUT_NAV.format(**{f'a{k}': ('on' if k == i else '') for k in range(7)})
 

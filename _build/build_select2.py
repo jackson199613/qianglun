@@ -35,7 +35,7 @@ w('glossary.html', head(
  + crumb([("选型中心", "selector.html"), ("名词解释", None)])
  + page_hero("03", "GLOSSARY", "名词解释",
              "把参数表上的词，<em>一个个讲清楚</em>",
-             "选型沟通中容易产生误解的，往往不是产品本身，而是对同一个参数的不同理解。以下是强纶参数表与方案中常用术语的统一口径。", bg="img/mfg-qc-office.webp")
+             "选型沟通中容易产生误解的，往往不是产品本身，而是对同一个参数的不同理解。以下是强纶参数表与方案中常用术语的统一口径。", bg="img/jlw-mesh.webp")
  + f"""<section class="sec"><div class="wrap">{snav(2)}
   <div class="rows">{rows}</div>
   <div class="note" style="margin-top:40px"><b>没找到想了解的术语？</b> 可在<a href="faq.html" style="border-bottom:2px solid var(--gold)">常见问题库</a>查找，或直接<a href="contact.html#inq" style="border-bottom:2px solid var(--gold)">联系工程师</a>。</div>

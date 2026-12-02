@@ -4,6 +4,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from layout import head, header, crumb, page_hero, footer, SITE, TEL, TEL_RAW
 from common import w, ENDCTA
+from build_divisions_data import INTRO
 from divisions import DIVS
 PBY = {(d["key"], p["id"]): (d, p) for d in DIVS for p in d["products"]}
 
@@ -12,71 +13,73 @@ IND = [
       claim="高温、高粘、强腐蚀，<em>常规滤材扛不住的地方</em>",
       pain="化纤熔体与黏胶应用场景下，传统滤纸滤布不耐高温高压、金属网易堵塞易碎；萃取料液中的微米级乳化油又会污染后端树脂与膜。",
       sol="以金属纤维烧结毡/烧结网为滤材的滤芯、滤片与成套过滤器，配合 FTS 收油系统完成预除油，形成「除油 + 精滤」的完整链条。",
-      prods=[("滤材事业部","p-felt.html","绝对精度 10–60μm，纳污量大、升压慢、可清洗再生"),
-             ("机加工事业部","p-element.html","熔体滤芯、水滤芯、除尘滤芯、叶片滤片，整体烧结成型"),
-             ("净化事业部","p-equipment.html","纯物理预除油，单套可达 600 m³/h，油份可回收复用")],
+      prods=[("金属纤维烧结毡","p-felt.html","绝对精度 10–60μm，纳污量大、升压慢、可清洗再生"),
+             ("滤芯与精密机加工件","p-element.html","熔体滤芯、水滤芯、除尘滤芯、叶片滤片，整体烧结成型"),
+             ("收油净化装备","p-equipment.html","纯物理预除油，单套可达 600 m³/h，油份可回收复用")],
       kpis=[("316L","","主流滤材材质"),("20","+","收油系统合作客户")],
       cases="广东芳源、衢州华友、江西铜业、格林美、湖南邦普、中国恩菲、紫金铜业等"),
  dict(f="a-glass.html", gal=[("img/sleeve-03.webp","钢化炉生产线现场"),("img/sleeve-04.webp","辊道包覆套管现场"),("img/sleeve-07.webp","扁平套管卷"),("img/tg-knit2.webp","针织金属套管")], en="GLASS", zh="玻璃深加工", img="img/yarn-glassbelt.webp", hero="img/yarn-glassbelt.webp",
       claim="钢化炉里的每一次接触，<em>都不能划伤玻璃</em>",
       pain="钢化炉陶瓷辊道、钢化齿条、玻璃吸盘与成型模具长期处于高温，常规包覆材料易老化、掉屑，直接造成玻璃划伤与良品率下降。",
       sol="耐高温金属纤维弹性套管、编织套管、带 / 布、绳、毡与线，耐 350~1100℃ 高温，用作物理钢化炉陶瓷辊套、化学钢化炉齿条防护套、玻璃吸盘与夹具缓冲垫、汽车玻璃成型模具框架包覆与模布等。",
-      prods=[("热动事业部","p-fabric.html","弹性套管、编织套管、针织套管、机织带与机织布"),
-             ("纱线事业部","p-yarn.html","织造原料，可按幅宽与厚度定制")],
+      prods=[("耐高温金属纤维制品","p-fabric.html","弹性套管、编织套管、针织套管、机织带与机织布"),
+             ("金属纤维与纱线","p-yarn.html","织造原料，可按幅宽与厚度定制")],
       kpis=[("350~1100","℃","耐温范围"),("6","类","耐热缓冲材料")],
       cases="玻璃深加工、汽车玻璃成型、建筑幕墙玻璃产线"),
  dict(f="a-emi.html", en="EMI SHIELDING", zh="电磁屏蔽与防静电", img="img/yarn-fabric.webp", hero="img/hero-jl-blend.webp",
       claim="屏蔽能力<em>不会被洗掉</em>",
       pain="涂层型导电织物在反复洗涤后屏蔽效能衰减；生产线与库房的静电积聚存在起火风险。",
       sol="导电性来自纯金属纤维本体而非涂层，混纺纱可水洗机洗而屏蔽能力不降；金属纤维编织带可用于设备静电泄放与接地搭接。",
-      prods=[("纱线事业部","p-yarn.html","混纺纱、缝纫线，按不锈钢纤维含量配比调整导电性"),
-             ("热动事业部","p-fabric.html","机织布、编织带，用于屏蔽窗帘与接地搭接")],
+      prods=[("金属纤维与纱线","p-yarn.html","混纺纱、缝纫线，按不锈钢纤维含量配比调整导电性"),
+             ("耐高温金属纤维制品","p-fabric.html","机织布、编织带，用于屏蔽窗帘与接地搭接")],
       kpis=[("99","%+","典型屏蔽率"),("2","μm","纤维直径低至"),("316L","","标准材质")],
       cases="防静电工作服、防辐射服装、屏蔽窗帘、通讯电缆屏蔽层"),
  dict(f="a-aero.html", en="AEROSPACE", zh="航空航天与特种材料", img="img/media-09.webp", hero="img/hero-jl-felt.webp",
       claim="用在航空航天领域的<em>金属纤维材料</em>",
       pain="航空航天领域对材料的减震、耐高温与可靠性要求远高于常规工业件，材料需长期稳定、批次一致。",
       sol="强纶自主研发的金属纤维毡制品已应用于航空航天领域；金属纤维烧结毡也可用于飞机、舰船燃油过滤与液压系统过滤。",
-      prods=[("滤材事业部","p-felt.html","金属纤维烧结毡，耐高温、可再生"),
-             ("机加工事业部","p-element.html","燃油过滤、液压系统过滤元件")],
-      kpis=[("57","项","授权专利"),("5+1","","参与国标/行标")],
+      prods=[("金属纤维烧结毡","p-felt.html","金属纤维烧结毡，耐高温、可再生"),
+             ("滤芯与精密机加工件","p-element.html","燃油过滤、液压系统过滤元件")],
+      kpis=[("62","项","授权专利"),("5+1","","参与国标/行标")],
       cases="航空航天领域配套；飞机、舰船燃油过滤与液压系统过滤"),
  dict(f="a-auto.html", en="AUTOMOTIVE", zh="汽车", img="img/yarn-carseat.webp", hero="img/hero-jl-yarn.webp",
       claim="座椅加热与尾气处理，<em>都要一根能发热的线</em>",
       pain="座椅加热线需要在反复弯折下保持稳定电阻与寿命；SCR 系统加热与尾气微粒过滤要求耐高温与耐腐蚀。",
       sol="连续不锈钢纱线可用于广泛的可加热纺织品，单独或合股绝缘后提升耐腐蚀、机械阻力与整体弯曲寿命，并使热量通过纺织材料均匀分布、有效防止热点。",
-      prods=[("纱线事业部","p-yarn.html","强纶金属纤维线、包胶线，发热均匀"),
-             ("机加工事业部","p-element.html","尾气微粒过滤与高温气体除尘元件")],
+      prods=[("金属纤维与纱线","p-yarn.html","强纶金属纤维线、包胶线，发热均匀"),
+             ("滤芯与精密机加工件","p-element.html","尾气微粒过滤与高温气体除尘元件")],
       kpis=[("1–100","Ω","米电阻可调"),("1000","芯","芯数可达"),("350–850","℃","耐温范围")],
       cases="汽车座椅加热、SCR 加热系统、尾气微粒过滤"),
  dict(f="a-textile.html", gal=[("img/yarn-rfid.webp","RFID 耐水洗标签"),("img/yarn-heatpad.webp","金属纤维发热片"),("img/yarn-thread.webp","金属纤维缝纫线"),("img/prod-heatwire.webp","强纶金属纤维线")], en="SMART TEXTILE", zh="功能纺织与智能穿戴", img="img/yarn-wearable.webp", hero="img/yarn-wearable.webp",
       claim="把金属<em>织进衣服里</em>",
       pain="智能穿戴的发热与信号传输要求材料柔软、耐水洗、弯折寿命长，普通金属丝难以兼顾。",
       sol="金属纤维可纺可织，制成导电纱、信号线、发热织物与吸音材料，兼具透气性与抗静电功能；公司金属纱线在电热面料领域应用广泛，发热服已用于冬奥会并出口俄罗斯等国家。",
-      prods=[("纱线事业部","p-yarn.html","金属纤维线、信号线、RFID 水洗标用线"),
-             ("热动事业部","p-fabric.html","发热织物、机织布")],
+      prods=[("金属纤维与纱线","p-yarn.html","金属纤维线、信号线、RFID 水洗标用线"),
+             ("耐高温金属纤维制品","p-fabric.html","发热织物、机织布")],
       kpis=[("2","μm","纤维直径低至"),("316L","","标准材质")],
       cases="智能发热马甲、围脖、鞋袜、抱枕、毯子、手套；RFID 水洗标"),
  dict(f="a-other.html", en="OTHERS", zh="其他应用", img="img/media-04.webp", hero="img/plant-06.webp",
       claim="还有很多应用场景，<em>金属纤维都能上</em>",
       pain="新能源、环保、燃气燃烧、医药食品等更多行业，对兼具导电、耐高温与多孔结构的材料有持续需求。",
       sol="金属纤维同时具备导电导热导磁、耐高温耐腐蚀与多孔高比表面积特性，可按不同行业需求加工成纤维、毡、纱线与织物等形态。",
-      prods=[("滤材事业部","p-felt.html","金属纤维烧结毡"),
-             ("纱线事业部","p-yarn.html","金属纤维与纱线"),
-             ("机加工事业部","p-element.html","各类定制滤芯")],
-      kpis=[("5","类","产品"),("57","项","授权专利")],
+      prods=[("金属纤维烧结毡","p-felt.html","金属纤维烧结毡"),
+             ("金属纤维与纱线","p-yarn.html","金属纤维与纱线"),
+             ("滤芯与精密机加工件","p-element.html","各类定制滤芯")],
+      kpis=[("5","类","产品"),("62","项","授权专利")],
       cases="新能源、环保、燃气燃烧、医药食品、电子通讯等"),
 ]
 
-REL = {'a-filtration.html': {'prods': [('media', 'felt'), ('media', 'composite'), ('media', 'alloy'), ('machining', 'fluid'), ('machining', 'hydraulic'), ('machining', 'dust'), ('machining', 'air'), ('machining', 'parts'), ('purify', 'tank'), ('purify', 'trough'), ('purify', 'retrofit'), ('yarn', 'thread')], 'img': 'img/pc-mach-fluid.webp', 'hero': 'img/hero-jl-cart.webp'}, 'a-glass.html': {'prods': [('thermo', 'elastic'), ('thermo', 'braid'), ('thermo', 'tape'), ('thermo', 'rope'), ('thermo', 'felt'), ('yarn', 'tape'), ('yarn', 'cloth')], 'img': 'img/sleeve-06.webp', 'hero': 'img/yarn-glassbelt.webp'}, 'a-emi.html': {'prods': [('yarn', 'spun'), ('yarn', 'thread'), ('yarn', 'cloth'), ('yarn', 'tape'), ('thermo', 'braid'), ('thermo', 'tape')], 'img': 'img/yarn-cloth.webp', 'hero': 'img/hero-jl-blend.webp'}, 'a-aero.html': {'prods': [('media', 'felt'), ('media', 'alloy'), ('thermo', 'felt')], 'img': 'img/pc-media-felt.webp', 'hero': 'img/hero-jl-felt.webp'}, 'a-auto.html': {'prods': [('yarn', 'thread'), ('yarn', 'coat'), ('yarn', 'cloth'), ('thermo', 'rope')], 'img': 'img/yarn-carseat.webp', 'hero': 'img/hero-jl-yarn.webp'}, 'a-textile.html': {'prods': [('yarn', 'thread'), ('yarn', 'coat'), ('yarn', 'spun'), ('yarn', 'fiber'), ('yarn', 'cloth')], 'img': 'img/yarn-wearable.webp', 'hero': 'img/hero-jl-yarn.webp'}, 'a-other.html': {'prods': [('media', 'felt'), ('media', 'alloy'), ('yarn', 'fiber'), ('yarn', 'thread'), ('yarn', 'cloth'), ('thermo', 'felt')], 'img': 'img/other-network.webp', 'hero': 'img/other-network.webp'}}
+REL = {'a-filtration.html': {'prods': [('media', 'felt'), ('media', 'composite'), ('media', 'alloy'), ('machining', 'fluid'), ('machining', 'hydraulic'), ('machining', 'dust'), ('machining', 'air'), ('machining', 'parts'), ('purify', 'tank'), ('purify', 'trough'), ('purify', 'retrofit'), ('yarn', 'thread')], 'img': 'img/pc-mach-fluid.webp', 'hero': 'img/hero-jl-cart.webp'}, 'a-glass.html': {'prods': [('thermo', 'elastic'), ('thermo', 'braid'), ('thermo', 'tape'), ('thermo', 'rope'), ('thermo', 'felt'), ('yarn', 'tape'), ('yarn', 'cloth')], 'img': 'img/sleeve-06.webp', 'hero': 'img/tg-knit2.webp'}, 'a-emi.html': {'prods': [('yarn', 'spun'), ('yarn', 'thread'), ('yarn', 'cloth'), ('yarn', 'tape'), ('thermo', 'braid'), ('thermo', 'tape')], 'img': 'img/ind-emi.webp', 'hero': 'img/hero-jl-blend.webp'}, 'a-aero.html': {'prods': [('media', 'felt'), ('media', 'alloy'), ('thermo', 'felt')], 'img': 'img/ind-aero.webp', 'hero': 'img/hero-jl-felt.webp'}, 'a-auto.html': {'prods': [('yarn', 'thread'), ('yarn', 'coat'), ('yarn', 'cloth'), ('thermo', 'rope')], 'img': 'img/ind-auto.webp', 'hero': 'img/hero-jl-yarn.webp'}, 'a-textile.html': {'prods': [('yarn', 'thread'), ('yarn', 'coat'), ('yarn', 'spun'), ('yarn', 'fiber'), ('yarn', 'cloth')], 'img': 'img/ind-wear.webp', 'hero': 'img/jlw-yarn-spool.webp'}, 'a-other.html': {'prods': [('media', 'felt'), ('media', 'alloy'), ('yarn', 'fiber'), ('yarn', 'thread'), ('yarn', 'cloth'), ('thermo', 'felt')], 'img': 'img/jlw-bag.webp', 'hero': 'img/jlw-felt-dark.webp'}}  # 2026.12.02 甲方8.0：行业页用图不与首页及其他页面重复
 for _i in IND:
     _i.update(REL[_i['f']])
 
+CARD = {"a-filtration.html": "img/media-08.webp", "a-glass.html": "img/sleeve-05.webp", "a-emi.html": "img/jl-yarn-blend.webp",
+        "a-aero.html": "img/media-09.webp", "a-auto.html": "img/yarn-real-silicone.webp", "a-textile.html": "img/jlw-yarn.webp"}  # 8.0：总览卡片图不与方案页重复
 ov_cards = "".join(f"""<article class="mcard rv">
-  <a href="{i['f']}" class="im"><img src="{i['img']}" alt="{i['zh']}" loading="lazy"></a>
+  <a href="{i['f']}" class="im"><img src="{CARD.get(i['f'], i['img'])}" alt="{i['zh']}" loading="lazy"></a>
   <div class="bd"><div class="cat">{i['en']}</div><h3>{i['zh']}</h3><p>{i['pain']}</p>
   <a class="more" href="{i['f']}">查看方案<svg class="i"><use href="#i-arrow"/></svg></a></div>
-</article>""" for i in IND if i['f'] != 'a-other.html') + """<a class="othwide rv" href="a-other.html" style="--bg:url('img/other-network.webp')">
+</article>""" for i in IND if i['f'] != 'a-other.html') + """<a class="othwide rv" href="a-other.html" style="--bg:url('img/jlw-staple.webp')">
   <div><span class="cat">OTHERS · 其他应用</span><h3>您的行业不在上面？也许就是下一个</h3>
   <p>理论上，金属纤维可以用在各行各业。还有很多行业，我们暂时没有接触到、也暂时没有想到——欢迎带着需求来，和我们一起找到新的可能。</p></div>
   <span class="pill pill-gold">探索更多可能<svg class="i"><use href="#i-arrow"/></svg></span>
@@ -107,7 +110,7 @@ def rel_cards(i):
         d, p = PBY[k]
         fit = " contain" if p.get("fit") == "contain" else ""
         out += f'''<a class="rpc rv" href="{d['file']}#{p['id']}"><div class="im{fit}"><img loading="lazy" src="{p['img']}" alt="{p['name']}"></div>
-<div class="bd"><span class="cat">{d['cat']}</span><h3>{p['name']}</h3><p>{p['what']}</p><span class="more">查看产品<svg class="i"><use href="#i-arrow"/></svg></span></div></a>'''
+<div class="bd"><span class="cat">{d['cat']}</span><h3>{p['name']}</h3><p>{INTRO[(d['key'], p['id'])]}</p><span class="more">查看产品<svg class="i"><use href="#i-arrow"/></svg></span></div></a>'''
     return out
 
 

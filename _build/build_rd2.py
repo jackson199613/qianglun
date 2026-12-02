@@ -34,22 +34,25 @@ cnt = {"发明": 11, "实用新型": 44, "外观设计": 2}
 # 2026.11.24 甲方2.0第21条：资料里没有专利证书扫描件，撤掉手画的“证书”图形，改为按类别统计（证书原件扫描件到位后可换成实拍）
 def _pc(n, kind, note):
     return f'<div class="patc"><b class="num">{n}</b><span>项{kind}</span><em>{note}</em></div>'
-cert_tiles = (_pc(11, "发明专利", "国家知识产权局授权") + _pc(44, "实用新型专利", "国家知识产权局授权")
-              + _pc(2, "外观设计专利", "国家知识产权局授权") + '<div class="patc all"><b class="num">57</b><span>项授权专利</span><em>截至 2025 年 10 月</em></div>')
+# 2026.12.02 甲方8.0 第14/18条：授权专利统一为 62 项；专利墙说明调整，不再按方向罗列
+cert_tiles = ('<div class="patc all"><b class="num">62</b><span>项授权专利</span><em>国家知识产权局授权</em></div>'
+              '<div class="patc"><b class="num">5</b><span>项参与制修订国家标准</span><em>见下方标准清单</em></div>'
+              '<div class="patc"><b class="num">1</b><span>项参与制修订行业标准</span><em>见下方标准清单</em></div>'
+              '<div class="patc"><b style="font-family:\'Noto Serif SC\',serif;font-size:44px;font-weight:900">优势</b><span>国家知识产权优势企业</span><em>国家知识产权局</em></div>')
 
 w('patents.html', head(
-    "专利与标准 | 授权专利 57 项 · 国标 5 项 — 强纶新材",
-    "强纶累计授权专利 57 项（发明 11、实用新型 44、外观 2），参与制修订国家标准 5 项、行业标准 1 项，是全国颗粒表征与分检及筛网标委会委员单位。",
+    "专利与标准 | 授权专利 62 项 · 国标 5 项 — 强纶新材",
+    "强纶累计获得授权专利 62 项，参与制修订国家标准 5 项、行业标准 1 项，是全国颗粒表征与分检及筛网标委会委员单位。",
     "强纶专利,专利墙,国家标准,GB/T 20100,金属纤维标准,知识产权优势企业",
     "patents.html")
  + header('rd.html')
  + crumb([("科研创新", "rd.html"), ("专利与标准", None)])
  + page_hero("05", "PATENTS", "专利与标准",
-             "<em>57 项</em>专利，<em>6 项</em>标准",
+             "<em>62 项</em>专利，<em>6 项</em>标准",
              "作为国家知识产权优势企业与全国颗粒表征与分检及筛网标准化技术委员会委员单位，强纶不仅做产品，也参与定义行业的度量方式。",
-             [("57","项","授权专利"),("11","项","发明专利"),("5","项","参与国家标准"),("1","项","参与行业标准")], bg="img/lab-wide-01.webp")
+             [("62","项","授权专利"),("5","项","参与国家标准"),("1","项","参与行业标准")], bg="img/ph-download.webp")
  + f"""<section class="sec"><div class="wrap">{rnav(4)}
-  <div class="sec-h"><h2>专利墙</h2><p>截至 2025 年 10 月，公司累计获得授权专利 57 项，覆盖金属纤维成型、梯度烧结结构、聚结除油与导电纺织等方向。</p></div>
+  <div class="sec-h"><h2>专利墙</h2><p>公司坚持自主创新，累计获得国家知识产权局授权专利 62 项，是国家知识产权优势企业。</p></div>
   <div class="patwall rv">{cert_tiles}</div>
   <p class="tnote">专利证书原件可在来访交流时查阅。</p>
 
@@ -92,7 +95,7 @@ w('coop.html', head(
  + crumb([("科研创新", "rd.html"), ("产学研合作", None)])
  + page_hero("06", "COOPERATION", "产学研合作",
              "把高校的理论，<em>放进车间验证</em>",
-             "公司与多所高校及科研院所保持长期合作：包括联合研发、共建平台、实践基地与孵化器。", bg="img/lab-wide-01.webp")
+             "公司与多所高校及科研院所保持长期合作：包括联合研发、共建平台、实践基地与孵化器。", bg="img/ph-investor.webp")
  + f"""<section class="sec"><div class="wrap">{rnav(5)}
   <div class="g4" style="margin-bottom:34px">
     <div class="card rv"><span class="n">11</span><h3>合作项目</h3><p>联合研发、共建平台与标准化合作</p></div>
@@ -108,7 +111,7 @@ w('coop.html', head(
 # ════════ 科研成果
 w('achievements.html', head(
     "科研成果 | 省市级科技计划项目 — 强纶新材",
-    "强纶承担省级科技计划项目 4 项、市级 2 项，授权专利 57 项，研发成果已应用于过滤净化、功能纺织与航空航天等领域。",
+    "强纶承担省级科技计划项目 4 项、市级 2 项，授权专利 62 项，研发成果已应用于过滤净化、功能纺织与航空航天等领域。",
     "强纶科研成果,科技计划项目,省级项目,STS项目,成果转化",
     "achievements.html")
  + header('rd.html')
@@ -116,13 +119,13 @@ w('achievements.html', head(
  + page_hero("07", "ACHIEVEMENTS", "科研成果",
              "立项之后，<em>要能变成产品</em>",
              "公司承担的省市级科技计划项目大多与在产产品线直接相关——立项课题的目标，就是解决产线上已经遇到的问题。",
-             [("4","项","省级科技计划项目"),("2","项","市级科技计划项目"),("57","项","授权专利"),("12","%+","研发投入占收入")], bg="img/lab-wide-01.webp")
+             [("4","项","省级科技计划项目"),("2","项","市级科技计划项目"),("62","项","授权专利"),("12","%+","研发投入占收入")], bg="img/ph-select.webp")
  + f"""<section class="sec"><div class="wrap">{rnav(6)}
   <div class="sec-h"><h2>科技计划项目</h2><p>项目均围绕公司在产的过滤净化与功能纺织产品线开展。</p></div>
   <div class="g3">
     <article class="card rv"><span class="n">4</span><h3>省级科技计划项目</h3><p>含福建省创新资金项目、STS 项目等，均已立项。</p></article>
     <article class="card rv d1"><span class="n">2</span><h3>市级科技计划项目</h3><p>含龙岩市重大项目、科技小巨人认定资助项目。</p></article>
-    <article class="card rv d2"><span class="n">57</span><h3>授权专利</h3><p>覆盖金属纤维制备、烧结滤材、过滤元件与净化装备。</p></article>
+    <article class="card rv d2"><span class="n">62</span><h3>授权专利</h3><p>覆盖金属纤维制备、烧结滤材、过滤元件与净化装备。</p></article>
   </div>
   <p class="tnote">推荐单位均为龙岩高新技术产业开发区。</p>
 

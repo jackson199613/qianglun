@@ -194,7 +194,7 @@ w('job-detail.html', head(
   </div>
   <div class="art-foot rv">
     <div class="buyrow"><a class="pill pill-ink" href="mailto:hcq@jl-jiber.com">投递简历<svg class="i"><use href="#i-arrow"/></svg></a><a class="pill pill-line" href="tel:05972799968">0597-2799968</a></div>
-    <nav class="art-nav"><a href="jobs.html">← 返回岗位列表</a><a href="culture.html">企业文化 →</a></nav>
+    <nav class="art-nav"><a href="jobs.html">← 返回岗位列表</a><a href="contact.html">联系我们 →</a></nav>
   </div>
 </div></section>"""
  + ENDCTA + footer())

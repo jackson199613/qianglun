@@ -15,7 +15,7 @@ w('selector.html', head(
  + crumb([("选型中心", None)])
  + page_hero("01", "SELECTOR", "选型指南",
              "四步，<em>找到对的过滤方案</em>",
-             "依次选择介质、使用温度、工作压力与过滤精度，系统即时给出推荐产品线；工程师将按您的条件复核并给出正式选型表。", bg="img/mfg-qc-office.webp")
+             "依次选择介质、使用温度、工作压力与过滤精度，系统即时给出推荐产品线；工程师将按您的条件复核并给出正式选型表。", bg="img/jl-cartridge-set.webp")
  + f"""<section class="sec"><div class="wrap">{snav(0)}
   <div class="sel" id="sel">
     <div class="sel-q">
@@ -27,10 +27,10 @@ w('selector.html', head(
         <button data-v="lp" class="on">低压 · ≤ 1 MPa</button><button data-v="mp">中压 · 1 – 5 MPa</button><button data-v="hp">高压 · &gt; 5 MPa</button><button data-v="np">常压 / 不确定</button></div></div>
       <div class="q"><div class="qh"><b class="num">04</b>过滤精度</div><div class="opts" data-k="a">
         <button data-v="coarse">粗滤 · &gt; 20 μm</button><button data-v="mid" class="on">中精度 · 5 – 20 μm</button><button data-v="fine">高精度 · &lt; 5 μm</button><button data-v="unk">不确定</button></div></div>
-      <p class="sel-alt">不是过滤需求？导电纱、金属纤维线、防静电织物请前往 <a href="p-yarn.html">纱线事业部</a> 或 <a href="p-fabric.html">热动事业部</a>。</p>
+      <p class="sel-alt">不是过滤需求？导电纱、金属纤维线、防静电织物请前往 <a href="p-yarn.html">金属纤维与纱线</a> 或 <a href="p-fabric.html">耐高温金属纤维制品</a>。</p>
     </div>
     <div class="sel-r">
-      <div class="r-im"><img id="rImg" src="img/jl-felt.webp" alt="推荐产品"></div>
+      <div class="r-im"><img id="rImg" src="img/jl-cartridge-pleat.webp" alt="推荐产品"></div>
       <div class="r-tx">
         <small>RECOMMENDED · 推荐产品线</small>
         <h3 id="rTitle">金属纤维烧结毡</h3>
@@ -55,10 +55,10 @@ w('selector.html', head(
 (function(){{
   var S={{m:'melt',t:'low',p:'lp',a:'mid'}};
   var R={{
-    melt:{{title:'滤材事业部 · 金属纤维烧结毡',img:'img/jl-felt.webp',desc:'适合高粘度聚合物熔体过滤，过滤面积大、可清洗再生，常用于化纤与薄膜生产线。',alt:['金属纤维烧结毡','熔体滤芯','叶片滤片'],url:'p-felt.html'}},
-    gas:{{title:'机加工事业部 · 除尘滤芯',img:'img/pc-mach-dust.webp',desc:'高温气体除尘与气固分离，耐温耐腐蚀、可反吹清灰、可反复再生。',alt:['除尘滤芯','烧结毡','金属滤袋'],url:'p-element.html'}},
-    liquid:{{title:'机加工事业部 · 工业流体过滤滤芯',img:'img/jl-cartridge-sinter.webp',desc:'水与料液精滤，整体烧结成型、机械强度高，可清洗再生。',alt:['水滤芯','折波滤芯','烧结毡'],url:'p-element.html'}},
-    oil:{{title:'净化事业部 · 强纶收油系统',img:'img/pc-purify-tank.webp',desc:'纯物理聚结除油，不加破乳药剂，油份可回收复用。',alt:['罐式收油系统','槽式收油系统','槽体改造'],url:'p-equipment.html'}}
+    melt:{{title:'金属纤维烧结毡',img:'img/jl-cartridge-pleat.webp',desc:'适合高粘度聚合物熔体过滤，过滤面积大、可清洗再生，常用于化纤与薄膜生产线。',alt:['金属纤维烧结毡','熔体滤芯','叶片滤片'],url:'p-felt.html'}},
+    gas:{{title:'除尘滤芯',img:'img/pc-mach-dust.webp',desc:'高温气体除尘与气固分离，耐温耐腐蚀、可反吹清灰、可反复再生。',alt:['除尘滤芯','烧结毡','金属滤袋'],url:'p-element.html'}},
+    liquid:{{title:'工业流体过滤滤芯',img:'img/jl-cartridge-sinter.webp',desc:'水与料液精滤，整体烧结成型、机械强度高，可清洗再生。',alt:['水滤芯','折波滤芯','烧结毡'],url:'p-element.html'}},
+    oil:{{title:'强纶收油系统',img:'img/pc-purify-tank.webp',desc:'纯物理聚结除油，不加破乳药剂，油份可回收复用。',alt:['罐式收油系统','槽式收油系统','槽体改造'],url:'p-equipment.html'}}
   }};
   var $=function(id){{return document.getElementById(id)}};
   function render(){{
@@ -108,7 +108,7 @@ w('specs.html', head(
  + crumb([("选型中心", "selector.html"), ("参数对照表", None)])
  + page_hero("02", "SPECS", "参数对照表",
              "一张表，<em>看懂精度与通量的取舍</em>",
-             "气泡点压反映大孔孔径——越高孔径越细、精度越高；200Pa 透气值反映通过能力——越大压损越小、流量越大。两者通常此消彼长，选型即是在二者之间取平衡。", bg="img/mfg-qc-office.webp")
+             "气泡点压反映大孔孔径——越高孔径越细、精度越高；200Pa 透气值反映通过能力——越大压损越小、流量越大。两者通常此消彼长，选型即是在二者之间取平衡。", bg="img/jl-cartridge-set.webp")
  + f"""<section class="sec"><div class="wrap">{snav(1)}
   <nav class="pillbar" data-filter=".tbl tbody tr" aria-label="系列筛选">
     <button class="on" data-v="all">全部系列</button><button data-v="KIA3">KIA3 标准系列</button><button data-v="KIA3K">KIA3K 加厚系列</button><button data-v="KIC">KIC 系列</button>

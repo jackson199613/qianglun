@@ -74,110 +74,41 @@ for lv, items in HON.items():
     lis = "".join(f'<div class="row-i" data-tag="{lv}"><span class="dt">{lv}</span><h4>{t}</h4><span class="tg">{lv}</span></div>' for t in items)
     hon_html += f'<div class="rv"><h3 style="font-family:\'Noto Serif SC\',serif;font-size:22px;font-weight:700;margin:52px 0 6px">{lv} <span class="hcnt">{len(items)} 项</span></h3><div class="rows">{lis}</div></div>'
 
+HON_GAL = [
+ ("国家级", [("hon-01", "全国过滤与分离产业技术创新常务理事单位"), ("hon-02", "全国分离机械标准化技术委员会委员单位"),
+            ("hon-04", "全国颗粒表征与分检及筛网标准化技术委员会委员单位"), ("hon-05", "入围第十一届中国创新创业大赛全国赛")]),
+ ("省级", [("hon-09", "福建省省级新型研发机构"), ("hon-10", "福建省知识产权优势企业"), ("hon-13", "省级企业技术中心"),
+          ("hon-14", "省级博士后创新实践基地"), ("hon-16", "福建省专精特新中小企业"), ("hon-17", "高新技术企业"),
+          ("hon-06", "福建省科技型企业"), ("hon-12", "福建省百万职工“五小”创新大赛一等奖")]),
+ ("市级", [("hon-19", "龙岩市科技小巨人领军企业"), ("hon-21", "市级工业设计中心"), ("hon-22", "市级企业技术中心"),
+          ("hon-24", "龙岩市专利奖三等奖")]),
+]
+hon_gal = "".join(
+    f'<div class="hongrp rv"><h3>{lv}</h3><div class="hongal">' + "".join(
+        f'<figure><div class="fr"><img loading="lazy" src="img/{f}.webp" alt="{t}"></div><figcaption>{t}</figcaption></figure>' for f, t in items)
+    + '</div></div>' for lv, items in HON_GAL)
+
 w('honors.html', head(
     "资质荣誉 | 强纶新材",
-    "国家级专精特新“小巨人”、国家高新技术企业、国家知识产权优势企业；省级新型研发机构、省级企业技术中心、博士后创新实践基地等 35 项以上资质荣誉。",
+    "强纶新材资质荣誉：国家级 5 项、省级 9 项、市级 10 项，含省级新型研发机构、省级企业技术中心、博士后创新实践基地、高新技术企业等。",
     "强纶资质,专精特新小巨人,高新技术企业,知识产权优势企业,荣誉证书",
     "honors.html")
  + header('about.html')
  + crumb([("关于强纶", "about.html"), ("资质荣誉", None)])
  + page_hero("05", "HONORS", "资质荣誉",
              "资质不是墙上的纸，<em>是实力的底气</em>",
-             "从国家级专精特新“小巨人”到标准化技术委员单位，公司在技术、知识产权与行业话语权上持续积累。", bg="img/campus-gate-bright.webp")
+             "从标准化技术委员单位到省级新型研发机构，公司在技术、知识产权与行业话语权上持续积累。", bg="img/ph-honor.webp")
  + f"""<section class="sec"><div class="wrap">{anav(4)}
-  <div class="g4" style="margin-bottom:10px">
-    <div class="card rv"><span class="n">8</span><h3>国家级</h3><p>含专精特新“小巨人”、高新技术企业、知识产权优势企业及标委会单位</p></div>
-    <div class="card rv d1"><span class="n">12</span><h3>省级</h3><p>新型研发机构、企业技术中心、博士后创新实践基地等</p></div>
-    <div class="card rv d2"><span class="n">14</span><h3>市级</h3><p>军民融合、科技小巨人领军、工业设计中心、人才类荣誉等</p></div>
-    <div class="card rv d3"><span class="n">3</span><h3>区级</h3><p>潜力成长企业、重点税源企业、先进基层党组织</p></div>
+  <!-- 2026.12.02 甲方8.0 第8条：数量按客户口径（国家级 5、省级 9、市级 10）；不再文字罗列，改为挑选证书图片展示 -->
+  <div class="hon3">
+    <div class="card rv"><span class="n">5</span><h3>国家级</h3></div>
+    <div class="card rv d1"><span class="n">9</span><h3>省级</h3></div>
+    <div class="card rv d2"><span class="n">10</span><h3>市级</h3></div>
   </div>
-  {hon_html}
+  {hon_gal}
   <div class="note" style="margin-top:44px"><b>证书原件</b>：完整资质证书与认证文件可在来访交流时查阅。</div>
 </div></section>"""
  + ENDCTA + footer())
 
 # ───────────────────────────── 6. 企业文化与社会责任
-w('culture.html', head(
-    "企业文化与社会责任 | 强纶新材",
-    "“工业报国、科技强国”的价值观，“协调创新、联合创业、利益共享”的经营理念；近三年研发投入占企业收入 12% 以上。",
-    "强纶企业文化,工业报国,社会责任,员工风采",
-    "culture.html", og_img="img/team-build2021.webp")
- + header('about.html')
- + crumb([("关于强纶", "about.html"), ("企业文化与社会责任", None)])
- + page_hero("06", "CULTURE", "企业文化与社会责任",
-             "工业报国，<em>科技强国</em>",
-             "在不断自我突破的过程中，强纶把价值观凝练为“工业报国、科技强国”；经营上坚持“协调创新、联合创业、利益共享”。",
-             bg="img/team-build2021.webp")
- + f"""<section class="sec"><div class="wrap">{anav(5)}
-  <div class="g3">
-    <article class="card rv"><h3>价值观</h3><p>工业报国、科技强国。把关键材料的国产化，当成企业存在的理由。</p></article>
-    <article class="card rv d1"><h3>经营理念</h3><p>协调创新、联合创业、利益共享。与客户、院校、入驻企业共同成长。</p></article>
-    <article class="card rv d2"><h3>质量观</h3><p>客户至上、产品为王、标准为冠；管理保证、技术支撑、人才为本。</p></article>
-  </div>
-
-  <div class="g2 wide" style="margin-top:88px">
-    <div class="prose rv">
-      <h3 style="margin-top:0">把研发投入花在刀刃上</h3>
-      <p>近三年研发投入占企业收入 <strong>12% 以上</strong>。公司建有省级新型研发机构、省级企业技术中心与博士后创新实践基地，并以创新研究院为平台，整合金纶新材料、金山粉末、柔银新材料、龙象机械等资源，为新材料创业园提供“研发平台 + 专家指导 + 经营服务”的拎包入驻模式。</p>
-      <h3>社会责任</h3>
-      <p>公司承担关键材料国产化任务，产品应用于化纤与薄膜、石油化工、冶金、新能源、环保、玻璃制造、汽车、电子通讯与航空航天等行业，覆盖航天、能源与高端装备等国家重点领域；在地方上带动产业链配套与人才集聚，获评先进基层党组织、龙岩市守合同重信企业等。</p>
-      <h3>员工发展</h3>
-      <p>设立忠诚奖、优秀员工与优秀干部评选，各事业部定期组织团建与文体活动，形成稳定的技术骨干队伍。</p>
-    </div>
-    <div class="rv d1">
-      <div class="gal" style="grid-template-columns:1fr 1fr">
-        <figure><img src="img/team-star2024.webp" alt="2024 年优秀员工表彰" loading="lazy"><figcaption>优秀员工表彰</figcaption></figure>
-        <figure><img src="img/team-loyalty2025.webp" alt="2025 年年终会忠诚奖" loading="lazy"><figcaption>年终会 · 忠诚奖</figcaption></figure>
-        <figure><img src="img/team-build2021.webp" alt="公司团建活动" loading="lazy"><figcaption>公司团建</figcaption></figure>
-        <figure><img src="img/team-yarn2026.webp" alt="纱线事业部团建活动" loading="lazy"><figcaption>纱线事业部活动</figcaption></figure>
-        <figure><img src="img/team-cadre2024.webp" alt="2024 年优秀干部表彰" loading="lazy"><figcaption>优秀干部表彰</figcaption></figure>
-        <figure><img src="img/team-purify.webp" alt="净化事业部团建活动" loading="lazy"><figcaption>净化事业部活动</figcaption></figure>
-        <figure><img src="img/team-thermo.webp" alt="热动事业部团建活动" loading="lazy"><figcaption>热动事业部活动</figcaption></figure>
-        <figure><img src="img/team-dragon2025.webp" alt="中秋节员工慰问" loading="lazy"><figcaption>中秋节慰问</figcaption></figure>
-      </div>
-    </div>
-  </div>
-</div></section>"""
- + ENDCTA + footer())
-
-# ───────────────────────────── 7. 投资者关系
-w('investor.html', head(
-    "投资者关系 | 强纶新材（872336）",
-    "福建强纶新材料股份有限公司，全国中小企业股份转让系统挂牌，证券代码 872336，2017 年 11 月挂牌，2026 年完成定向增发，注册资本增至 4275 万元。",
-    "强纶新材股票,872336,新三板,投资者关系,定向增发",
-    "investor.html")
- + header('about.html')
- + crumb([("关于强纶", "about.html"), ("投资者关系", None)])
- + page_hero("07", "INVESTOR", "投资者关系",
-             "证券代码 <em>872336</em>",
-             "公司于 2017 年 11 月在全国中小企业股份转让系统（新三板）挂牌，持续以规范治理与信息披露回应投资者关切。",
-             [("872336", "", "证券代码"), ("2017", ".11", "挂牌时间"), ("4275", "万", "注册资本（元）")], bg="img/campus-gate-bright.webp")
- + f"""<section class="sec"><div class="wrap">{anav(6)}
-  <div class="g2 wide">
-    <div class="prose rv">
-      <h3 style="margin-top:0">基本信息</h3>
-      <dl class="spec" style="margin-top:0">
-        <dt>公司全称</dt><dd>福建强纶新材料股份有限公司</dd>
-        <dt>英文名称</dt><dd>FUJIAN QL METAL FIBER CO., LTD</dd>
-        <dt>证券简称</dt><dd>强纶新材</dd>
-        <dt>证券代码</dt><dd>872336</dd>
-        <dt>挂牌板块</dt><dd>全国中小企业股份转让系统（新三板）</dd>
-        <dt>挂牌时间</dt><dd>2017 年 11 月</dd>
-        <dt>股改时间</dt><dd>2017 年 6 月</dd>
-        <dt>注册资本</dt><dd>4275 万元（2026 年定增后；设立时 3800 万元）</dd>
-        <dt>统一社会信用代码</dt><dd>91350800753119639E</dd>
-        <dt>注册地址</dt><dd>福建省龙岩市东肖镇经济技术开发区黄邦路 11 号</dd>
-      </dl>
-      <h3>公告与披露</h3>
-      <p>公司定期报告、临时公告以全国中小企业股份转让系统指定信息披露平台发布的内容为准，请投资者以官方披露信息为准，谨慎决策。</p>
-      <p><a class="pill pill-ink" href="https://www.neeq.com.cn/" target="_blank" rel="noopener" style="margin-top:10px">前往全国股转系统查询<svg class="i"><use href="#i-arrow"/></svg></a></p>
-    </div>
-    <aside class="rv d1">
-      <div class="note"><b>投资者关系联络</b><br>电话：0597-2799968<br>地址：福建省龙岩市东肖镇经济技术开发区黄邦路 11 号<br><br>媒体与投资者问询，亦可通过<a href="contact.html" style="border-bottom:2px solid var(--gold)">联系我们</a>页面留言，公司将安排专人回复。</div>
-      <div class="note warn" style="margin-top:20px"><b>风险提示</b><br>本页信息仅供了解公司基本情况，不构成任何投资建议。公司经营数据与财务信息以正式披露的定期报告为准。</div>
-    </aside>
-  </div>
-</div></section>"""
- + ENDCTA + footer())
-
-print('关于强纶：7/7 完成')
+# 2026.12.02 甲方8.0 第9条：企业文化与社会责任、投资者关系两页去掉（旧链接 301 到企业简介）

@@ -51,7 +51,7 @@
       stepEl.querySelector('em').textContent = STEPS[n][1];
       stepEl.querySelector('span').textContent = STEPS[n][2];
       stepEl.classList.add('on');
-    }, n ? 180 : 0);
+    }, n ? 60 : 0);
   }
 
   /* 目标点：logo 图形 + 公司全称字形 */
@@ -126,7 +126,7 @@
     return out;
   }
 
-  var TS = [0, 1.05, 2.3, 3.55, 4.8], DUR = 0.8, T_NAME = 5.6, T_OUT = 7.1, T_END = 7.6;
+  var TS = [0, 0.4, 0.8, 1.2, 1.6], DUR = 0.34, T_NAME = 1.95, T_OUT = 2.5, T_END = 2.75;   // 2026.12.02 甲方8.0：开场动画压缩到约 3 秒
   var X = new Float32Array(K), Y = new Float32Array(K);
 
   function frame(now) {
@@ -136,10 +136,10 @@
     cx.globalCompositeOperation = 'lighter';
     cx.lineCap = 'round'; cx.lineJoin = 'round';
     var cxp = W / 2, cyp = H * 0.45;
-    var draw = ease(e / 0.95);                         // 第 0 段：丝从左往右被拉出来
-    var lag = 0.3, st = e < TS[1] + lag ? 0 : e < TS[2] + lag ? 1 : e < TS[3] + lag ? 2 : e < TS[4] + 0.1 ? 3 : -1;   // 说明文字在形态变到一半时再切换
+    var draw = ease(e / 0.38);                         // 第 0 段：丝从左往右被拉出来
+    var lag = 0.12, st = e < TS[1] + lag ? 0 : e < TS[2] + lag ? 1 : e < TS[3] + lag ? 2 : e < TS[4] + 0.1 ? 3 : -1;   // 说明文字在形态变到一半时再切换
     setStep(st);
-    var burst = e > T_OUT ? (e - T_OUT) : 0;
+    var burst = e > T_OUT ? (e - T_OUT) * 2.4 : 0;
 
     if (e < TS[1] + 0.05) {
       /* 只有一根丝：画一条带辉光的细线，线头有一点火花 */
@@ -158,7 +158,7 @@
     if (e >= TS[1]) {
       for (var i = 0; i < M; i++) {
         var f = F[i], n = 1, fn = 0;
-        for (var s = 4; s >= 1; s--) { var v = (e - TS[s] - f.d * 0.25) / DUR; if (v > 0) { n = s; fn = easeIO(v); break; } }
+        for (var s = 4; s >= 1; s--) { var v = (e - TS[s] - f.d * 0.08) / DUR; if (v > 0) { n = s; fn = easeIO(v); break; } }
         if (n === 4 && !targetsReady) { n = 3; fn = 1; }
         var lum = 1;
         for (var k = 0; k < K; k++) {
@@ -188,7 +188,7 @@
     }
     /* 中心暖光 */
     var gl = cx.createRadialGradient(cxp, cyp, 0, cxp, cyp, Math.max(W, H) * 0.45);
-    var ga = 0.05 + 0.05 * clamp((e - TS[4]) / 1);
+    var ga = 0.05 + 0.05 * clamp((e - TS[4]) / 0.4);
     gl.addColorStop(0, 'rgba(255,200,60,' + ga + ')'); gl.addColorStop(1, 'rgba(255,200,60,0)');
     cx.fillStyle = gl; cx.fillRect(0, 0, W, H);
     if (!done) raf = requestAnimationFrame(frame);
@@ -210,14 +210,14 @@
     try { sessionStorage.setItem('qlIntro7', '1'); } catch (e) {}
     el.classList.add('qi-out');
     document.documentElement.classList.remove('qi-lock');
-    setTimeout(function () { el.remove(); }, 900);
+    setTimeout(function () { el.remove(); }, 400);
   }
   /* 等字体与 logo 就绪（最多 700ms），保证字形采样正确 */
   var img = el.querySelector('.qi-mark img'), waits = [];
   if (img && !img.complete) waits.push(new Promise(function (r) { img.onload = img.onerror = r; }));
   if (document.fonts && document.fonts.load) waits.push(document.fonts.load('900 60px "Noto Serif SC"', '福建强纶新材料股份有限公司').catch(function () {}));
-  Promise.race([Promise.all(waits), new Promise(function (r) { setTimeout(r, 700); })]).then(start);
-  at(11000, finish);
+  Promise.race([Promise.all(waits), new Promise(function (r) { setTimeout(r, 250); })]).then(start);
+  at(4000, finish);
 
   el.querySelector('.qi-skip').onclick = function (e) { e.stopPropagation(); finish(); };
   el.addEventListener('click', finish);

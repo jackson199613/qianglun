@@ -22,7 +22,7 @@ INQ_FORM = QL_DOCS_JS + """<form class="form" id="inqForm" name="inquiry" method
   <label>邮箱<input name="email" type="email" autocomplete="email"></label>
   <label>产品类别
     <select name="cat">
-      <option>净化事业部 · 收油系统</option><option>机加工事业部 · 滤芯与金属构件</option><option>滤材事业部 · 金属烧结毡</option><option>纱线事业部 · 金属纤维纱线</option><option>热动事业部 · 耐高温套管与织带</option><option>不确定 / 请工程师推荐</option>
+      <option>收油净化装备</option><option>滤芯与精密机加工件</option><option>金属纤维烧结毡</option><option>金属纤维与纱线</option><option>耐高温金属纤维制品</option><option>不确定 / 请工程师推荐</option>
     </select></label>
   <label>过滤介质
     <select name="medium"><option>聚合物熔体</option><option>气体 / 烟气</option><option>液体 / 料液</option><option>含油废水 / 萃取液</option><option>其他</option></select></label>
@@ -111,7 +111,7 @@ w('contact.html', head(
  + crumb([("联系我们", None)])
  + page_hero("01", "CONTACT", "联系我们",
              "把应用场景发过来，<em>剩下的交给工程师</em>",
-             "提供介质、温度、压力与过滤精度，并可上传图纸或参数文件；我们会在 1 个工作日内回复初步选型建议。", bg="img/campus-gate-bright.webp")
+             "提供介质、温度、压力与过滤精度，并可上传图纸或参数文件；我们会在 1 个工作日内回复初步选型建议。", bg="img/ph-contact.webp")
  + f"""<section class="sec cdsec"><div class="wrap">
   <div class="sh rv"><h2>各部门<em>联系方式</em></h2><p>按产品直接联系对应事业部，咨询更快；综合业务请联系销售管理部。</p></div>
   <div class="cdepts rv">{"".join(dept_block(d) for d in DEPTS)}
@@ -154,7 +154,7 @@ w('sample.html', head(
  + crumb([("联系我们", "contact.html"), ("样品申请", None)])
  + page_hero("02", "SAMPLE", "样品申请",
              "先拿样品，<em>在你的产线上验证</em>",
-             "可提供免费小样（运费到付），标准现货样品一般 1–3 天寄出；应用场景复杂的项目可安排技术人员入厂试验。", bg="img/campus-gate-bright.webp")
+             "可提供免费小样（运费到付），标准现货样品一般 1–3 天寄出；应用场景复杂的项目可安排技术人员入厂试验。", bg="img/mfg-warehouse-rack.webp")
  + """<section class="sec"><div class="wrap">
   <div class="g2 r5-7 wide">
     <div class="rv">
@@ -178,7 +178,7 @@ w('sample.html', head(
         <label>公司 *<input name="company" required autocomplete="organization"></label>
         <label>邮箱<input name="email" type="email" autocomplete="email"></label>
         <label>申请产品
-          <select name="prod"><option>净化事业部 · 收油系统</option><option>机加工事业部 · 滤芯与金属构件</option><option>滤材事业部 · 金属烧结毡</option><option>纱线事业部 · 金属纤维纱线</option><option>热动事业部 · 耐高温套管与织带</option><option>不确定 / 请工程师推荐</option></select></label>
+          <select name="prod"><option>收油净化装备</option><option>滤芯与精密机加工件</option><option>金属纤维烧结毡</option><option>金属纤维与纱线</option><option>耐高温金属纤维制品</option><option>不确定 / 请工程师推荐</option></select></label>
         <label>规格 / 型号<input name="spec" placeholder="例如 25KIA3，或现用型号"></label>
         <label class="full">用途与应用场景<textarea name="use" placeholder="介质、温度、压力、精度要求，以及希望验证的内容"></textarea></label>
         <label class="full">收件信息 *<textarea name="addr" required placeholder="收件人、电话、详细地址"></textarea></label>

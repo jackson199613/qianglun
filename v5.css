@@ -495,3 +495,55 @@ img[src*="img/pc-"][src][src]{object-fit:contain!important;background:#f6f6f4!im
 @media(min-width:1100px){.ph.has-bg h1{max-width:840px;text-wrap:balance}.ph.has-bg .ph-lead{max-width:34em}}
 /* 4.0 追加：同一行卡片高度不同的时候，卡片底部的“咨询 / 查看”链接统一贴底对齐 */
 .dvps .dvp .bd{flex:1 1 auto}
+/* 2026.12.02 甲方8.0：产品中心只展示产品（图 + 名称 + 一段简介），顶部分类小标题 */
+.pc8wrap .pcbar{margin:0 0 34px;flex-wrap:wrap}
+.pcsec{margin-top:46px}
+.pcsec:first-of-type{margin-top:8px}
+.pch{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:0 0 20px;padding-bottom:12px;border-bottom:2px solid var(--gold)}
+.pch h2{font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;font-size:26px;margin:0;color:var(--ink)}
+.pch p{margin:0;color:var(--muted);font-size:14.5px}
+.pcgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pc8{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -32px rgba(30,34,40,.35);scroll-margin-top:110px}
+.pc8 .im{aspect-ratio:4/3;background:#f3f3f1;overflow:hidden}
+.pc8 .im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.pc8:hover .im img{transform:scale(1.03)}
+.pc8 .bd{padding:20px 22px 24px}
+.pc8 h3{margin:0 0 10px;font-size:20px;font-weight:800;color:var(--ink);letter-spacing:.02em}
+.pc8 p{margin:0;font-size:14.5px;line-height:1.85;color:var(--graphite);text-align:justify;text-justify:inter-ideograph}
+@media(max-width:980px){.pcgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pcgrid{grid-template-columns:1fr}}
+/* 2026.12.02 甲方8.0 第4/5条：企业简介（原文 + 企业相关配图，图文交错） */
+.abz{display:grid;gap:64px;margin-top:10px}
+.abz-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.abz-row.rev .abz-tx{order:2}
+.abz-h{font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;font-size:clamp(24px,2.4vw,32px);margin:0 0 18px;color:var(--ink);padding-left:16px;border-left:5px solid var(--gold)}
+.abz-tx p,.abz-end p{margin:0 0 16px;font-size:16px;line-height:2;color:var(--graphite);text-align:justify;text-justify:inter-ideograph}
+.abz-im{margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 30px 60px -36px rgba(20,18,14,.45)}
+.abz-im img{width:100%;height:100%;object-fit:cover;display:block}
+.abz-im figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);color:var(--ink);font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px}
+.abz-end{background:linear-gradient(135deg,#fff8dc,#fffdf5);border:1px solid #f1e3b0;border-radius:20px;padding:30px 34px}
+.abz-end p{margin:0;font-size:17px;color:var(--ink)}
+.abz-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.abz-info div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.abz-info b{display:block;font-size:13px;color:#a88700;letter-spacing:.06em;margin-bottom:6px}
+.abz-info span{font-size:15px;color:var(--ink)}
+@media(max-width:980px){.abz-row{grid-template-columns:1fr;gap:24px}.abz-row.rev .abz-tx{order:0}.abz-info{grid-template-columns:1fr}}
+/* 2026.12.02 甲方8.0 第8条：资质荣誉图片墙 */
+.hon3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:8px}
+.hon3 .card{display:flex;align-items:baseline;gap:14px}
+.hon3 .card .n{font-size:54px}
+.hon3 .card h3{margin:0}
+.hongrp{margin-top:50px}
+.hongrp h3{font-family:"Noto Serif SC","Songti SC",serif;font-size:22px;font-weight:800;margin:0 0 18px;padding-left:14px;border-left:4px solid var(--gold)}
+.hongal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.hongal figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.hongal .fr{aspect-ratio:4/3;background:#f6f5f1;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hongal .fr img{max-width:92%;max-height:92%;object-fit:contain;box-shadow:0 8px 20px -12px rgba(0,0,0,.35)}
+.hongal figcaption{font-size:13.5px;line-height:1.6;color:var(--ink);text-align:center}
+@media(max-width:980px){.hongal{grid-template-columns:repeat(2,minmax(0,1fr))}.hon3{grid-template-columns:1fr}}
+/* 2026.12.02 甲方8.0 第21条：全站正文两端对齐 */
+main p,main li,main dd,main td,.ph-lead,.ph p,footer .fbrand p{text-align:justify;text-justify:inter-ideograph}
+.jobcall p,.cert p,.othend,[style*="text-align:center"] p,.hongal figcaption,.tnote.c{text-align:center}
+.eqrow{align-items:start}
+.eqrow .eqlist{height:auto}
+.bcard li,.pillbar,.pillbar *,main nav li,.tags,.btns{text-align:left}
