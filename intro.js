@@ -1,4 +1,4 @@
-/* 强纶官网 · 进站动画 v7（2026.11.27，甲方 4.0 第 1 条）
+/* 强纶官网 · 进站动画 v7（2026.11.27，甲方 4.0 第 1 条；2026.12.03 甲方 9.01 删减为 拉丝 → 加捻 → 成字，约 3 秒）
    讲的是产品本身：一根金属丝 → 拉成微米级纤维 → 加捻成线 → 织成布带 → 铺网烧结成毡 → 汇聚成强纶 logo 与公司全称
    画面里从头到尾是同一束纤维在变形，对应强纶的全产业链。
    每次会话播一次；点击 / 按键 / 滚轮 / “跳过”可跳过；?intro=1 强制重放；减少动态效果时不播 */
@@ -51,7 +51,7 @@
       stepEl.querySelector('em').textContent = STEPS[n][1];
       stepEl.querySelector('span').textContent = STEPS[n][2];
       stepEl.classList.add('on');
-    }, n ? 60 : 0);
+    }, n ? 180 : 0);
   }
 
   /* 目标点：logo 图形 + 公司全称字形 */
@@ -126,7 +126,9 @@
     return out;
   }
 
-  var TS = [0, 0.4, 0.8, 1.2, 1.6], DUR = 0.34, T_NAME = 1.95, T_OUT = 2.5, T_END = 2.75;   // 2026.12.02 甲方8.0：开场动画压缩到约 3 秒
+  /* 2026.12.03 甲方9.01 第1条：不加速，按原速度播放；删减内容控制在约 3 秒——只保留 拉丝 → 加捻 → 汇成 logo 与公司全称，
+     去掉织造、烧结两个形态和阶段说明文字 */
+  var SEQ = [0, 1, 4], TS = [0, 0.6, 1.3], DUR = 0.8, T_NAME = 2.0, T_OUT = 2.6, T_END = 3.05;
   var X = new Float32Array(K), Y = new Float32Array(K);
 
   function frame(now) {
@@ -136,10 +138,8 @@
     cx.globalCompositeOperation = 'lighter';
     cx.lineCap = 'round'; cx.lineJoin = 'round';
     var cxp = W / 2, cyp = H * 0.45;
-    var draw = ease(e / 0.38);                         // 第 0 段：丝从左往右被拉出来
-    var lag = 0.12, st = e < TS[1] + lag ? 0 : e < TS[2] + lag ? 1 : e < TS[3] + lag ? 2 : e < TS[4] + 0.1 ? 3 : -1;   // 说明文字在形态变到一半时再切换
-    setStep(st);
-    var burst = e > T_OUT ? (e - T_OUT) * 2.4 : 0;
+    var draw = ease(e / 0.95);                         // 第 0 段：丝从左往右被拉出来
+    var burst = e > T_OUT ? (e - T_OUT) : 0;
 
     if (e < TS[1] + 0.05) {
       /* 只有一根丝：画一条带辉光的细线，线头有一点火花 */
@@ -158,17 +158,17 @@
     if (e >= TS[1]) {
       for (var i = 0; i < M; i++) {
         var f = F[i], n = 1, fn = 0;
-        for (var s = 4; s >= 1; s--) { var v = (e - TS[s] - f.d * 0.08) / DUR; if (v > 0) { n = s; fn = easeIO(v); break; } }
-        if (n === 4 && !targetsReady) { n = 3; fn = 1; }
+        for (var s = SEQ.length - 1; s >= 1; s--) { var v = (e - TS[s] - f.d * 0.25) / DUR; if (v > 0) { n = s; fn = easeIO(v); break; } }
+        if (SEQ[n] === 4 && !targetsReady) { n = 1; fn = 1; }
         var lum = 1;
         for (var k = 0; k < K; k++) {
-          var a = shape(n - 1, i, k, e), ax = a[0], ay = a[1], al = a[2];
-          var b = shape(n, i, k, e);
+          var a = shape(SEQ[n - 1], i, k, e), ax = a[0], ay = a[1], al = a[2];
+          var b = shape(SEQ[n], i, k, e);
           X[k] = ax + (b[0] - ax) * fn; Y[k] = ay + (b[1] - ay) * fn;
           if (k === (K >> 1)) lum = al + (b[2] - al) * fn;
           if (burst) { var s2 = 1 + burst * burst * 9; X[k] = cxp + (X[k] - cxp) * s2; Y[k] = (H / 2) + (Y[k] - H / 2) * s2; }
         }
-        var toName = n === 4 ? fn : 0;
+        var toName = SEQ[n] === 4 ? fn : 0;
         var alpha = Math.min(1, 0.72 * lum) * (burst ? Math.max(0, 1 - burst * 2.4) : 1);
         /* 连成线的纤维：汇聚成字时逐渐淡出 */
         if (toName < 0.98) {
@@ -188,7 +188,7 @@
     }
     /* 中心暖光 */
     var gl = cx.createRadialGradient(cxp, cyp, 0, cxp, cyp, Math.max(W, H) * 0.45);
-    var ga = 0.05 + 0.05 * clamp((e - TS[4]) / 0.4);
+    var ga = 0.05 + 0.05 * clamp((e - TS[2]) / 1);
     gl.addColorStop(0, 'rgba(255,200,60,' + ga + ')'); gl.addColorStop(1, 'rgba(255,200,60,0)');
     cx.fillStyle = gl; cx.fillRect(0, 0, W, H);
     if (!done) raf = requestAnimationFrame(frame);
@@ -210,14 +210,14 @@
     try { sessionStorage.setItem('qlIntro7', '1'); } catch (e) {}
     el.classList.add('qi-out');
     document.documentElement.classList.remove('qi-lock');
-    setTimeout(function () { el.remove(); }, 400);
+    setTimeout(function () { el.remove(); }, 900);
   }
   /* 等字体与 logo 就绪（最多 700ms），保证字形采样正确 */
   var img = el.querySelector('.qi-mark img'), waits = [];
   if (img && !img.complete) waits.push(new Promise(function (r) { img.onload = img.onerror = r; }));
   if (document.fonts && document.fonts.load) waits.push(document.fonts.load('900 60px "Noto Serif SC"', '福建强纶新材料股份有限公司').catch(function () {}));
-  Promise.race([Promise.all(waits), new Promise(function (r) { setTimeout(r, 250); })]).then(start);
-  at(4000, finish);
+  Promise.race([Promise.all(waits), new Promise(function (r) { setTimeout(r, 700); })]).then(start);
+  at(6000, finish);
 
   el.querySelector('.qi-skip').onclick = function (e) { e.stopPropagation(); finish(); };
   el.addEventListener('click', finish);

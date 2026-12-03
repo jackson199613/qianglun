@@ -34,7 +34,7 @@ cnt = {"发明": 11, "实用新型": 44, "外观设计": 2}
 # 2026.11.24 甲方2.0第21条：资料里没有专利证书扫描件，撤掉手画的“证书”图形，改为按类别统计（证书原件扫描件到位后可换成实拍）
 def _pc(n, kind, note):
     return f'<div class="patc"><b class="num">{n}</b><span>项{kind}</span><em>{note}</em></div>'
-# 2026.12.02 甲方8.0 第14/18条：授权专利统一为 62 项；专利墙说明调整，不再按方向罗列
+# 2026.12.02 甲方8.0 第14/18条：授权专利统一为 62 项；专利墙说明调整，不再按方向罗列；12.03 甲方9.01 第7条：不叫「专利墙」，改为通俗的「专利成果」
 cert_tiles = ('<div class="patc all"><b class="num">62</b><span>项授权专利</span><em>国家知识产权局授权</em></div>'
               '<div class="patc"><b class="num">5</b><span>项参与制修订国家标准</span><em>见下方标准清单</em></div>'
               '<div class="patc"><b class="num">1</b><span>项参与制修订行业标准</span><em>见下方标准清单</em></div>'
@@ -43,7 +43,7 @@ cert_tiles = ('<div class="patc all"><b class="num">62</b><span>项授权专利<
 w('patents.html', head(
     "专利与标准 | 授权专利 62 项 · 国标 5 项 — 强纶新材",
     "强纶累计获得授权专利 62 项，参与制修订国家标准 5 项、行业标准 1 项，是全国颗粒表征与分检及筛网标委会委员单位。",
-    "强纶专利,专利墙,国家标准,GB/T 20100,金属纤维标准,知识产权优势企业",
+    "强纶专利,专利成果,国家标准,GB/T 20100,金属纤维标准,知识产权优势企业",
     "patents.html")
  + header('rd.html')
  + crumb([("科研创新", "rd.html"), ("专利与标准", None)])
@@ -52,7 +52,7 @@ w('patents.html', head(
              "作为国家知识产权优势企业与全国颗粒表征与分检及筛网标准化技术委员会委员单位，强纶不仅做产品，也参与定义行业的度量方式。",
              [("62","项","授权专利"),("5","项","参与国家标准"),("1","项","参与行业标准")], bg="img/ph-download.webp")
  + f"""<section class="sec"><div class="wrap">{rnav(4)}
-  <div class="sec-h"><h2>专利墙</h2><p>公司坚持自主创新，累计获得国家知识产权局授权专利 62 项，是国家知识产权优势企业。</p></div>
+  <div class="sec-h"><h2>专利成果</h2><p>公司坚持自主创新，累计获得国家知识产权局授权专利 62 项，是国家知识产权优势企业。</p></div>
   <div class="patwall rv">{cert_tiles}</div>
   <p class="tnote">专利证书原件可在来访交流时查阅。</p>
 
@@ -99,12 +99,15 @@ w('coop.html', head(
  + f"""<section class="sec"><div class="wrap">{rnav(5)}
   <div class="g4" style="margin-bottom:34px">
     <div class="card rv"><span class="n">11</span><h3>合作项目</h3><p>联合研发、共建平台与标准化合作</p></div>
-    <div class="card rv d1"><span class="n">9</span><h3>合作机构</h3><p>高校、科研院所与标准研究机构</p></div>
+    <div class="card rv d1"><span class="n">11</span><h3>合作机构</h3><p>高校、科研院所与标准研究机构</p></div>
     <div class="card rv d2"><span class="n">1</span><h3>博士后基地</h3><p>省级博士后创新实践基地</p></div>
     <div class="card rv d3"><span class="n">1</span><h3>研究生基地</h3><p>研究生专业实践基地（龙岩学院）</p></div>
   </div>
-  <div class="rows">{coop_rows}</div>
-  <div class="note" style="margin-top:40px"><b>外部技术支持</b>：公司与天津大学、上海化工研究院、中南大学等名校保持长期合作交流，并拥有一系列专业测试仪器与完善的材料性能分析体系。</div>
+  <!-- 2026.12.03 甲方9.01 第8条：合作机构 11 家；下面不再罗列学校名称，改放合作照片 -->
+  <div class="coopgal">
+    <figure class="rv"><img src="img/coop-xmut.webp" alt="厦门理工学院实践教学基地授牌" loading="lazy"><figcaption>厦门理工学院 · 实践教学基地</figcaption></figure>
+    <figure class="rv d1"><img src="img/coop-lyu.webp" alt="龙岩学院实习实训基地授牌" loading="lazy"><figcaption>龙岩学院 · 实习实训基地</figcaption></figure>
+  </div>
 </div></section>"""
  + ENDCTA + footer())
 

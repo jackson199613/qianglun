@@ -44,14 +44,14 @@ w('lab.html', head(
     "研发中心与实验室 | 强纶新材料创新研究院",
     "强纶新材料创新研究院拥有省级新型研发机构、省级企业技术中心与省级博士后创新实践基地，配备材料与应用实验室与电镜室。",
     "强纶研究院,研发中心,实验室,省级新型研发机构,博士后创新实践基地",
-    "lab.html", og_img="img/news/news08-0.webp")
+    "lab.html", og_img="img/lab-chem-02.webp")
  + header('rd.html')
  + crumb([("科研创新", "rd.html"), ("研发中心与实验室", None)])
  + page_hero("03", "R&D CENTER", "研发中心与实验室",
              "研发源于车间实践，<em>创新用于高端领域</em>",
              "强纶新材料创新研究院不同于其他科研院所：研发从车间里的真实问题出发，成果应用于航空航天等高端先进领域，拥有研究团队与多维测试中心。",
              [("3","项","省级研发平台"),("5","大","制研平台"),("12","%+","研发投入占收入"),("200","+","员工人数")],
-             bg="img/news/news08-0.webp")
+             bg="img/lab-chem-02.webp")
  + f"""<section class="sec"><div class="wrap">{rnav(2)}
   <div class="sec-h"><h2>研发平台</h2><p>研究院设有多个专业研究室，覆盖材料制备、成型工艺、过滤净化与应用开发。</p></div>
   <div class="g3">
@@ -63,15 +63,16 @@ w('lab.html', head(
   <div class="sec-h" style="margin:86px 0 26px"><h2>实验室实景</h2>
     <p>材料与应用实验室、样品前处理区、仪器分析区与电镜室，以下均为实拍。</p></div>
   <!-- 2026.12.02 甲方8.0 第15/16条：去掉中试两张；实验室图片不与首页、科研总览、检测能力重复 -->
+  <!-- 2026.12.03 甲方9.01：研究院展厅图移到企业简介；来访合影移到产学研合作；实拍保持原比例不裁成细条 -->
   <div class="gal bento">
-    <figure class="big"><img src="img/lab-chem-02.webp" alt="分析天平与试剂区" loading="lazy"><figcaption>分析天平与试剂区</figcaption></figure>
-    <figure><img src="img/lab-op-02.webp" alt="仪器操作与数据读取" loading="lazy"><figcaption>仪器操作与数据读取</figcaption></figure>
-    <figure><img src="img/news/news19-0.webp" alt="研发人员实验" loading="lazy"><figcaption>研发人员实验</figcaption></figure>
-  </div>
-  <div class="gal c3" style="margin-top:14px">
+    <figure class="big"><img src="img/lab-op-02.webp" alt="仪器操作与数据读取" loading="lazy"><figcaption>仪器操作与数据读取</figcaption></figure>
     <figure><img src="img/sem-sample.webp" alt="电镜样品装载" loading="lazy"><figcaption>电镜样品装载</figcaption></figure>
     <figure><img src="img/news/news17-0.webp" alt="研究院展厅讲解" loading="lazy"><figcaption>研究院展厅讲解</figcaption></figure>
-    <figure><img src="img/news/news08-3.webp" alt="研究院来访交流" loading="lazy"><figcaption>研究院来访交流</figcaption></figure>
+  </div>
+  <div class="gal c3" style="margin-top:14px">
+    <figure><img src="img/sem-media-01.webp" alt="电镜下的金属纤维滤料" loading="lazy"><figcaption>电镜下的金属纤维滤料</figcaption></figure>
+    <figure><img src="img/sem-mesh-01.webp" alt="电镜下的金属丝网" loading="lazy"><figcaption>电镜下的金属丝网</figcaption></figure>
+    <figure><img src="img/news/news17-1.webp" alt="研究院来访交流" loading="lazy"><figcaption>研究院来访交流</figcaption></figure>
   </div>
 
 </div></section>"""
@@ -92,22 +93,14 @@ w('testing.html', head(
  + f"""<section class="sec"><div class="wrap">{rnav(3)}
   <div class="sec-h"><h2>检测设备</h2>
     <p>以下为公司自有的主要分析设备，均为实拍。复杂课题可联合高校院所共同攻关。</p></div>
-  <div class="g2 wide eqrow">
-    <div class="rv">
-      <figure class="eqfig"><img src="img/sem-screen.webp" alt="扫描电镜下的金属纤维形貌与能谱分析" loading="lazy">
-        <figcaption><b>形貌与成分同步分析</b>电镜下可直接读出纤维直径、搭接形态与烧结结合点，配合能谱判定元素组成。</figcaption></figure>
-    </div>
-    <div class="rv d1">
-      <div class="eqlist">
-        <div class="eq"><img src="img/eq-afs.webp" alt="GGX-810 原子荧光光度计" loading="lazy">
-          <div><h4>原子荧光光度计</h4><span class="mod">GGX-810</span>
-            <p>金属元素含量分析，用于材质判定、杂质控制与来料验证。</p></div></div>
-        <div class="eq"><img src="img/eq-sem-col.webp" alt="电镜镜筒与探测器" loading="lazy">
-          <div><h4>电镜镜筒与探测器</h4><span class="mod">二次电子 / 背散射</span>
-            <p>不同探测模式分别用于表面形貌与成分衬度观察。</p></div></div>
-
-      </div>
-    </div>
+  <!-- 2026.12.03 甲方9.01 第6条：原来左大图右两条，右下空出一块；改为三张同尺寸设备卡片 -->
+  <div class="eq3">
+    <figure class="rv"><img src="img/sem-screen.webp" alt="扫描电镜下的金属纤维形貌与能谱分析" loading="lazy">
+      <figcaption><h4>扫描电镜与能谱</h4><span class="mod">形貌与成分同步分析</span><p>电镜下可直接读出纤维直径、搭接形态与烧结结合点，配合能谱判定元素组成。</p></figcaption></figure>
+    <figure class="rv d1"><img src="img/eq-afs.webp" alt="GGX-810 原子荧光光度计" loading="lazy">
+      <figcaption><h4>原子荧光光度计</h4><span class="mod">GGX-810</span><p>金属元素含量分析，用于材质判定、杂质控制与来料验证。</p></figcaption></figure>
+    <figure class="rv d2"><img src="img/eq-sem-col.webp" alt="电镜镜筒与探测器" loading="lazy">
+      <figcaption><h4>电镜镜筒与探测器</h4><span class="mod">二次电子 / 背散射</span><p>不同探测模式分别用于表面形貌与成分衬度观察。</p></figcaption></figure>
   </div>
 
   <div class="g2 wide reprow" style="margin-top:82px">

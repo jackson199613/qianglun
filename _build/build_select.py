@@ -30,7 +30,7 @@ w('selector.html', head(
       <p class="sel-alt">不是过滤需求？导电纱、金属纤维线、防静电织物请前往 <a href="p-yarn.html">金属纤维与纱线</a> 或 <a href="p-fabric.html">耐高温金属纤维制品</a>。</p>
     </div>
     <div class="sel-r">
-      <div class="r-im"><img id="rImg" src="img/jl-cartridge-pleat.webp" alt="推荐产品"></div>
+      <div class="r-im"><img id="rImg" src="img/pc-media-felt.webp" alt="推荐产品"></div>
       <div class="r-tx">
         <small>RECOMMENDED · 推荐产品线</small>
         <h3 id="rTitle">金属纤维烧结毡</h3>
@@ -55,9 +55,10 @@ w('selector.html', head(
 (function(){{
   var S={{m:'melt',t:'low',p:'lp',a:'mid'}};
   var R={{
-    melt:{{title:'金属纤维烧结毡',img:'img/jl-cartridge-pleat.webp',desc:'适合高粘度聚合物熔体过滤，过滤面积大、可清洗再生，常用于化纤与薄膜生产线。',alt:['金属纤维烧结毡','熔体滤芯','叶片滤片'],url:'p-felt.html'}},
+    // 2026.12.03 甲方9.01 第9条：推荐图与推荐产品一致，用产品中心同一张产品图
+    melt:{{title:'金属纤维烧结毡',img:'img/pc-media-felt.webp',desc:'适合高粘度聚合物熔体过滤，过滤面积大、可清洗再生，常用于化纤与薄膜生产线。',alt:['金属纤维烧结毡','熔体滤芯','叶片滤片'],url:'p-felt.html'}},
     gas:{{title:'除尘滤芯',img:'img/pc-mach-dust.webp',desc:'高温气体除尘与气固分离，耐温耐腐蚀、可反吹清灰、可反复再生。',alt:['除尘滤芯','烧结毡','金属滤袋'],url:'p-element.html'}},
-    liquid:{{title:'工业流体过滤滤芯',img:'img/jl-cartridge-sinter.webp',desc:'水与料液精滤，整体烧结成型、机械强度高，可清洗再生。',alt:['水滤芯','折波滤芯','烧结毡'],url:'p-element.html'}},
+    liquid:{{title:'工业流体过滤滤芯',img:'img/pc-mach-fluid.webp',desc:'水与料液精滤，整体烧结成型、机械强度高，可清洗再生。',alt:['水滤芯','折波滤芯','烧结毡'],url:'p-element.html'}},
     oil:{{title:'强纶收油系统',img:'img/pc-purify-tank.webp',desc:'纯物理聚结除油，不加破乳药剂，油份可回收复用。',alt:['罐式收油系统','槽式收油系统','槽体改造'],url:'p-equipment.html'}}
   }};
   var $=function(id){{return document.getElementById(id)}};

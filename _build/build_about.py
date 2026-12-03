@@ -23,16 +23,15 @@ w('about.html', head(
     "企业简介 | 福建强纶新材料股份有限公司",
     "强纶新材创立于2002年，坐落福建龙岩，2017年股改并新三板挂牌（872336）。国家级专精特新“小巨人”企业，聚焦滤材滤器、流体净化、电热材料、多孔材料、特种纺织五大方向。",
     "强纶新材,福建强纶,金属纤维企业,872336,专精特新小巨人,企业简介",
-    "about.html", schema=schema_org, og_img="img/campus-gate-bright.webp")
+    "about.html", schema=schema_org, og_img="img/about-aerial.webp")
  + header('about.html')
  + crumb([("关于强纶", None)])
  + page_hero("01", "ABOUT", "企业简介",
              "福建强纶新材料<em>股份有限公司</em>",
              "",
-             [("2002", "", "创立年份"), ("872336", "", "新三板代码"), ("200", "+", "员工人数"), ("40", "亩", "自有工业用地")],
-             bg="img/campus-gate-bright.webp")
+             [("2002", "", "创立年份"), ("872336", "", "新三板代码"), ("200", "+", "员工人数"), ("40", "亩", "自有工业用地")])
  + f"""<section class="sec"><div class="wrap">{anav(0)}
-  <!-- 2026.12.02 甲方8.0 第4/5条：企业简介完全按《1.公司简介.docx》原文，不做修改；配图换成与企业整体相关的照片 -->
+  <!-- 2026.12.02 甲方8.0 第4/5条：企业简介完全按《1.公司简介.docx》原文，不做修改。2026.12.03 甲方9.01 第2条：配图改为研究院大厅、研究院展厅、厂区全景 -->
   <div class="abz">
     <div class="abz-row rv">
       <div class="abz-tx">
@@ -40,14 +39,14 @@ w('about.html', head(
         <p>{P[0]}</p>
         <p>{P[1]}</p>
       </div>
-      <figure class="abz-im"><img src="img/about-workshop.webp" alt="强纶新材生产车间" loading="lazy"><figcaption>生产车间</figcaption></figure>
+      <figure class="abz-im"><img src="img/about-hall.webp" alt="龙岩高新区新材料创新创业园 · 强纶新材料创新研究院大厅" loading="lazy"><figcaption>研究院大厅</figcaption></figure>
     </div>
     <div class="abz-row rev rv">
       <div class="abz-tx">
         <p>{P[2]}</p>
         <p>{P[3]}</p>
       </div>
-      <figure class="abz-im"><img src="img/about-warehouse.webp" alt="强纶新材成品仓库" loading="lazy"><figcaption>成品仓库</figcaption></figure>
+      <figure class="abz-im"><img src="img/about-showroom.webp" alt="强纶新材料创新研究院展厅" loading="lazy"><figcaption>研究院展厅</figcaption></figure>
     </div>
     <div class="abz-row rv">
       <div class="abz-tx">
@@ -93,7 +92,7 @@ w('history.html', head(
     <div class="tl">{tl_html}</div>
     <aside class="rv d1">
       <div class="gal c3" style="grid-template-columns:1fr">
-        <figure><img src="img/plant-03.webp" alt="强纶新材生产车间" loading="lazy"><figcaption>生产车间</figcaption></figure>
+        <figure style="aspect-ratio:auto"><img src="img/campus-gate.webp" alt="福建强纶新材料股份有限公司大门" loading="lazy" style="aspect-ratio:2200/982;height:auto"><figcaption>公司大门</figcaption></figure>
       </div>
       <div class="note" style="margin-top:20px"><b>注册资本变化</b><br>2002 年设立 3800 万元 → 2026 年完成定向增发，增至 4275 万元。</div>
     </aside>

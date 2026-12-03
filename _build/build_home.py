@@ -185,13 +185,13 @@ html = head(
       </div>
       <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a class="pill pill-gold" href="rd.html">进入科研创新{ARW}</a><a class="pill pill-line" href="lab.html">研发中心与实验室</a></div>
     </div>
-    <div class="labwall rv">
-      <figure class="w"><img loading="lazy" src="img/lab-wide-01.webp" alt="理化实验室"><figcaption>理化实验室</figcaption></figure>
-      <figure class="t"><img loading="lazy" src="img/news/news14-2.webp" alt="强纶新材展厅"><figcaption>展厅</figcaption></figure>
+    <div class="labwall u6 rv">
+      <figure><img loading="lazy" src="img/lab-wide-01.webp" alt="理化实验室"><figcaption>理化实验室</figcaption></figure>
+      <figure><img loading="lazy" src="img/news/news08-2.webp" alt="研发人员实验检测" style="object-position:50% 12%"><figcaption>实验检测</figcaption></figure>
       <figure><img loading="lazy" src="img/lab-chem-03.webp" alt="化学分析"><figcaption>化学分析</figcaption></figure>
       <figure><img loading="lazy" src="img/lab-op-01.webp" alt="检测分析"><figcaption>检测分析</figcaption></figure>
       <figure><img loading="lazy" src="img/eq-sem.webp" alt="扫描电镜"><figcaption>扫描电镜</figcaption></figure>
-      <figure class="w"><img loading="lazy" src="img/lab-chem-04.webp" alt="化学分析实验台"><figcaption>化学分析实验台</figcaption></figure>
+      <figure><img loading="lazy" src="img/lab-chem-04.webp" alt="化学分析实验台"><figcaption>化学分析实验台</figcaption></figure>
     </div>
   </div>
 </section>

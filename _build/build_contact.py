@@ -112,12 +112,7 @@ w('contact.html', head(
  + page_hero("01", "CONTACT", "联系我们",
              "把应用场景发过来，<em>剩下的交给工程师</em>",
              "提供介质、温度、压力与过滤精度，并可上传图纸或参数文件；我们会在 1 个工作日内回复初步选型建议。", bg="img/ph-contact.webp")
- + f"""<section class="sec cdsec"><div class="wrap">
-  <div class="sh rv"><h2>各部门<em>联系方式</em></h2><p>按产品直接联系对应事业部，咨询更快；综合业务请联系销售管理部。</p></div>
-  <div class="cdepts rv">{"".join(dept_block(d) for d in DEPTS)}
-    <div class="cdept"><h3><i>{PHONE_SVG}</i>办公地址</h3><ul class="offs">{"".join(f'<li><span class="who">{n}：</span><span>{a}</span></li>' for n, a in OFFICES)}</ul></div>
-  </div>
-</div></section>
+ + f"""<!-- 2026.12.03 甲方9.01 第10条：去掉「各部门联系方式」板块 -->
 <section class="sec alt"><div class="wrap">
   <div class="g2 r5-7 wide">
     <div class="rv">
