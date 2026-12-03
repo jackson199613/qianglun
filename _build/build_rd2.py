@@ -98,7 +98,7 @@ w('coop.html', head(
              "公司与多所高校及科研院所保持长期合作：包括联合研发、共建平台、实践基地与孵化器。", bg="img/ph-investor.webp")
  + f"""<section class="sec"><div class="wrap">{rnav(5)}
   <div class="g4" style="margin-bottom:34px">
-    <div class="card rv"><span class="n">12</span><h3>合作项目</h3><p>联合研发、共建平台与标准化合作</p></div>
+    <div class="card rv"><span class="n">11</span><h3>合作项目</h3><p>联合研发、共建平台与标准化合作</p></div>
     <div class="card rv d1"><span class="n">11</span><h3>合作机构</h3><p>高校、科研院所与标准研究机构</p></div>
     <div class="card rv d2"><span class="n">1</span><h3>博士后基地</h3><p>省级博士后创新实践基地</p></div>
     <div class="card rv d3"><span class="n">1</span><h3>研究生基地</h3><p>研究生专业实践基地（龙岩学院）</p></div>
