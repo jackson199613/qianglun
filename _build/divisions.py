@@ -90,7 +90,7 @@ DIVS = [
         "products": [
             {"id": "hydraulic", "name": "液压滤芯", "img": "img/pc-mach-hydraulic.webp",
              "what": "滤芯板块完成滤材裁切、折叠、成型、粘接、端盖组装、密封试压全流程作业，可定制生产。", "feats": [], "scenes": []},
-            {"id": "dust", "name": "除尘滤芯", "img": "img/pc-mach-dust-v10.webp",
+            {"id": "dust", "name": "除尘滤芯", "img": "img/pc-mach-dust-v10b.webp",
              "what": "滤芯板块完成滤材裁切、折叠、成型、粘接、端盖组装、密封试压全流程作业，可定制生产。", "feats": [], "scenes": []},
             {"id": "air", "name": "空压机滤芯", "img": "img/pc-mach-air.webp",
              "what": "滤芯板块完成滤材裁切、折叠、成型、粘接、端盖组装、密封试压全流程作业，可定制生产。", "feats": [], "scenes": []},
