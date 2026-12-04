@@ -41,7 +41,7 @@ html = head(
     "强纶依托强纶新材料创新研究院，围绕金属纤维“更细、更均匀、更耐用”持续攻关，打通从纤维、烧结成型到过滤元器件与净化装备的完整技术链。",
     bg="img/ph-rd.webp") + f'''
 <main>
-<section class="sec" style="padding-top:40px"><div class="wrap">
+<section class="sec" style="padding-top:40px;padding-bottom:48px"><div class="wrap">  <!-- 2026.12.04 甲方11.0 第2条：研究院与「四大技术方向」之间间隔太宽，收紧 -->
   {rnav(0)}
   <div class="abt hm-abt">
     <div class="pic rv"><img src="img/lab-wide-02.webp" alt="强纶新材料创新研究院实验室"></div>
@@ -59,7 +59,7 @@ html = head(
   </div>
 </div></section>
 
-<section class="sec alt"><div class="wrap">
+<section class="sec alt" style="padding-top:56px"><div class="wrap">
   <div class="sh rv"><h2>四大<em>技术方向</em></h2><p>每个技术方向都对应具体的产品，研发成果可以快速转化为客户手中的产品。</p></div>
   <div class="tpls">{tech}</div>
 </div></section>

@@ -566,3 +566,6 @@ main p,main li,main dd,main td,.ph-lead,.ph p,footer .fbrand p{text-align:justif
 .coopgal img{width:100%;height:100%;object-fit:cover;display:block}
 .coopgal figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.93);color:var(--ink);font-size:14px;font-weight:600;padding:7px 16px;border-radius:999px}
 @media(max-width:760px){.coopgal{grid-template-columns:1fr}}
+/* 2026.12.04 甲方11.0 第1条：行业页相关产品——简介完整展示、不跳转 */
+.rpc.rpc-full p{display:block;-webkit-line-clamp:unset;overflow:visible}
+.rpc.rpc-full:hover{transform:none;box-shadow:none}

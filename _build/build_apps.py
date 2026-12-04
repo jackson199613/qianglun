@@ -79,32 +79,45 @@ REL = {'a-filtration.html': {'prods': [('purify', 'tank'), ('purify', 'trough'),
 for _i in IND:
     _i.update(REL[_i['f']])
 
-CARD = {"a-filtration.html": "img/media-08.webp", "a-glass.html": "img/sleeve-05.webp", "a-emi.html": "img/jl-yarn-blend.webp",
-        "a-textile.html": "img/jlw-yarn.webp", "a-burner.html": "img/media-03.webp", "a-hydrogen.html": "img/media-05.webp"}  # 8.0：总览卡片图不与方案页重复（10.01 新增两个行业用材料实拍）
-ov_cards = "".join(f"""<article class="mcard rv">
-  <a href="{i['f']}" class="im"><img src="{CARD.get(i['f'], i['img'])}" alt="{i['zh']}" loading="lazy"></a>
-  <div class="bd"><div class="cat">{i['en']}</div><h3>{i['zh']}</h3><p>{i['pain']}</p>
-  <a class="more" href="{i['f']}">查看方案<svg class="i"><use href="#i-arrow"/></svg></a></div>
-</article>""" for i in IND if i['f'] != 'a-other.html') + """<a class="othwide rv" href="a-other.html" style="--bg:url('img/jlw-staple.webp')">
-  <div><span class="cat">OTHERS · 其他应用</span><h3>您的行业不在上面？也许就是下一个</h3>
-  <p>理论上，金属纤维可以用在各行各业。还有很多行业，我们暂时没有接触到、也暂时没有想到——欢迎带着需求来，和我们一起找到新的可能。</p></div>
-  <span class="pill pill-gold">探索更多可能<svg class="i"><use href="#i-arrow"/></svg></span>
-</a>"""
+# 2026.12.04 甲方11.0 第3条：点「应用领域」直接出所有产品，上方按行业做小分类——效果参照「产品中心」
+def indbar(cur):
+    items = [("全部", "applications.html")] + [(i["zh"], i["f"]) for i in IND]
+    return '<nav class="pillbar pcbar" aria-label="应用领域分类">' + "".join(
+        f'<a class="pb {"on" if u == cur else ""}" href="{u}">{t}</a>' for t, u in items) + "</nav>"
+
+
+def ind_cards(i):
+    out = ""
+    for k in i["prods"]:
+        d, p = PBY[k[:2]]
+        label = k[2] if len(k) > 2 else p['name']
+        out += f'''<article class="pc8 rv">
+  <div class="im"><img loading="lazy" src="{p['img']}" alt="{label}"></div>
+  <div class="bd"><h3>{label}</h3><p>{INTRO[(d['key'], p['id'])]}</p></div>
+</article>'''
+    return out
+
+
+ov_secs = "".join(f'''<div class="pcsec" id="ind-{i['f'][2:-5]}"><div class="pch rv"><h2>{i['zh']}</h2><p>{i['pain']}</p></div>
+<div class="pcgrid">{ind_cards(i)}</div></div>''' for i in IND)
 
 w('applications.html', head(
-    "应用方案 | 过滤分离 · 功能纺织 · 玻璃制造 · 燃烧器 · 制氢与液流电池 · 电磁屏蔽",
-    "强纶金属纤维材料的行业应用方案：过滤分离、功能纺织与智能穿戴、玻璃制造、燃烧器用多孔材料、水电解制氢及液流电池集流体、电磁屏蔽与防静电。",
+    "应用领域 | 过滤分离 · 功能纺织 · 玻璃制造 · 燃烧器 · 制氢与液流电池 · 电磁屏蔽",
+    "强纶金属纤维材料的应用领域与对应产品：过滤分离、功能纺织与智能穿戴、玻璃制造、燃烧器用多孔材料、水电解制氢及液流电池集流体、电磁屏蔽与防静电、其他应用。",
     "金属纤维应用,过滤分离方案,智能穿戴,玻璃制造,燃烧器多孔材料,水电解制氢,液流电池集流体,电磁屏蔽,防静电",
     "applications.html", og_img="img/pc-mach-fluid.webp")
  + header('applications.html')
- + crumb([("应用方案", None)])
- + page_hero("01", "SOLUTIONS", "方案总览",
+ + crumb([("应用领域", None)])
+ + page_hero("01", "APPLICATIONS", "应用领域",
              "在严苛的应用场景里，<em>经受检验</em>",
-             "六个行业，各有需求。下面按行业给出强纶的应对方案与相关产品。",
+             "六个行业，各有需求。下面按行业列出强纶的相关产品；点击上方分类，可查看该行业的应用方案。",
              [("6","个","覆盖行业"),("5","类","产品"),("2002","","服务起始")])
- + f"""<section class="sec"><div class="wrap">
-  <div class="g3">{ov_cards}</div>
-</div></section>"""
+ + f"""<main>
+<section class="sec pc8wrap"><div class="wrap">
+  {indbar('applications.html')}
+  {ov_secs}
+</div></section>
+</main>"""
  + ENDCTA + footer())
 
 # 白底产品图整张显示（不裁切）；现场照片铺满 4:3 画框
@@ -116,8 +129,9 @@ def rel_cards(i):
         d, p = PBY[k[:2]]
         label = k[2] if len(k) > 2 else p['name']
         fit = " contain" if p.get("fit") == "contain" else ""
-        out += f'''<a class="rpc rv" href="{d['file']}#{p['id']}"><div class="im{fit}"><img loading="lazy" src="{p['img']}" alt="{p['name']}"></div>
-<div class="bd"><span class="cat">{d['cat']}</span><h3>{label}</h3><p>{INTRO[(d['key'], p['id'])]}</p><span class="more">查看产品<svg class="i"><use href="#i-arrow"/></svg></span></div></a>'''
+        # 2026.12.04 甲方11.0 第1条：行业页的相关产品，简介完整展示，去掉「查看产品」，卡片不再跳转
+        out += f'''<article class="rpc rpc-full rv"><div class="im{fit}"><img loading="lazy" src="{p['img']}" alt="{label}"></div>
+<div class="bd"><span class="cat">{d['cat']}</span><h3>{label}</h3><p>{INTRO[(d['key'], p['id'])]}</p></div></article>'''
     return out
 
 
@@ -135,6 +149,7 @@ for n, i in enumerate(IND):
      + crumb([("应用方案", "applications.html"), (i['zh'], None)])
      + page_hero(f"{n+1:02d}", i['en'], i['zh'], i['claim'], i['pain'], kpi, bg=i['hero'])
      + f"""<section class="sec"><div class="wrap">
+  {indbar(i['f'])}
   <div class="g2 wide sol2">
     <div class="prose rv">
       <h3 style="margin-top:0">强纶的应对方案</h3>
@@ -145,7 +160,7 @@ for n, i in enumerate(IND):
     <figure class="solimg{' contain' if i['img'] in SOL_CONTAIN else ''} rv d1"><img src="{i['img']}" alt="{i['zh']}" loading="lazy"></figure>
   </div>
 
-  <div class="sec-h" style="margin:72px 0 26px"><h2>相关产品</h2><p>以下产品均可用于{i['zh']}，点击查看产品详情。</p></div>
+  <div class="sec-h" style="margin:72px 0 26px"><h2>相关产品</h2><p>以下产品均可用于{i['zh']}。</p></div>
   <div class="rpcs{' c4' if len(i['prods']) % 3 and len(i['prods']) % 4 == 0 else ''}">{rel_cards(i)}</div>
 
   <div class="buyrow" style="margin-top:48px">
@@ -189,6 +204,7 @@ def other_page(n, i):
 </div></section>
 
 <section class="sec"><div class="wrap">
+  {indbar(i['f'])}
   <div class="sh rv"><h2>为什么说金属纤维有无限可能</h2>
   <p>一根金属纤维，同时拥有金属与纤维两种属性。把下面这些特性组合起来，能用的地方远比我们列出的多。</p></div>
   <div class="oprops">{props}</div>
