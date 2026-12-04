@@ -134,9 +134,10 @@ w('achievements.html', head(
 
   <div class="sec-h" style="margin:82px 0 24px"><h2>代表性成果转化</h2></div>
   <div class="g3">
-    <article class="card rv"><h3>航空航天领域配套</h3><p>自主研发的金属纤维毡制品已应用于航空航天领域。</p></article>
-    <article class="card rv d1"><h3>KKF 滤机烧结毡</h3><p>先后研制出国内首张 KKF 滤机烧结毡、大规格 KKF 滤机烧结毡，以及首张国产金属纤维针刺毡。</p></article>
-    <article class="card rv d2"><h3>收油系统产业化</h3><p>纯物理功能纤维除油系统已在镍钴湿法冶金行业规模化应用，单套处理量可达 600 m³/h。</p></article>
+    <!-- 2026.12.03 甲方10.01 第4条：三点为客户总经理总结，按原意润色；避免「第一」「首个」等绝对化用语 -->
+    <article class="card rv"><h3>金属纤维烧结毡国产化</h3><p>自主研制并生产金属纤维烧结毡，填补了国内该类产品的生产空白。</p></article>
+    <article class="card rv d1"><h3>石化金属滤芯进口替代</h3><p>石化行业用金属滤芯实现国产化，打破了该领域长期依赖进口的局面。</p></article>
+    <article class="card rv d2"><h3>参与制定烧结毡标准</h3><p>参与制定《不锈钢纤维烧结滤毡》（GB/T 20100—2016）等金属纤维烧结毡相关国家标准与行业标准。</p></article>
   </div>
   <div class="note" style="margin-top:40px"><b>奖项</b>：2022 年福建省百万职工「五小」创新大赛一等奖、2019 年三等奖；龙岩市专利奖三等奖；第八届龙岩市科技创新创业大赛三等奖；入围第十一届、第十五届中国创新创业大赛全国赛。</div>
 </div></section>"""

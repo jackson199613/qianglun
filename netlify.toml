@@ -197,6 +197,19 @@
   force = true
 
 # 2026.12.02 甲方8.0：去掉企业文化、投资者关系
+# 2026.12.03 甲方10.01 第2条：航空航天、汽车两个行业页取消，旧链接跳转应用方案总览
+[[redirects]]
+  from = "/a-aero.html"
+  to = "/applications.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/a-auto.html"
+  to = "/applications.html"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/culture.html"
   to = "/about.html"

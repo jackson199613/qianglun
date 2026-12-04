@@ -22,7 +22,7 @@ INQ_FORM = QL_DOCS_JS + """<form class="form" id="inqForm" name="inquiry" method
   <label>邮箱<input name="email" type="email" autocomplete="email"></label>
   <label>产品类别
     <select name="cat">
-      <option>收油净化装备</option><option>滤芯与精密机加工件</option><option>金属纤维烧结毡</option><option>金属纤维与纱线</option><option>耐高温金属纤维制品</option><option>不确定 / 请工程师推荐</option>
+      <option>过滤分离装备</option><option>滤芯与精密机加工件</option><option>金属纤维烧结毡</option><option>金属纤维与纱线</option><option>耐高温金属纤维制品</option><option>不确定 / 请工程师推荐</option>
     </select></label>
   <label>过滤介质
     <select name="medium"><option>聚合物熔体</option><option>气体 / 烟气</option><option>液体 / 料液</option><option>含油废水 / 萃取液</option><option>其他</option></select></label>
@@ -173,7 +173,7 @@ w('sample.html', head(
         <label>公司 *<input name="company" required autocomplete="organization"></label>
         <label>邮箱<input name="email" type="email" autocomplete="email"></label>
         <label>申请产品
-          <select name="prod"><option>收油净化装备</option><option>滤芯与精密机加工件</option><option>金属纤维烧结毡</option><option>金属纤维与纱线</option><option>耐高温金属纤维制品</option><option>不确定 / 请工程师推荐</option></select></label>
+          <select name="prod"><option>过滤分离装备</option><option>滤芯与精密机加工件</option><option>金属纤维烧结毡</option><option>金属纤维与纱线</option><option>耐高温金属纤维制品</option><option>不确定 / 请工程师推荐</option></select></label>
         <label>规格 / 型号<input name="spec" placeholder="例如 25KIA3，或现用型号"></label>
         <label class="full">用途与应用场景<textarea name="use" placeholder="介质、温度、压力、精度要求，以及希望验证的内容"></textarea></label>
         <label class="full">收件信息 *<textarea name="addr" required placeholder="收件人、电话、详细地址"></textarea></label>

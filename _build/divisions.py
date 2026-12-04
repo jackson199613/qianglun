@@ -14,7 +14,7 @@
 DIVS = [
     {
         "key": "purify", "file": "p-equipment.html", "no": "01",
-        "name": "净化事业部", "cat": "收油净化装备", "en": "PURIFICATION",
+        "name": "净化事业部", "cat": "过滤分离装备", "en": "FILTRATION & SEPARATION",  # 2026.12.03 甲方10.01 第1条：原「收油净化装备」改为「过滤分离装备」
         "cover": "img/pc-purify-tank.webp",
         "tag": "强纶收油系统 · 功能纤维除油",
         "what": "主打强纶收油系统：用自产的亲油疏水纤维材料，通过“前置过滤器 + 油水分离器”把溶液里的油分出来、收回来。",
@@ -32,18 +32,19 @@ DIVS = [
                    "有色冶炼（铜、锌等）溶液除油", "石化、油气、矿产采出水与清洗废水",
                    "机加工、电镀、表面处理含油废水", "精细化工、新材料工艺料液与乳化废水"],
         "products": [
-            {"id": "tank", "name": "罐式收油系统", "img": "img/pc-purify-tank.webp",
+            {"id": "tank", "name": "福建强纶过滤系统",  # 10.01 第1条：罐式收油系统改名
+             "img": "img/pc-purify-tank.webp",
              "what": "聚结除油装置（罐式），主要用于处理小流量需求，可撬装，到客户现场直接连接管路即可使用。",
              "feats": ["可撬装，即插即用", "适合小流量", "纯物理分离，不加药剂"],
              "scenes": ["湿法冶金萃余液、浸出液", "机加工、电镀含油废水", "精细化工工艺料液"]},
-            {"id": "trough", "name": "槽式收油系统", "img": "img/pc-purify-trough.webp",
+            {"id": "trough", "name": "福建强纶纤维收油系统",  # 10.01 第1条：槽式收油系统改名
+             "img": "img/pc-purify-trough.webp",
              "what": "聚结除油装置（槽式），适用于大流量的应用场景。",
              "feats": ["适合大流量", "占地更紧凑", "投资成本更低"],
              "scenes": ["大型湿法冶金车间", "新能源材料产线", "大流量料液预除油"]},
-            {"id": "retrofit", "name": "槽体改造收油系统", "img": "img/pc-purify-retrofit.webp",
-             "what": "利用客户原有澄清槽、槽体改造而成的收油系统。",
-             "feats": ["利旧改造，降低投资", "快速投用", "不改变原有工艺布局"],
-             "scenes": ["已有澄清槽的工厂", "老旧产线升级", "场地受限的车间"]},
+            # 10.01 第1条：槽体改造收油系统已删除（并入纤维收油系统的简介）
+            {"id": "gas", "name": "福建强纶气体除尘系统", "img": "img/pc-purify-gas-tbd.webp",  # 10.01 第1条新增；资料中无本产品图片，待客户补充
+             "what": "", "feats": [], "scenes": []},
         ],
         "gallery": [
             ("img/fts-bamo-02.webp", "槽式收油系统"),
@@ -89,7 +90,7 @@ DIVS = [
         "products": [
             {"id": "hydraulic", "name": "液压滤芯", "img": "img/pc-mach-hydraulic.webp",
              "what": "滤芯板块完成滤材裁切、折叠、成型、粘接、端盖组装、密封试压全流程作业，可定制生产。", "feats": [], "scenes": []},
-            {"id": "dust", "name": "除尘滤芯", "img": "img/pc-mach-dust.webp",
+            {"id": "dust", "name": "除尘滤芯", "img": "img/pc-mach-dust-v10.webp",
              "what": "滤芯板块完成滤材裁切、折叠、成型、粘接、端盖组装、密封试压全流程作业，可定制生产。", "feats": [], "scenes": []},
             {"id": "air", "name": "空压机滤芯", "img": "img/pc-mach-air.webp",
              "what": "滤芯板块完成滤材裁切、折叠、成型、粘接、端盖组装、密封试压全流程作业，可定制生产。", "feats": [], "scenes": []},

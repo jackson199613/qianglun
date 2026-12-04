@@ -17,10 +17,10 @@ NAV = [
     ("首页", "index.html", []),
     ("关于强纶", "about.html", [("企业简介", "about.html"), ("发展历程", "history.html"), ("制造能力", "manufacturing.html"),
                             ("质量体系", "quality.html"), ("资质荣誉", "honors.html")]),  # 2026.12.02 甲方8.0：去掉企业文化、投资者关系
-    ("产品中心", "products.html", [("收油净化装备", "p-equipment.html"), ("滤芯与精密机加工件", "p-element.html"), ("金属纤维烧结毡", "p-felt.html"),
+    ("产品中心", "products.html", [("过滤分离装备", "p-equipment.html"), ("滤芯与精密机加工件", "p-element.html"), ("金属纤维烧结毡", "p-felt.html"),
                              ("金属纤维与纱线", "p-yarn.html"), ("耐高温金属纤维制品", "p-fabric.html")]),  # 8.0：弱化事业部
-    ("应用领域", "applications.html", [("过滤分离", "a-filtration.html"), ("玻璃深加工", "a-glass.html"), ("电磁屏蔽与防静电", "a-emi.html"),
-                                ("航空航天与特种材料", "a-aero.html"), ("汽车", "a-auto.html"), ("功能纺织与智能穿戴", "a-textile.html"), ("其他应用", "a-other.html")]),
+    ("应用领域", "applications.html", [("过滤分离", "a-filtration.html"), ("功能纺织与智能穿戴", "a-textile.html"), ("玻璃制造", "a-glass.html"),
+                                ("燃烧器用多孔材料", "a-burner.html"), ("水电解制氢及液流电池集流体", "a-hydrogen.html"), ("电磁屏蔽与防静电", "a-emi.html"), ("其他应用", "a-other.html")]),  # 10.01 第2条
     ("科研创新", "rd.html", [("科研总览", "rd.html"), ("研发中心与实验室", "lab.html"), ("检测能力", "testing.html"),
                          ("专利与标准", "patents.html"), ("产学研合作", "coop.html"), ("科研成果", "achievements.html")]),
     ("技术支持", "selector.html", [("选型指南", "selector.html"), ("技术文章", "insights.html"), ("常见问题", "faq.html"), ("名词解释", "glossary.html")]),

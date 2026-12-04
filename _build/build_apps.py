@@ -9,47 +9,16 @@ from divisions import DIVS
 PBY = {(d["key"], p["id"]): (d, p) for d in DIVS for p in d["products"]}
 
 IND = [
+ # 2026.12.03 甲方10.01 第2条：行业改为 6 个 + 其他应用，顺序按甲方清单；航空航天、汽车两个行业页已取消
  dict(f="a-filtration.html", gal=[("img/fts-site-huayou.webp","大流量槽体方案"),("img/fts-bamo-03.webp","槽体与管路"),("img/fts-tank-02.webp","罐式收油系统"),("img/fts-scene-03.webp","过滤与除油联合装置")], en="FILTRATION", zh="过滤分离", img="img/pc-mach-fluid.webp", hero="img/fts-scene-01.webp",
       claim="高温、高粘、强腐蚀，<em>常规滤材扛不住的地方</em>",
       pain="化纤熔体与黏胶应用场景下，传统滤纸滤布不耐高温高压、金属网易堵塞易碎；萃取料液中的微米级乳化油又会污染后端树脂与膜。",
       sol="以金属纤维烧结毡/烧结网为滤材的滤芯、滤片与成套过滤器，配合 FTS 收油系统完成预除油，形成「除油 + 精滤」的完整链条。",
       prods=[("金属纤维烧结毡","p-felt.html","绝对精度 10–60μm，纳污量大、升压慢、可清洗再生"),
              ("滤芯与精密机加工件","p-element.html","熔体滤芯、水滤芯、除尘滤芯、叶片滤片，整体烧结成型"),
-             ("收油净化装备","p-equipment.html","纯物理预除油，单套可达 600 m³/h，油份可回收复用")],
+             ("过滤分离装备","p-equipment.html","纯物理预除油，单套可达 600 m³/h，油份可回收复用")],
       kpis=[("316L","","主流滤材材质"),("20","+","收油系统合作客户")],
       cases="广东芳源、衢州华友、江西铜业、格林美、湖南邦普、中国恩菲、紫金铜业等"),
- dict(f="a-glass.html", gal=[("img/sleeve-03.webp","钢化炉生产线现场"),("img/sleeve-04.webp","辊道包覆套管现场"),("img/sleeve-07.webp","扁平套管卷"),("img/tg-knit2.webp","针织金属套管")], en="GLASS", zh="玻璃深加工", img="img/yarn-glassbelt.webp", hero="img/yarn-glassbelt.webp",
-      claim="钢化炉里的每一次接触，<em>都不能划伤玻璃</em>",
-      pain="钢化炉陶瓷辊道、钢化齿条、玻璃吸盘与成型模具长期处于高温，常规包覆材料易老化、掉屑，直接造成玻璃划伤与良品率下降。",
-      sol="耐高温金属纤维弹性套管、编织套管、带 / 布、绳、毡与线，耐 350~1100℃ 高温，用作物理钢化炉陶瓷辊套、化学钢化炉齿条防护套、玻璃吸盘与夹具缓冲垫、汽车玻璃成型模具框架包覆与模布等。",
-      prods=[("耐高温金属纤维制品","p-fabric.html","弹性套管、编织套管、针织套管、机织带与机织布"),
-             ("金属纤维与纱线","p-yarn.html","织造原料，可按幅宽与厚度定制")],
-      kpis=[("350~1100","℃","耐温范围"),("6","类","耐热缓冲材料")],
-      cases="玻璃深加工、汽车玻璃成型、建筑幕墙玻璃产线"),
- dict(f="a-emi.html", en="EMI SHIELDING", zh="电磁屏蔽与防静电", img="img/yarn-fabric.webp", hero="img/hero-jl-blend.webp",
-      claim="屏蔽能力<em>不会被洗掉</em>",
-      pain="涂层型导电织物在反复洗涤后屏蔽效能衰减；生产线与库房的静电积聚存在起火风险。",
-      sol="导电性来自纯金属纤维本体而非涂层，混纺纱可水洗机洗而屏蔽能力不降；金属纤维编织带可用于设备静电泄放与接地搭接。",
-      prods=[("金属纤维与纱线","p-yarn.html","混纺纱、缝纫线，按不锈钢纤维含量配比调整导电性"),
-             ("耐高温金属纤维制品","p-fabric.html","机织布、编织带，用于屏蔽窗帘与接地搭接")],
-      kpis=[("99","%+","典型屏蔽率"),("2","μm","纤维直径低至"),("316L","","标准材质")],
-      cases="防静电工作服、防辐射服装、屏蔽窗帘、通讯电缆屏蔽层"),
- dict(f="a-aero.html", en="AEROSPACE", zh="航空航天与特种材料", img="img/media-09.webp", hero="img/hero-jl-felt.webp",
-      claim="用在航空航天领域的<em>金属纤维材料</em>",
-      pain="航空航天领域对材料的减震、耐高温与可靠性要求远高于常规工业件，材料需长期稳定、批次一致。",
-      sol="强纶自主研发的金属纤维毡制品已应用于航空航天领域；金属纤维烧结毡也可用于飞机、舰船燃油过滤与液压系统过滤。",
-      prods=[("金属纤维烧结毡","p-felt.html","金属纤维烧结毡，耐高温、可再生"),
-             ("滤芯与精密机加工件","p-element.html","燃油过滤、液压系统过滤元件")],
-      kpis=[("62","项","授权专利"),("5+1","","参与国标/行标")],
-      cases="航空航天领域配套；飞机、舰船燃油过滤与液压系统过滤"),
- dict(f="a-auto.html", en="AUTOMOTIVE", zh="汽车", img="img/yarn-carseat.webp", hero="img/hero-jl-yarn.webp",
-      claim="座椅加热与尾气处理，<em>都要一根能发热的线</em>",
-      pain="座椅加热线需要在反复弯折下保持稳定电阻与寿命；SCR 系统加热与尾气微粒过滤要求耐高温与耐腐蚀。",
-      sol="连续不锈钢纱线可用于广泛的可加热纺织品，单独或合股绝缘后提升耐腐蚀、机械阻力与整体弯曲寿命，并使热量通过纺织材料均匀分布、有效防止热点。",
-      prods=[("金属纤维与纱线","p-yarn.html","强纶金属纤维线、包胶线，发热均匀"),
-             ("滤芯与精密机加工件","p-element.html","尾气微粒过滤与高温气体除尘元件")],
-      kpis=[("1–100","Ω","米电阻可调"),("1000","芯","芯数可达"),("350–850","℃","耐温范围")],
-      cases="汽车座椅加热、SCR 加热系统、尾气微粒过滤"),
  dict(f="a-textile.html", gal=[("img/yarn-rfid.webp","RFID 耐水洗标签"),("img/yarn-heatpad.webp","金属纤维发热片"),("img/yarn-thread.webp","金属纤维缝纫线"),("img/prod-heatwire.webp","强纶金属纤维线")], en="SMART TEXTILE", zh="功能纺织与智能穿戴", img="img/yarn-wearable.webp", hero="img/yarn-wearable.webp",
       claim="把金属<em>织进衣服里</em>",
       pain="智能穿戴的发热与信号传输要求材料柔软、耐水洗、弯折寿命长，普通金属丝难以兼顾。",
@@ -58,6 +27,35 @@ IND = [
              ("耐高温金属纤维制品","p-fabric.html","发热织物、机织布")],
       kpis=[("2","μm","纤维直径低至"),("316L","","标准材质")],
       cases="智能发热马甲、围脖、鞋袜、抱枕、毯子、手套；RFID 水洗标"),
+ dict(f="a-glass.html", gal=[("img/sleeve-03.webp","钢化炉生产线现场"),("img/sleeve-04.webp","辊道包覆套管现场"),("img/sleeve-07.webp","扁平套管卷"),("img/tg-knit2.webp","针织金属套管")], en="GLASS", zh="玻璃制造", img="img/yarn-glassbelt.webp", hero="img/yarn-glassbelt.webp",
+      claim="钢化炉里的每一次接触，<em>都不能划伤玻璃</em>",
+      pain="钢化炉陶瓷辊道、钢化齿条、玻璃吸盘与成型模具长期处于高温，常规包覆材料易老化、掉屑，直接造成玻璃划伤与良品率下降。",
+      sol="耐高温金属纤维弹性套管、编织套管、带 / 布、绳、毡与线，耐 350~1100℃ 高温，用作物理钢化炉陶瓷辊套、化学钢化炉齿条防护套、玻璃吸盘与夹具缓冲垫、汽车玻璃成型模具框架包覆与模布等。",
+      prods=[("耐高温金属纤维制品","p-fabric.html","弹性套管、编织套管、针织套管、机织带与机织布"),
+             ("金属纤维与纱线","p-yarn.html","织造原料，可按幅宽与厚度定制")],
+      kpis=[("350~1100","℃","耐温范围"),("6","类","耐热缓冲材料")],
+      cases="玻璃深加工、汽车玻璃成型、建筑幕墙玻璃产线"),
+ # 2026.12.03 甲方10.01 第2条：行业4、5 新增；文字取自《纤维及滤芯分册(25版)》「金属燃气片」与《强纶公司产品谱系(1).pdf》（燃烧器用毡子 / 制氢设备气体扩散层用毡）
+ dict(f="a-burner.html", en="BURNER POROUS MEDIA", zh="燃烧器用多孔材料", img="img/media-03.webp", hero="img/hero-jl-felt.webp",
+      claim="燃气燃烧器用的<em>金属纤维多孔材料</em>",
+      pain="金属纤维燃烧器通常带有烧结表面或编织表面，用于烘烤、干燥、加热以及尾气控制，可提供几乎任意长度和宽度的均匀辐射区域。",
+      sol="强纶可提供铁铬铝、310S 等特种材质的金属纤维烧结毡，作为燃气燃烧器的多孔介质与表面燃烧材料，并可根据客户需求提供更多解决方案。",
+      prods=[], kpis=[],
+      cases="燃气燃烧器多孔介质、表面燃烧用金属纤维烧结体"),
+ dict(f="a-hydrogen.html", en="HYDROGEN & FLOW BATTERY", zh="水电解制氢及液流电池集流体", img="img/media-05.webp", hero="",
+      claim="水电解制氢与液流电池的<em>金属纤维集流体</em>",
+      pain="金属纤维烧结毡内部孔隙连通均匀、孔隙率高，同时具备金属的导电性能，可作为多孔导电材料使用。",
+      sol="强纶可提供镍、钛、铜等特种材质的金属纤维烧结毡，用于水电解制氢设备的气体扩散层，以及液流电池的集流体。",
+      prods=[], kpis=[],
+      cases="水电解制氢设备气体扩散层；液流电池集流体"),
+ dict(f="a-emi.html", en="EMI SHIELDING", zh="电磁屏蔽与防静电", img="img/yarn-fabric.webp", hero="img/hero-jl-blend.webp",
+      claim="屏蔽能力<em>不会被洗掉</em>",
+      pain="涂层型导电织物在反复洗涤后屏蔽效能衰减；生产线与库房的静电积聚存在起火风险。",
+      sol="导电性来自纯金属纤维本体而非涂层，混纺纱可水洗机洗而屏蔽能力不降；金属纤维编织带可用于设备静电泄放与接地搭接。",
+      prods=[("金属纤维与纱线","p-yarn.html","混纺纱、缝纫线，按不锈钢纤维含量配比调整导电性"),
+             ("耐高温金属纤维制品","p-fabric.html","机织布、编织带，用于屏蔽窗帘与接地搭接")],
+      kpis=[("99","%+","典型屏蔽率"),("2","μm","纤维直径低至"),("316L","","标准材质")],
+      cases="防静电工作服、防辐射服装、屏蔽窗帘、通讯电缆屏蔽层"),
  dict(f="a-other.html", en="OTHERS", zh="其他应用", img="img/media-04.webp", hero="img/plant-06.webp",
       claim="还有很多应用场景，<em>金属纤维都能上</em>",
       pain="新能源、环保、燃气燃烧、医药食品等更多行业，对兼具导电、耐高温与多孔结构的材料有持续需求。",
@@ -69,12 +67,20 @@ IND = [
       cases="新能源、环保、燃气燃烧、医药食品、电子通讯等"),
 ]
 
-REL = {'a-filtration.html': {'prods': [('media', 'felt'), ('media', 'composite'), ('media', 'alloy'), ('machining', 'fluid'), ('machining', 'hydraulic'), ('machining', 'dust'), ('machining', 'air'), ('machining', 'parts'), ('purify', 'tank'), ('purify', 'trough'), ('purify', 'retrofit'), ('yarn', 'thread')], 'img': 'img/pc-mach-fluid.webp', 'hero': 'img/hero-jl-cart.webp'}, 'a-glass.html': {'prods': [('thermo', 'elastic'), ('thermo', 'braid'), ('thermo', 'tape'), ('thermo', 'rope'), ('thermo', 'felt'), ('yarn', 'tape'), ('yarn', 'cloth')], 'img': 'img/sleeve-06.webp', 'hero': 'img/tg-knit2.webp'}, 'a-emi.html': {'prods': [('yarn', 'spun'), ('yarn', 'thread'), ('yarn', 'cloth'), ('yarn', 'tape'), ('thermo', 'braid'), ('thermo', 'tape')], 'img': 'img/ind-emi.webp', 'hero': 'img/hero-jl-blend.webp'}, 'a-aero.html': {'prods': [('media', 'felt'), ('media', 'alloy'), ('thermo', 'felt')], 'img': 'img/ind-aero.webp', 'hero': 'img/hero-jl-felt.webp'}, 'a-auto.html': {'prods': [('yarn', 'thread'), ('yarn', 'coat'), ('yarn', 'cloth'), ('thermo', 'rope')], 'img': 'img/ind-auto.webp', 'hero': 'img/hero-jl-yarn.webp'}, 'a-textile.html': {'prods': [('yarn', 'thread'), ('yarn', 'coat'), ('yarn', 'spun'), ('yarn', 'fiber'), ('yarn', 'cloth')], 'img': 'img/ind-wear.webp', 'hero': 'img/jlw-yarn-spool.webp'}, 'a-other.html': {'prods': [('media', 'felt'), ('media', 'alloy'), ('yarn', 'fiber'), ('yarn', 'thread'), ('yarn', 'cloth'), ('thermo', 'felt')], 'img': 'img/jlw-bag.webp', 'hero': 'img/jlw-felt-dark.webp'}}  # 2026.12.02 甲方8.0：行业页用图不与首页及其他页面重复
+# 2026.12.03 甲方10.01 第2条：每个行业呈现的产品按甲方清单
+# 过滤分离：过滤分离装备、滤芯与精密机加工件两个系列的全部产品 + 金属纤维烧结毡（单个产品）
+REL = {'a-filtration.html': {'prods': [('purify', 'tank'), ('purify', 'trough'), ('purify', 'gas'), ('machining', 'hydraulic'), ('machining', 'dust'), ('machining', 'air'), ('machining', 'fluid'), ('machining', 'parts'), ('media', 'felt')], 'img': 'img/pc-mach-fluid.webp', 'hero': 'img/hero-jl-cart.webp'},
+       'a-textile.html': {'prods': [('yarn', 'thread'), ('yarn', 'spun'), ('yarn', 'coat')], 'img': 'img/ind-wear.webp', 'hero': 'img/jlw-yarn-spool.webp'},
+       'a-glass.html': {'prods': [('thermo', 'rope'), ('thermo', 'felt'), ('thermo', 'elastic'), ('thermo', 'braid'), ('thermo', 'tape')], 'img': 'img/sleeve-06.webp', 'hero': 'img/tg-knit2.webp'},
+       'a-burner.html': {'prods': [('media', 'alloy', '特种材质烧结毡（铁铬铝、310S）')], 'img': 'img/media-03.webp', 'hero': 'img/hero-jl-felt.webp'},
+       'a-hydrogen.html': {'prods': [('media', 'alloy', '特种材质烧结毡（镍、钛、铜毡）')], 'img': 'img/media-05.webp', 'hero': ''},
+       'a-emi.html': {'prods': [('yarn', 'fiber'), ('yarn', 'tape')], 'img': 'img/ind-emi.webp', 'hero': 'img/hero-jl-blend.webp'},
+       'a-other.html': {'prods': [('media', 'felt'), ('media', 'alloy'), ('yarn', 'fiber'), ('yarn', 'thread'), ('yarn', 'cloth'), ('thermo', 'felt')], 'img': 'img/jlw-bag.webp', 'hero': 'img/jlw-felt-dark.webp'}}
 for _i in IND:
     _i.update(REL[_i['f']])
 
 CARD = {"a-filtration.html": "img/media-08.webp", "a-glass.html": "img/sleeve-05.webp", "a-emi.html": "img/jl-yarn-blend.webp",
-        "a-aero.html": "img/media-09.webp", "a-auto.html": "img/yarn-real-silicone.webp", "a-textile.html": "img/jlw-yarn.webp"}  # 8.0：总览卡片图不与方案页重复
+        "a-textile.html": "img/jlw-yarn.webp", "a-burner.html": "img/media-03.webp", "a-hydrogen.html": "img/media-05.webp"}  # 8.0：总览卡片图不与方案页重复（10.01 新增两个行业用材料实拍）
 ov_cards = "".join(f"""<article class="mcard rv">
   <a href="{i['f']}" class="im"><img src="{CARD.get(i['f'], i['img'])}" alt="{i['zh']}" loading="lazy"></a>
   <div class="bd"><div class="cat">{i['en']}</div><h3>{i['zh']}</h3><p>{i['pain']}</p>
@@ -86,16 +92,16 @@ ov_cards = "".join(f"""<article class="mcard rv">
 </a>"""
 
 w('applications.html', head(
-    "应用方案 | 过滤分离 · 玻璃深加工 · 电磁屏蔽 · 航空航天 · 汽车 · 智能穿戴",
-    "强纶金属纤维材料在七大行业的应用方案：各行业的典型痛点、推荐产品与配套服务，覆盖过滤分离、玻璃深加工、电磁屏蔽与防静电、航空航天、汽车、功能纺织与智能穿戴。",
-    "金属纤维应用,过滤分离方案,玻璃深加工,电磁屏蔽,防静电,航空航天材料,智能穿戴发热",
+    "应用方案 | 过滤分离 · 功能纺织 · 玻璃制造 · 燃烧器 · 制氢与液流电池 · 电磁屏蔽",
+    "强纶金属纤维材料的行业应用方案：过滤分离、功能纺织与智能穿戴、玻璃制造、燃烧器用多孔材料、水电解制氢及液流电池集流体、电磁屏蔽与防静电。",
+    "金属纤维应用,过滤分离方案,智能穿戴,玻璃制造,燃烧器多孔材料,水电解制氢,液流电池集流体,电磁屏蔽,防静电",
     "applications.html", og_img="img/pc-mach-fluid.webp")
  + header('applications.html')
  + crumb([("应用方案", None)])
  + page_hero("01", "SOLUTIONS", "方案总览",
              "在严苛的应用场景里，<em>经受检验</em>",
-             "七个行业，各有痛点。下面按行业给出强纶的应对方案与相关产品。",
-             [("7","个","覆盖行业"),("5","类","产品"),("2002","","服务起始")])
+             "六个行业，各有需求。下面按行业给出强纶的应对方案与相关产品。",
+             [("6","个","覆盖行业"),("5","类","产品"),("2002","","服务起始")])
  + f"""<section class="sec"><div class="wrap">
   <div class="g3">{ov_cards}</div>
 </div></section>"""
@@ -107,10 +113,11 @@ SOL_CONTAIN = {"img/media-09.webp", "img/yarn-wearable.webp"}
 def rel_cards(i):
     out = ""
     for k in i["prods"]:
-        d, p = PBY[k]
+        d, p = PBY[k[:2]]
+        label = k[2] if len(k) > 2 else p['name']
         fit = " contain" if p.get("fit") == "contain" else ""
         out += f'''<a class="rpc rv" href="{d['file']}#{p['id']}"><div class="im{fit}"><img loading="lazy" src="{p['img']}" alt="{p['name']}"></div>
-<div class="bd"><span class="cat">{d['cat']}</span><h3>{p['name']}</h3><p>{INTRO[(d['key'], p['id'])]}</p><span class="more">查看产品<svg class="i"><use href="#i-arrow"/></svg></span></div></a>'''
+<div class="bd"><span class="cat">{d['cat']}</span><h3>{label}</h3><p>{INTRO[(d['key'], p['id'])]}</p><span class="more">查看产品<svg class="i"><use href="#i-arrow"/></svg></span></div></a>'''
     return out
 
 
@@ -118,7 +125,7 @@ for n, i in enumerate(IND):
     if i['f'] == 'a-other.html':
         continue
     kpi = [(a, b, c) for a, b, c in i['kpis']]
-    names = "、".join(PBY[k][1]["name"] for k in i["prods"][:6])
+    names = "、".join((k[2] if len(k) > 2 else PBY[k[:2]][1]["name"]) for k in i["prods"][:6])
     w(i['f'], head(
         f"{i['zh']} | 应用方案 — 强纶新材",
         f"{i['zh']}行业的金属纤维应用方案：{i['pain'][:60]}……相关产品：{names}等。",
@@ -166,7 +173,6 @@ OTHER_DIRS = [  # 2026.12.01 甲方7.0：只列行业名称，不写具体用途
 
 def other_page(n, i):
     props = "".join(f'<div class="oprop rv"><span class="num">{k+1:02d}</span><h3>{t}</h3><p>{d}</p></div>' for k, (t, d) in enumerate(OTHER_PROPS))
-    dirs = "".join(f'<div class="odir rv"><b>{t}</b></div>' for t, d in OTHER_DIRS)
     done = "".join(f'<a href="{x["f"]}">{x["zh"]}</a>' for x in IND if x["f"] != "a-other.html")
     w(i['f'], head(
         "其他应用 | 金属纤维的无限可能 — 强纶新材",
@@ -178,7 +184,7 @@ def other_page(n, i):
      + f"""<section class="ph has-bg othhero" style="--phbg:url('{i['hero']}')"><div class="wrap">
   <div class="idx"><b>{n+1:02d}</b>{i['en']} · {i['zh']}</div>
   <h1>金属纤维的应用，<br>远不止于此</h1>
-  <p class="ph-lead">过滤分离、玻璃深加工、电磁屏蔽、航空航天、汽车、智能穿戴——这些是我们已经走过的路。理论上，金属纤维可以用在各行各业；还有很多行业，我们暂时没有接触到，也暂时没有想到。</p>
+  <p class="ph-lead">金属纤维兼具导电、耐高温、耐腐蚀与多孔等特性，理论上很多行业都有可能用得上；还有很多行业，我们暂时没有接触到，也暂时没有想到。</p>
   <div class="othdone"><span>已走过的路</span>{done}</div>
 </div></section>
 
@@ -188,11 +194,7 @@ def other_page(n, i):
   <div class="oprops">{props}</div>
 </div></section>
 
-<section class="sec alt"><div class="wrap">
-  <div class="sh rv"><h2>更多应用领域</h2>
-  <p>除了前面六个行业，金属纤维材料还服务于以下行业。下一个，可能就是您的行业。</p></div>
-  <div class="odirs">{dirs}</div>
-</div></section>
+<!-- 2026.12.03 甲方10.01 第2条：其他应用保留，但不再罗列「更多应用领域」 -->
 
 <section class="othcall" style="--bg:url('{i['img']}')"><div class="wrap">
   <div class="oc-t rv">
