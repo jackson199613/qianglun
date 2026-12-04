@@ -57,7 +57,7 @@ w('selector.html', head(
   var R={{
     // 2026.12.03 甲方9.01 第9条：推荐图与推荐产品一致，用产品中心同一张产品图
     melt:{{title:'金属纤维烧结毡',img:'img/pc-media-felt.webp',desc:'适合高粘度聚合物熔体过滤，过滤面积大、可清洗再生，常用于化纤与薄膜生产线。',alt:['金属纤维烧结毡','熔体滤芯','叶片滤片'],url:'p-felt.html'}},
-    gas:{{title:'除尘滤芯',img:'img/pc-mach-dust-v10b.webp',desc:'高温气体除尘与气固分离，耐温耐腐蚀、可反吹清灰、可反复再生。',alt:['除尘滤芯','烧结毡','金属滤袋'],url:'p-element.html'}},
+    gas:{{title:'除尘滤芯',img:'img/pc-mach-dust-v12.webp',desc:'高温气体除尘与气固分离，耐温耐腐蚀、可反吹清灰、可反复再生。',alt:['除尘滤芯','烧结毡','金属滤袋'],url:'p-element.html'}},
     liquid:{{title:'工业流体过滤滤芯',img:'img/pc-mach-fluid.webp',desc:'水与料液精滤，整体烧结成型、机械强度高，可清洗再生。',alt:['水滤芯','折波滤芯','烧结毡'],url:'p-element.html'}},
     oil:{{title:'福建强纶纤维收油系统',img:'img/pc-purify-trough.webp',desc:'依靠特殊聚结纤维捕捉微小油珠，实现油水分离，分离出的油品可回收再利用。',alt:['罐式收油系统','可吊装槽式收油系统','现有槽体改造'],url:'p-equipment.html#trough'}}
   }};
