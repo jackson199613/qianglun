@@ -11,6 +11,7 @@ ARW = '<svg class="i"><use href="#i-arrow"/></svg>'
 
 # 2026.12.01 甲方：服务行业与 7 个行业入口一一对应——每个行业只归入一个入口，入口卡片的「应用场景」即该组行业
 # 2026.12.03 甲方10.01 第2条：行业与每个行业呈现的产品按甲方清单；其他应用保留，但不罗列具体领域
+# 2026.12.07 甲方12.0 第1条：燃烧器 / 制氢 / 电磁屏蔽三项原来是产品图，改为场景或终端产品图（《公司简介(2026版).pptx》第9页燃气灶、第12页新能源、第10页电磁屏蔽服）
 INDS = [
     ("a-filtration.html", "img/fts-site-huayou.webp", "过滤分离",
      ["化纤与聚酯薄膜", "石油化工", "化工", "有色冶金", "新能源", "环保", "油脂", "高温过滤"],
@@ -19,11 +20,11 @@ INDS = [
      "导电、发热又柔软耐弯折，能直接织进、缝进衣物。", "强纶金属纤维线 · 强纶金属纤维纱 · 强纶金属包胶线"),
     ("a-glass.html", "img/yarn-glassbelt.webp", "玻璃制造", ["汽车玻璃成型", "瓶罐玻璃", "钢化玻璃"],
      "高温成型与输送时保护玻璃表面，不划伤、不留痕。", "耐高温金属纤维制品"),
-    ("a-burner.html", "img/media-03.webp", "燃烧器用多孔材料", ["燃气燃烧器", "表面燃烧"],
+    ("a-burner.html", "img/ind-burner-12.webp", "燃烧器用多孔材料", ["燃气燃烧器", "表面燃烧"],
      "铁铬铝、310S 等特种材质烧结毡，用作燃气燃烧器的多孔介质。", "特种材质烧结毡（铁铬铝、310S）"),
-    ("a-hydrogen.html", "img/media-05.webp", "水电解制氢及液流电池集流体", ["水电解制氢", "液流电池"],
+    ("a-hydrogen.html", "img/ind-h2-12.webp", "水电解制氢及液流电池集流体", ["水电解制氢", "液流电池"],
      "镍、钛、铜等特种材质烧结毡，用于制氢设备气体扩散层与液流电池集流体。", "特种材质烧结毡（镍、钛、铜毡）"),
-    ("a-emi.html", "img/yarn-cloth.webp", "电磁屏蔽与防静电", ["防静电织造", "精密电子", "电子通讯", "电线电缆", "半导体封装"],
+    ("a-emi.html", "img/ind-emi-12.webp", "电磁屏蔽与防静电", ["防静电织造", "精密电子", "电子通讯", "电线电缆", "半导体封装"],
      "释放静电、屏蔽电磁干扰，耐水洗、效果持久。", "强纶金属纤维 · 强纶金属机织带"),
     ("a-other.html", "img/other-network.webp", "其他应用", ["更多可能"],
      "金属纤维兼具导电、耐高温、耐腐蚀与多孔等特性，很多行业都有可能用得上。欢迎带着需求来，和我们一起找到新的可能。", ""),
@@ -134,9 +135,9 @@ html = head(
       </div>
     </div>
     <div class="mosaic">
-      <figure><img src="img/home-felt-v5.webp" alt="金属纤维烧结毡"><figcaption>金属纤维烧结毡</figcaption></figure>
+      <figure><img src="img/home-felt-v13.webp" alt="金属纤维烧结毡"><figcaption>金属纤维烧结毡</figcaption></figure>
       <figure><img src="img/pc-mach-fluid-sq.webp" alt="金属滤芯"><figcaption>金属滤芯</figcaption></figure>
-      <figure><img src="img/pc-yarn-spun-sq.webp" alt="金属纤维纱/线"><figcaption>金属纤维纱/线</figcaption></figure>
+      <figure><img src="img/pc-yarn-spun-sq-v13.webp" alt="金属纤维纱/线"><figcaption>金属纤维纱/线</figcaption></figure>
     </div>
   </div>
 </section>
@@ -182,7 +183,7 @@ html = head(
         <a href="patents.html"><b class="num">62<sup>项</sup></b><span>授权专利</span></a>
         <a href="lab.html"><b class="num">3<sup>项</sup></b><span>省级研发平台</span></a>
         <a href="patents.html"><b class="num">5<sup>+1</sup></b><span>参与制修订国家 / 行业标准</span></a>
-        <a href="coop.html"><b class="num">13<sup>项</sup></b><span>产学研合作</span></a>
+        <a href="coop.html"><b class="num">12<sup>项</sup></b><span>产学研合作</span></a>
       </div>
       <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a class="pill pill-gold" href="rd.html">进入科研创新{ARW}</a><a class="pill pill-line" href="lab.html">研发中心与实验室</a></div>
     </div>
@@ -199,7 +200,8 @@ html = head(
 
 <section class="sec wash" id="about">
   <div class="wrap abt">
-    <div class="pic rv"><img loading="lazy" src="img/news/news14-0.webp" alt="福建强纶新材料股份有限公司 · 强纶新材料创新研究院"></div>
+    <!-- 2026.12.07 甲方12.0 第9条：换成《公司基础图片/公司照片2.png》 -->
+    <div class="pic rv"><img loading="lazy" src="img/about-gate-12.webp" alt="福建强纶新材料股份有限公司 · 强纶新材料创新研究院" width="1600" height="714"></div>
     <div class="rv">
       <span class="eb">ABOUT · 关于强纶</span>
       <h2 class="t">二十余年，<br><em>专注把金属做成纤维</em></h2>

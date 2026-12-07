@@ -39,7 +39,7 @@ html = head(
     "R&amp;D", "RESEARCH &amp; DEVELOPMENT", "科研创新",
     "以研发，<em>驱动金属纤维的每一次进步</em>",
     "强纶依托强纶新材料创新研究院，围绕金属纤维“更细、更均匀、更耐用”持续攻关，打通从纤维、烧结成型到过滤元器件与净化装备的完整技术链。",
-    bg="img/ph-rd.webp") + f'''
+    bg="img/h12-rd.webp") + f'''
 <main>
 <section class="sec" style="padding-top:40px;padding-bottom:48px"><div class="wrap">  <!-- 2026.12.04 甲方11.0 第2条：研究院与「四大技术方向」之间间隔太宽，收紧 -->
   {rnav(0)}

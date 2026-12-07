@@ -100,7 +100,7 @@ w('jobs.html', head(
     "人才招聘 | 加入强纶新材",
     "强纶新材招聘材料研发工程师、过滤应用工程师、设备设计工程师、海外销售工程师、质量工程师等岗位，工作地福建龙岩。",
     "强纶招聘,金属纤维招聘,龙岩招聘,材料研发工程师,过滤应用工程师",
-    "jobs.html", og_img="img/team-build2021.webp")
+    "jobs.html", og_img="img/team-yarn2026-12.webp")
  + header('')
  + crumb([("人才招聘", None)])
  + f"""<section class="ph jobhero"><div class="wrap jobhero-g"><div>
@@ -110,7 +110,8 @@ w('jobs.html', head(
   <div class="ph-k"><div><b class="num">200<sup>+</sup></b><span>强纶伙伴</span></div><div><b class="num">3<sup>项</sup></b><span>省级研发平台</span></div><div><b class="num">5<sup>大</sup></b><span>制研平台</span></div><div><b class="num">2002</b><span>一路同行至今</span></div></div>
   <div class="jobacts"><a class="pill pill-gold" href="#openings">查看在招岗位<svg class="i"><use href="#i-arrow"/></svg></a><a class="pill pill-line" href="mailto:hcq@jl-jiber.com">投递简历</a></div>
   </div>
-  <figure class="jobhero-ph"><img src="img/team-build2021.webp" alt="强纶新材团建活动" width="1500" height="1125"><figcaption>未来有你，并肩同行 · 强纶团建</figcaption></figure>
+  <!-- 2026.12.07 甲方12.0 第10条：换成《员工风采照片/纱线团建活动2026年.jpg》，相框按照片原比例，不裁掉两侧的人 -->
+  <figure class="jobhero-ph" style="aspect-ratio:1600/841"><img src="img/team-yarn2026-12.webp" alt="强纶新材党支部委员会 2026 年团建活动合影" width="1600" height="841"><figcaption>2026 年团建活动 · 强纶党支部</figcaption></figure>
 </div></section>
 
 <section class="sec"><div class="wrap">

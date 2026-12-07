@@ -28,8 +28,9 @@ KW = {
 from build_divisions_data import INTRO, CAT_DESC
 
 
-HERO = {"purify": "img/fts-site-02.webp", "machining": "img/hero-jl-pleat.webp", "media": "img/hero-jl-mesh.webp",
-        "yarn": "img/yarn-fabric.webp", "thermo": "img/tg-belt.webp"}
+# 2026.12.07 甲方12.0 第7条：首屏 AI 渲染图换成资料里的实拍图（滤芯 / 烧结毡取自《5.产品应用场景图/滤材》，热动取自《热动事业部/产品图片/针织金属套2.JPG》）
+HERO = {"purify": "img/fts-site-02.webp", "machining": "img/h12-element.webp", "media": "img/h12-felt.webp",
+        "yarn": "img/yarn-fabric.webp", "thermo": "img/h12-fabric.webp"}
 
 
 def catbar(cur):
@@ -77,7 +78,7 @@ def products_page():
         ",".join(p["name"] for d in DIVS for p in d["products"]) + ",强纶新材",
         "从一根金属纤维，<em>到成套过滤装备</em>",
         "强纶以自产金属纤维为源头，延伸出过滤分离装备、滤芯与精密机加工件、金属纤维烧结毡、金属纤维与纱线、耐高温金属纤维制品五类产品。",
-        "img/hero-main.webp")
+        "img/h12-products.webp")  # 2026.12.07 甲方12.0 第7条：原图不是真实纤维，换成车间金属纤维实拍
 
 
 def division_page(d):
