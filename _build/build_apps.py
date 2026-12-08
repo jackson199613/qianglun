@@ -72,11 +72,11 @@ IND = [
 # 2026.12.07 甲方12.0：燃烧器 / 制氢 / 电磁屏蔽三个行业改用场景图（取自《公司简介(2026版).pptx》第9、12、10页的燃气灶、新能源、电磁屏蔽服配图）；各页首屏 AI 渲染图换成资料里的实拍图；玻璃制造去掉已删除的耐高温金属纤维带 / 布
 REL = {'a-filtration.html': {'prods': [('purify', 'tank'), ('purify', 'trough'), ('purify', 'gas'), ('machining', 'hydraulic'), ('machining', 'dust'), ('machining', 'air'), ('machining', 'fluid'), ('machining', 'parts'), ('media', 'felt')], 'img': 'img/pc-mach-fluid.webp', 'hero': 'img/h12-filtration.webp'},
        'a-textile.html': {'prods': [('yarn', 'thread'), ('yarn', 'spun'), ('yarn', 'coat')], 'img': 'img/ind-wear.webp', 'hero': 'img/h12-textile.webp'},
-       'a-glass.html': {'prods': [('thermo', 'rope'), ('thermo', 'felt'), ('thermo', 'elastic'), ('thermo', 'braid')], 'img': 'img/sleeve-06.webp', 'hero': 'img/tg-knit2.webp'},
+       'a-glass.html': {'prods': [('thermo', 'rope'), ('thermo', 'elastic'), ('thermo', 'braid')], 'img': 'img/sleeve-06.webp', 'hero': 'img/tg-knit2.webp'},
        'a-burner.html': {'prods': [('media', 'alloy', '特种材质烧结毡（铁铬铝、310S）')], 'img': 'img/ind-burner-13.webp', 'hero': 'img/h13-burner.webp'},
        'a-hydrogen.html': {'prods': [('media', 'alloy', '特种材质烧结毡（镍、钛、铜毡）')], 'img': 'img/ind-h2-12.webp', 'hero': ''},
        'a-emi.html': {'prods': [('yarn', 'fiber'), ('yarn', 'tape')], 'img': 'img/ind-emi-12.webp', 'hero': 'img/h13-emi.webp'},
-       'a-other.html': {'prods': [('media', 'felt'), ('media', 'alloy'), ('yarn', 'fiber'), ('yarn', 'thread'), ('yarn', 'cloth'), ('thermo', 'felt')], 'img': 'img/other-network.webp', 'hero': 'img/h12-other.webp'}}
+       'a-other.html': {'prods': [('media', 'felt'), ('media', 'alloy'), ('yarn', 'fiber'), ('yarn', 'thread'), ('yarn', 'cloth')], 'img': 'img/other-network.webp', 'hero': 'img/h12-other.webp'}}
 for _i in IND:
     _i.update(REL[_i['f']])
 

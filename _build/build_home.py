@@ -139,7 +139,7 @@ html = head(
       <!-- 2026.12.08 按用户要求：首屏拼图的烧结毡图恢复为 12.0 之前的版本 -->
       <figure><img src="img/home-felt-v5.webp" alt="金属纤维烧结毡"><figcaption>金属纤维烧结毡</figcaption></figure>
       <figure><img src="img/pc-mach-fluid-sq.webp" alt="金属滤芯"><figcaption>金属滤芯</figcaption></figure>
-      <figure><img src="img/pc-yarn-spun-sq-v13.webp" alt="金属纤维纱/线"><figcaption>金属纤维纱/线</figcaption></figure>
+      <figure><img src="img/pc-yarn-spun-sq.webp" alt="金属纤维纱/线"><figcaption>金属纤维纱/线</figcaption></figure>
     </div>
   </div>
 </section>
