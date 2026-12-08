@@ -569,3 +569,10 @@ main p,main li,main dd,main td,.ph-lead,.ph p,footer .fbrand p{text-align:justif
 /* 2026.12.04 甲方11.0 第1条：行业页相关产品——简介完整展示、不跳转 */
 .rpc.rpc-full p{display:block;-webkit-line-clamp:unset;overflow:visible}
 .rpc.rpc-full:hover{transform:none;box-shadow:none}
+
+/* 2026.12.08 圆形 logo（产品树、进站动画）补 ® 标，位置同页头 logo：圆环右上角外侧 */
+.rmk{position:relative;display:inline-flex;flex:none;line-height:0}
+.rmk::after{content:"®";position:absolute;top:-3px;right:-11px;font:700 12px/1 Arial,Helvetica,sans-serif;color:#c0021c}
+#qlintro .qi-mark::after{content:"®";position:absolute;top:calc(var(--qlr)*.02);right:calc(var(--qlr)*-.15);font:700 calc(var(--qlr)*.17)/1 Arial,Helvetica,sans-serif;color:#ffe9a3}
+/* 2026.12.08 招聘首屏图注移到左上角（天空处），不压横幅 */
+.jobhero-ph.cap-top figcaption{top:14px;bottom:auto}

@@ -114,7 +114,8 @@ w('testing.html', head(
       <div class="note" style="margin-top:22px"><b>外部技术支持</b><br>与天津大学、上海化工研究院、中南大学、厦门大学、同济大学等院校保持长期合作交流，复杂课题可联合攻关。</div>
     </div>
     <div class="rv d1">
-      <div class="gal c3 fillimg" style="grid-template-columns:1fr;margin:0"><figure><img src="img/news/news19-1.webp" alt="样品测量" loading="lazy"><figcaption>样品测量</figcaption></figure></div>
+      <div class="gal c3 fillimg" style="grid-template-columns:1fr;margin:0"><!-- 2026.12.08 客户反馈原图不贴合、不清晰：换成《公司简介(2026版).pptx》第4页的孔径分析测试仪（出厂检验的精度、气泡点、透气值等由它测定），抠图放到浅色底并放大 -->
+      <figure><img src="img/eq-pore-tester-12.webp" alt="孔径分析测试仪" loading="lazy"><figcaption>孔径分析测试仪</figcaption></figure></div>
     </div>
   </div>
 </div></section>"""
