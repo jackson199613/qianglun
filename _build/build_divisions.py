@@ -78,7 +78,7 @@ def products_page():
         ",".join(p["name"] for d in DIVS for p in d["products"]) + ",强纶新材",
         "从一根金属纤维，<em>到成套过滤装备</em>",
         "强纶以自产金属纤维为源头，延伸出过滤分离装备、滤芯与精密机加工件、金属纤维烧结毡、金属纤维与纱线、耐高温金属纤维制品五类产品。",
-        "img/h12-products.webp")  # 2026.12.07 甲方12.0 第7条：原图不是真实纤维，换成车间金属纤维实拍
+        "img/h13-products.webp")  # 2026.12.07 甲方12.0 第7条：原图不是真实纤维，换成车间金属纤维实拍
 
 
 def division_page(d):

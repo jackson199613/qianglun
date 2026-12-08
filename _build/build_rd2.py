@@ -50,7 +50,7 @@ w('patents.html', head(
  + page_hero("05", "PATENTS", "专利与标准",
              "<em>62 项</em>专利，<em>6 项</em>标准",
              "作为国家知识产权优势企业与全国颗粒表征与分检及筛网标准化技术委员会委员单位，强纶不仅做产品，也参与定义行业的度量方式。",
-             [("62","项","授权专利"),("5","项","参与国家标准"),("1","项","参与行业标准")], bg="img/h12-patents.webp")
+             [("62","项","授权专利"),("5","项","参与国家标准"),("1","项","参与行业标准")], bg="img/h13-patents.webp")
  + f"""<section class="sec"><div class="wrap">{rnav(4)}
   <div class="sec-h"><h2>专利成果</h2><p>公司坚持自主创新，累计获得国家知识产权局授权专利 62 项，是国家知识产权优势企业。</p></div>
   <div class="patwall rv">{cert_tiles}</div>
@@ -95,7 +95,7 @@ w('coop.html', head(
  + crumb([("科研创新", "rd.html"), ("产学研合作", None)])
  + page_hero("06", "COOPERATION", "产学研合作",
              "把高校的理论，<em>放进车间验证</em>",
-             "公司与多所高校及科研院所保持长期合作：包括联合研发、共建平台、实践基地与孵化器。", bg="img/h12-coop.webp")
+             "公司与多所高校及科研院所保持长期合作：包括联合研发、共建平台、实践基地与孵化器。", bg="img/h13-coop.webp")
  + f"""<section class="sec"><div class="wrap">{rnav(5)}
   <div class="g4" style="margin-bottom:34px">
     <div class="card rv"><span class="n">12</span><h3>合作项目</h3><p>联合研发、共建平台与标准化合作</p></div>
@@ -122,7 +122,7 @@ w('achievements.html', head(
  + page_hero("07", "ACHIEVEMENTS", "科研成果",
              "立项之后，<em>要能变成产品</em>",
              "公司承担的省市级科技计划项目大多与在产产品线直接相关——立项课题的目标，就是解决产线上已经遇到的问题。",
-             [("4","项","省级科技计划项目"),("2","项","市级科技计划项目"),("62","项","授权专利"),("12","%+","研发投入占收入")], bg="img/h12-achieve.webp")
+             [("4","项","省级科技计划项目"),("2","项","市级科技计划项目"),("62","项","授权专利"),("12","%+","研发投入占收入")], bg="img/h13-achieve.webp")
  + f"""<section class="sec"><div class="wrap">{rnav(6)}
   <div class="sec-h"><h2>科技计划项目</h2><p>项目均围绕公司在产的过滤净化与功能纺织产品线开展。</p></div>
   <div class="g3">
