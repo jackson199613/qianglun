@@ -70,7 +70,7 @@ IND = [
 # 2026.12.03 甲方10.01 第2条：每个行业呈现的产品按甲方清单
 # 过滤分离：过滤分离装备、滤芯与精密机加工件两个系列的全部产品 + 金属纤维烧结毡（单个产品）
 # 2026.12.07 甲方12.0：燃烧器 / 制氢 / 电磁屏蔽三个行业改用场景图（取自《公司简介(2026版).pptx》第9、12、10页的燃气灶、新能源、电磁屏蔽服配图）；各页首屏 AI 渲染图换成资料里的实拍图；玻璃制造去掉已删除的耐高温金属纤维带 / 布
-REL = {'a-filtration.html': {'prods': [('purify', 'tank'), ('purify', 'trough'), ('purify', 'gas'), ('machining', 'hydraulic'), ('machining', 'dust'), ('machining', 'air'), ('machining', 'fluid'), ('machining', 'parts'), ('media', 'felt')], 'img': 'img/pc-mach-fluid.webp', 'hero': 'img/h14-filtration.webp'},
+REL = {'a-filtration.html': {'prods': [('purify', 'tank'), ('purify', 'trough'), ('purify', 'gas'), ('machining', 'hydraulic'), ('machining', 'dust'), ('machining', 'air'), ('machining', 'fluid'), ('machining', 'parts'), ('media', 'felt')], 'img': 'img/pc-mach-fluid.webp', 'hero': 'img/h15-filtration.webp'},
        'a-textile.html': {'prods': [('yarn', 'thread'), ('yarn', 'spun'), ('yarn', 'coat')], 'img': 'img/ind-wear.webp', 'hero': 'img/h14-textile.webp'},
        'a-glass.html': {'prods': [('thermo', 'rope'), ('thermo', 'elastic'), ('thermo', 'braid')], 'img': 'img/sleeve-06.webp', 'hero': 'img/h14-glass.webp'},
        'a-burner.html': {'prods': [('media', 'alloy', '特种材质烧结毡（铁铬铝、310S）')], 'img': 'img/ind-burner-13.webp', 'hero': 'img/h13-burner.webp'},
