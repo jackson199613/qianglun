@@ -579,3 +579,5 @@ main p,main li,main dd,main td,.ph-lead,.ph p,footer .fbrand p{text-align:justif
 /* 2026.12.09 产品组合首屏图（一字排开、互不遮挡）：左侧遮罩收窄，避免最左边的产品被冲淡 */
 @media(min-width:861px){.ph.has-bg[style*="h16-"]::after{background:linear-gradient(100deg,#fffdf2 0%,rgba(255,253,242,.97) 38%,rgba(255,253,242,.55) 45%,rgba(255,253,242,0) 51%)}}
 .ph.has-bg[style*="h16-products"] h1{max-width:560px}
+/* 2026.12.09 名词解释首屏：标题折成两行，给右侧参数表让位 */
+.ph.has-bg[style*="h16-glossary"] h1{max-width:8.6em}
