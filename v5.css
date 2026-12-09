@@ -575,3 +575,7 @@ main p,main li,main dd,main td,.ph-lead,.ph p,footer .fbrand p{text-align:justif
 #qlintro .qi-mark::after{content:"";position:absolute;left:calc(var(--qlr)*.904);top:calc(var(--qlr)*.061);width:calc(var(--qlr)*.166);height:calc(var(--qlr)*.166);background:url(img/r-mark-gold.png) center/contain no-repeat}
 /* 2026.12.08 招聘首屏图注移到左上角（天空处），不压横幅 */
 .jobhero-ph.cap-top figcaption{top:14px;bottom:auto}
+
+/* 2026.12.09 产品组合首屏图（一字排开、互不遮挡）：左侧遮罩收窄，避免最左边的产品被冲淡 */
+@media(min-width:861px){.ph.has-bg[style*="h16-"]::after{background:linear-gradient(100deg,#fffdf2 0%,rgba(255,253,242,.97) 38%,rgba(255,253,242,.55) 45%,rgba(255,253,242,0) 51%)}}
+.ph.has-bg[style*="h16-products"] h1{max-width:560px}
