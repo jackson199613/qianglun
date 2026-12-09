@@ -105,14 +105,14 @@ w('manufacturing.html', head(
     "制造能力 | 强纶新材",
     "自有工业用地 40 余亩，覆盖金属复合丝拉拔、压制烧结、纺纱编织、电化学材料加工与精密机械加工五大制研平台，员工 200 余人。",
     "强纶制造能力,金属纤维生产,拉拔工艺,烧结工艺,厂房设备",
-    "manufacturing.html", og_img="img/mfg-hero-loom.webp")
+    "manufacturing.html", og_img="img/h14-manufacturing.webp")
  + header('about.html')
  + crumb([("关于强纶", "about.html"), ("制造能力", None)])
  + page_hero("03", "MANUFACTURING", "制造能力",
              "把金属棒，<em>一路拉到 2 微米</em>",
              "核心工艺是复合拉拔：将金属棒逐级拉拔成金属细丝，再拉拔成金属纤维，细至微米级；随后通过捻搓、纺纱、编织、烧结等工序制成纱线、织物、烧结毡与过滤元件。",
              [("40", "亩", "自有工业用地"), ("1800", "㎡", "厂房面积"), ("200", "+", "员工人数"), ("5", "大", "制研平台")],
-             bg="img/mfg-hero-loom.webp")
+             bg="img/h14-manufacturing.webp")
  + f"""<section class="sec"><div class="wrap">{anav(2)}
   <div class="sec-h"><h2>五大制研平台</h2><p>强纶新材料创新研究院整合强纶新材、金纶新材料、金山粉末、柔银新材料、龙象机械等资源，形成互补的制造能力；研发源于车间实践，中试基地与多维测试中心支撑新工艺从实验室走向批量生产。</p></div>
   <div class="g5">
