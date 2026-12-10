@@ -73,8 +73,8 @@ IND = [
 REL = {'a-filtration.html': {'prods': [('purify', 'tank'), ('purify', 'trough'), ('purify', 'gas'), ('machining', 'hydraulic'), ('machining', 'dust'), ('machining', 'air'), ('machining', 'fluid'), ('machining', 'parts'), ('media', 'felt')], 'img': 'img/pc-mach-fluid.webp', 'hero': 'img/h15-filtration.webp'},
        'a-textile.html': {'prods': [('yarn', 'thread'), ('yarn', 'spun'), ('yarn', 'coat')], 'img': 'img/ind-wear.webp', 'hero': 'img/h14-textile.webp'},
        'a-glass.html': {'prods': [('thermo', 'rope'), ('thermo', 'elastic'), ('thermo', 'braid')], 'img': 'img/sleeve-06.webp', 'hero': 'img/h14-glass.webp'},
-       'a-burner.html': {'prods': [('media', 'alloy', '特种材质烧结毡（铁铬铝、310S）')], 'img': 'img/ind-burner-13.webp', 'hero': 'img/h13-burner.webp'},
-       'a-hydrogen.html': {'prods': [('media', 'alloy', '特种材质烧结毡（镍、钛、铜毡）')], 'img': 'img/ind-h2-12.webp', 'hero': ''},
+       'a-burner.html': {'prods': [('media', 'alloy', '特种材质烧结毡（铁铬铝、310S）', '以铁铬铝、310S 等特种材质制成的金属纤维烧结毡，适配高温氧化环境，用作燃气燃烧器的多孔介质与表面燃烧材料。')], 'img': 'img/ind-burner-13.webp', 'hero': 'img/h13-burner.webp'},
+       'a-hydrogen.html': {'prods': [('media', 'alloy', '特种材质烧结毡（镍、钛、铜毡）', '以镍、钛、铜等特种材质制成的金属纤维烧结毡，孔隙连通均匀、孔隙率高并具备金属导电性，用于制氢设备气体扩散层与液流电池集流体。', 'img/pc-media-alloy-h2.webp')], 'img': 'img/ind-h2-12.webp', 'hero': ''},
        'a-emi.html': {'prods': [('yarn', 'fiber'), ('yarn', 'tape')], 'img': 'img/ind-emi-12.webp', 'hero': 'img/h14-emi.webp'},
        'a-other.html': {'prods': [('media', 'felt'), ('media', 'alloy'), ('yarn', 'fiber'), ('yarn', 'thread'), ('yarn', 'cloth')], 'img': 'img/other-network.webp', 'hero': 'img/h14-other.webp'}}
 for _i in IND:
@@ -93,8 +93,8 @@ def ind_cards(i):
         d, p = PBY[k[:2]]
         label = k[2] if len(k) > 2 else p['name']
         out += f'''<article class="pc8 rv">
-  <div class="im"><img loading="lazy" src="{p['img']}" alt="{label}"></div>
-  <div class="bd"><h3>{label}</h3><p>{INTRO[(d['key'], p['id'])]}</p></div>
+  <div class="im"><img loading="lazy" src="{k[4] if len(k) > 4 else p['img']}" alt="{label}"></div>
+  <div class="bd"><h3>{label}</h3><p>{k[3] if len(k) > 3 else INTRO[(d['key'], p['id'])]}</p></div>
 </article>'''
     return out
 
@@ -131,8 +131,8 @@ def rel_cards(i):
         label = k[2] if len(k) > 2 else p['name']
         fit = " contain" if p.get("fit") == "contain" else ""
         # 2026.12.04 甲方11.0 第1条：行业页的相关产品，简介完整展示，去掉「查看产品」，卡片不再跳转
-        out += f'''<article class="rpc rpc-full rv"><div class="im{fit}"><img loading="lazy" src="{p['img']}" alt="{label}"></div>
-<div class="bd"><span class="cat">{d['cat']}</span><h3>{label}</h3><p>{INTRO[(d['key'], p['id'])]}</p></div></article>'''
+        out += f'''<article class="rpc rpc-full rv"><div class="im{fit}"><img loading="lazy" src="{k[4] if len(k) > 4 else p['img']}" alt="{label}"></div>
+<div class="bd"><span class="cat">{d['cat']}</span><h3>{label}</h3><p>{k[3] if len(k) > 3 else INTRO[(d['key'], p['id'])]}</p></div></article>'''
     return out
 
 
