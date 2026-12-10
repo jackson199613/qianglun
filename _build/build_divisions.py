@@ -30,7 +30,7 @@ from build_divisions_data import INTRO, CAT_DESC
 
 # 2026.12.07 甲方12.0 第7条：首屏 AI 渲染图换成资料里的实拍图（滤芯 / 烧结毡取自《5.产品应用场景图/滤材》，热动取自《热动事业部/产品图片/针织金属套2.JPG》）
 HERO = {"purify": "img/h14-equipment.webp", "machining": "img/h12-element.webp", "media": "img/h12-felt.webp",
-        "yarn": "img/h16-yarn-all2.webp", "thermo": "img/h16-thermo2.webp"}
+        "yarn": "img/h16-yarn-all3.webp", "thermo": "img/h16-thermo2.webp"}
 
 
 def catbar(cur):
