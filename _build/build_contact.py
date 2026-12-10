@@ -110,8 +110,8 @@ w('contact.html', head(
  + header('contact.html')
  + crumb([("联系我们", None)])
  + page_hero("01", "CONTACT", "联系我们",
-             "把应用场景发过来，<em>剩下的交给工程师</em>",
-             "提供介质、温度、压力与过滤精度，并可上传图纸或参数文件；我们会在 1 个工作日内回复初步选型建议。", bg="img/h16-contact.webp")
+             "把应用场景发过来，<br><em>剩下的交给工程师</em>",
+             "提供介质、温度、压力与过滤精度，并可上传图纸或参数文件；我们会在 1 个工作日内回复初步选型建议。")
  + f"""<!-- 2026.12.03 甲方9.01 第10条：去掉「各部门联系方式」板块 -->
 <section class="sec alt"><div class="wrap">
   <div class="g2 r5-7 wide">

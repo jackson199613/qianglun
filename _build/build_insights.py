@@ -28,7 +28,7 @@ w('insights.html', head(
  + crumb([("技术专栏", None)])
  + page_hero("01", "INSIGHTS", "技术文章",
              "工程师写给<em>工程师</em>的文章",
-             "不讲概念，只讲应用场景。这里整理的是客户在选型、调试与运行中真正会遇到的问题，以及我们给出的判断依据。", bg="img/h16-insights.webp")
+             "不讲概念，只讲应用场景。这里整理的是客户在选型、调试与运行中真正会遇到的问题，以及我们给出的判断依据。")
  + f"""<section class="sec"><div class="wrap">{inav(0)}
   <nav class="pillbar" data-filter=".row-i" aria-label="文章分类">
     <button class="on" data-v="all">全部</button><button data-v="选型">选型</button><button data-v="对比">对比</button><button data-v="原理">原理</button>
