@@ -110,7 +110,7 @@ faq = "".join(f'<details class="rv"><summary>{q}</summary><p>{a}</p></details>' 
 cats = "".join(f"<option>{d['cat']}</option>" for d in DIVS)
 
 html = head(
-    "福建强纶新材料股份有限公司 | 金属纤维制品领跑者",
+    "福建强纶新材料股份有限公司 | 金属纤维制品研发制造商",
     "福建强纶新材料股份有限公司（证券代码 872336）创立于2002年，专注金属纤维及其制品、过滤成套装备，产品涵盖净化装备、滤芯、烧结毡、纱线与耐高温织物，服务化纤与薄膜、石油化工、冶金、新能源、环保、玻璃制造、汽车、电子通讯、智能穿戴与航空航天等行业。",
     "金属纤维,金属纤维制品,耐高温,耐腐蚀,导电,防静电,电磁屏蔽,高孔隙率,可清洗再生,过滤精度,金属纤维烧结毡,金属滤芯,收油系统,金属纤维线,耐高温套管,强纶新材",
     "", extra_css='<link rel="stylesheet" href="home.css">', schema=schema, og_img="img/campus-gate-bright.webp"
@@ -121,7 +121,7 @@ html = head(
   <div class="wrap">
     <div>
       <div class="kick">Leading Metal Fiber Products · Since 2002</div>
-      <h1><em>金属纤维制品</em><br>领跑者</h1>
+      <h1><em>金属纤维制品</em><br>研发制造商</h1>
       <p class="lead">二十余年专注金属纤维及其制品。从一根金属纤维，到烧结毡、滤芯滤片、金属纤维纱/线与成套净化装备，服务化纤与薄膜、石油化工、冶金、新能源、环保、玻璃制造、汽车、电子通讯与航空航天等行业。</p>
       <div class="ctas">
         <a class="pill pill-gold" href="#industry">按行业找产品{ARW}</a>
