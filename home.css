@@ -275,3 +275,8 @@ html.qi-lock,html.qi-lock body{overflow:hidden}
 /* 2026.12.03 甲方9.01 第5条：首页实验室图六张等比例 4:3，不再裁成细长条 */
 .labwall.u6{grid-auto-rows:auto}
 .labwall.u6 figure{aspect-ratio:4/3}
+
+/* 2026.12.18 客户意见第3条：资质条字号放大，「小巨人」等不换行 */
+.trust div{font-size:16px}.trust i{width:40px;height:40px}.trust i svg{width:20px;height:20px}
+@media (min-width:1321px){.trust .wrap{grid-template-columns:repeat(5,auto);justify-content:space-between}.trust div{white-space:nowrap;padding:24px 18px}.trust div:last-child{padding-right:0}}
+@media (min-width:1101px) and (max-width:1320px){.trust .wrap{grid-template-columns:repeat(3,1fr)}.trust div{white-space:nowrap}.trust div:nth-child(4){border-left:0;padding-left:0}}
