@@ -27,6 +27,8 @@
     var done = false, raf, tm = [], T0 = 0;
     var LT = !!opt.light, ADD = LT ? 'source-over' : 'lighter';
     if (LT) el.classList.add('qi-light');
+    var BG = opt.bg || '';
+    if (BG) { el.classList.add('qi-photo'); el.style.backgroundImage = 'url("' + BG + '")'; }
     var SPW = sprite(LT ? '255,196,0' : '255,255,255'), SPC = sprite(LT ? '255,170,0' : '110,220,255'), SPO = sprite('255,150,50'), SPR = sprite('255,40,55');
 
     function size() {
@@ -212,7 +214,7 @@
             if (!B[q].length) continue;
             cx.beginPath();
             for (var z = 0; z < B[q].length; z += 4) { cx.moveTo(B[q][z], B[q][z + 1]); cx.lineTo(B[q][z + 2], B[q][z + 3]); }
-            cx.strokeStyle = (LT ? 'rgba(240,160,0,' : 'rgba(110,225,255,') + (((q + 1) / 5) * .9 * k).toFixed(3) + ')'; cx.lineWidth = LT ? 2.4 : 1.7; cx.stroke();
+            cx.strokeStyle = (BG ? 'rgba(214,96,0,' : LT ? 'rgba(240,160,0,' : 'rgba(110,225,255,') + (((q + 1) / 5) * .9 * k).toFixed(3) + ')'; cx.lineWidth = LT ? 2.4 : 1.7; cx.stroke();
             if (q >= 3) { cx.strokeStyle = (LT ? 'rgba(255,252,235,' : 'rgba(255,255,255,') + (.7 * k) + ')'; cx.lineWidth = .8; cx.stroke(); }
           }
           var hs = mobile ? 10 : 14;
@@ -430,7 +432,9 @@
       var t = (now - T0) / 1000;
       cx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1;
-      if (LT) {
+      if (BG) {
+        cx.clearRect(0, 0, W, H);
+      } else if (LT) {
         var bgl = cx.createLinearGradient(0, 0, W * .6, H * 1.1);
         bgl.addColorStop(0, '#ffffff'); bgl.addColorStop(.45, '#fffbe8'); bgl.addColorStop(.78, '#fff1b0'); bgl.addColorStop(1, '#ffd84a');
         cx.fillStyle = bgl; cx.fillRect(0, 0, W, H);
@@ -486,7 +490,9 @@
     if ((seen && !force) || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.remove(); return; }
     el.style.display = '';
     document.documentElement.classList.add('qi-lock');
-    var qk = qm && qm.charAt(0), ctl = run(el, ({ a: 'micro', b: 'grid', c: 'heat' })[qk] || el.getAttribute('data-mode') || 'micro', { light: qm ? /2$/.test(qm) : el.getAttribute('data-theme') === 'light', onEnd: function () {
+    var qk = qm && qm.charAt(0), qv = qm && qm.charAt(1), md = ({ a: 'micro', b: 'grid', c: 'heat' })[qk] || el.getAttribute('data-mode') || 'micro';
+    var ctl = run(el, md, { light: qm ? (qv === '2' || qv === '3') : el.getAttribute('data-theme') === 'light',
+      bg: qm ? (qv === '3' ? 'img/intro-bg-' + ({ micro: 'a', grid: 'b', heat: 'c' })[md] + '.webp' : '') : (el.getAttribute('data-bg') || ''), onEnd: function () {
       try { sessionStorage.setItem('qlIntro8', '1'); } catch (e) {}
       document.documentElement.classList.remove('qi-lock');
     } });

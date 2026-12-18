@@ -266,6 +266,11 @@ html.qi-lock,html.qi-lock body{overflow:hidden}
 #qlintro.qi-light .qi-meta span{border-color:rgba(31,34,39,.16);background:rgba(255,255,255,.55)}
 #qlintro.qi-light .qi-skip{background:rgba(255,255,255,.6);border-color:rgba(31,34,39,.2);color:#1f2227}
 #qlintro.qi-light .qi-skip:hover{background:#fff}
+/* 带 image2 背景图的浅色版（?intro=a3/b3/c3 或 data-bg）：图铺满，中间加一层白色柔光保证 logo 和文字清楚 */
+#qlintro.qi-photo::after{background:none}
+#qlintro.qi-photo .qi-step{padding:10px 14px 12px;margin-left:-14px;border-radius:12px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#qlintro.qi-photo{background-color:#fffbe8;background-size:cover;background-position:center;background-repeat:no-repeat}
+#qlintro.qi-photo::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 46% 52% at 50% 46%,rgba(255,255,255,.78) 0%,rgba(255,255,255,.45) 55%,rgba(255,255,255,0) 100%)}
 /* 2026.12.01 甲方6.0：服务行业全量列表（行业名） */
 .ind-all{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;margin:-4px 0 22px;padding:16px 18px;border-radius:14px;background:var(--gold-soft,#fbf6e9);border:1px solid var(--line)}
 .ind-all span{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:.06em;margin-right:6px}
