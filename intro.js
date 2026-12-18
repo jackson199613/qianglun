@@ -25,7 +25,9 @@
     var stepEl = el.querySelector('.qi-step');
     var W, H, dpr = Math.min(2, window.devicePixelRatio || 1), mobile, L = {};
     var done = false, raf, tm = [], T0 = 0;
-    var SPW = sprite('255,255,255'), SPC = sprite('110,220,255'), SPO = sprite('255,150,50'), SPR = sprite('255,40,55');
+    var LT = !!opt.light, ADD = LT ? 'source-over' : 'lighter';
+    if (LT) el.classList.add('qi-light');
+    var SPW = sprite(LT ? '255,196,0' : '255,255,255'), SPC = sprite(LT ? '255,170,0' : '110,220,255'), SPO = sprite('255,150,50'), SPR = sprite('255,40,55');
 
     function size() {
       W = innerWidth; H = innerHeight; mobile = W < 760;
@@ -64,21 +66,21 @@
       }
       return {
         n: mobile ? 420 : 900,
-        pc: ['235,242,255', '160,200,255', '255,214,120'],
+        pc: LT ? ['70,80,96', '200,140,0', '255,180,0'] : ['235,242,255', '160,200,255', '255,214,120'],
         hud: 'SEM \u00b7 MICRO VIEW',
         steps: [[.15, ['01', '微观', '一根金属丝，拉成微米级纤维']], [1.05, ['02', '加捻', '千万根纤维，捻成一根金属纤维线']]],
         draw: function (t, k) {
           f = Math.max(W, H * 1.3) * .85;
           var cz = cam(t), g = gath(t), cz0 = cam(t - .035);
           var bg = cx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * .7);
-          bg.addColorStop(0, 'rgba(40,70,140,' + (.22 * k) + ')'); bg.addColorStop(1, 'rgba(0,0,0,0)');
+          bg.addColorStop(0, (LT ? 'rgba(255,212,0,' : 'rgba(40,70,140,') + (.22 * k) + ')'); bg.addColorStop(1, 'rgba(0,0,0,0)');
           cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
           /* 漂浮微粒（带运动拖影） */
-          cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round';
+          cx.globalCompositeOperation = ADD; cx.lineCap = 'round';
           for (var i = 0; i < D.length; i++) {
             var d = D[i], dz = d.z - cz, dz0 = d.z - cz0; if (dz < 30) continue;
             var sx = W / 2 + d.x * f / dz, sy = H / 2 + d.y * f / dz, px = W / 2 + d.x * f / dz0, py = H / 2 + d.y * f / dz0;
-            cx.strokeStyle = 'rgba(190,215,255,' + (cl(1.1 - dz / 3300) * .55 * k).toFixed(3) + ')';
+            cx.strokeStyle = (LT ? 'rgba(150,110,20,' : 'rgba(190,215,255,') + (cl(1.1 - dz / 3300) * .55 * k).toFixed(3) + ')';
             cx.lineWidth = Math.min(4, d.s * f / dz * 1.6);
             cx.beginPath(); cx.moveTo(px, py); cx.lineTo(sx, sy); cx.stroke();
           }
@@ -100,10 +102,10 @@
             }
             if (x0 === undefined) continue;
             cx.globalCompositeOperation = 'source-over';
-            cx.strokeStyle = 'rgba(' + (q.g ? '118,92,44' : '88,100,122') + ',' + (al * .95).toFixed(3) + ')';
+            cx.strokeStyle = 'rgba(' + (q.g ? (LT ? '196,140,10' : '118,92,44') : (LT ? '92,102,118' : '88,100,122')) + ',' + (al * .95).toFixed(3) + ')';
             cx.lineWidth = lw; cx.stroke(p);
-            cx.globalCompositeOperation = 'lighter';
-            var gp = ((q.gp + t * q.sp) % 1 + 1) % 1, gr = cx.createLinearGradient(x0, y0, x1, y1), hl = q.g ? '255,214,130' : '225,236,255';
+            cx.globalCompositeOperation = ADD;
+            var gp = ((q.gp + t * q.sp) % 1 + 1) % 1, gr = cx.createLinearGradient(x0, y0, x1, y1), hl = q.g ? '255,232,160' : (LT ? '250,252,255' : '225,236,255');
             gr.addColorStop(0, 'rgba(' + hl + ',' + (al * .22) + ')');
             gr.addColorStop(Math.max(0, gp - .09), 'rgba(' + hl + ',' + (al * .22) + ')');
             gr.addColorStop(gp, 'rgba(255,255,255,' + Math.min(1, al * 1.1) + ')');
@@ -114,15 +116,15 @@
           }
           /* 加捻成线后，线芯发光 */
           if (g > .2) {
-            cx.globalCompositeOperation = 'lighter';
+            cx.globalCompositeOperation = ADD;
             var gl = cx.createLinearGradient(0, -170, 0, 170);
-            gl.addColorStop(0, 'rgba(120,170,255,0)'); gl.addColorStop(.5, 'rgba(150,190,255,' + (.18 * g * k) + ')'); gl.addColorStop(1, 'rgba(120,170,255,0)');
+            var gc = LT ? '255,200,0' : '150,190,255'; gl.addColorStop(0, 'rgba(' + gc + ',0)'); gl.addColorStop(.5, 'rgba(' + gc + ',' + (.18 * g * k) + ')'); gl.addColorStop(1, 'rgba(' + gc + ',0)');
             cx.save(); cx.translate(W / 2, H / 2); cx.rotate(rot(t)); cx.fillStyle = gl; cx.fillRect(-W, -170, W * 2, 340); cx.restore();
           }
           /* SEM 取景：准星、四角框、扫描线、比例尺、放大倍数 */
           cx.globalCompositeOperation = 'source-over';
           var ha = .55 * k, rr = mobile ? 18 : 26;
-          cx.strokeStyle = 'rgba(255,255,255,' + ha + ')'; cx.lineWidth = 1;
+          cx.strokeStyle = (LT ? 'rgba(40,40,50,' : 'rgba(255,255,255,') + ha + ')'; cx.lineWidth = 1;
           cx.save(); cx.translate(W / 2, H / 2); cx.rotate(t * .8);
           for (var a = 0; a < 4; a++) { cx.beginPath(); cx.arc(0, 0, rr, a * TAU / 4 + .25, (a + 1) * TAU / 4 - .25); cx.stroke(); }
           cx.restore();
@@ -133,9 +135,9 @@
             cx.beginPath(); cx.moveTo(bx - s[0] * bl, by); cx.lineTo(bx, by); cx.lineTo(bx, by - s[1] * bl); cx.stroke();
           });
           var sl = ((t * .75) % 1) * H, sg = cx.createLinearGradient(0, sl - 60, 0, sl + 60);
-          sg.addColorStop(0, 'rgba(160,200,255,0)'); sg.addColorStop(.5, 'rgba(160,200,255,' + (.06 * k) + ')'); sg.addColorStop(1, 'rgba(160,200,255,0)');
+          var sc = LT ? '255,190,0' : '160,200,255'; sg.addColorStop(0, 'rgba(' + sc + ',0)'); sg.addColorStop(.5, 'rgba(' + sc + ',' + ((LT ? .14 : .06) * k) + ')'); sg.addColorStop(1, 'rgba(' + sc + ',0)');
           cx.fillStyle = sg; cx.fillRect(0, sl - 60, W, 120);
-          cx.fillStyle = 'rgba(255,255,255,' + ha + ')';
+          cx.fillStyle = (LT ? 'rgba(40,40,50,' : 'rgba(255,255,255,') + ha + ')';
           cx.font = '500 11px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace'; cx.textBaseline = 'middle';
           var mag = Math.round(200 * Math.pow(25, eio(t / 2.0)) / 10) * 10;
           cx.textAlign = 'right'; cx.fillText('\u00d7' + mag + '  \u00b7  WD 8.2mm  \u00b7  15kV', W - L.hm, L.hm + 26);
@@ -180,7 +182,7 @@
       var cen = (c | 0) * G + (c | 0);
       return {
         n: N,
-        pc: ['120,230,255', '235,250,255', '170,150,255'],
+        pc: LT ? ['240,160,0', '200,40,50', '70,80,96'] : ['120,230,255', '235,250,255', '170,150,255'],
         hud: 'CONDUCTIVE \u00b7 EMI SHIELD',
         steps: [[.35, ['01', '导电', '电流沿金属纤维传导']], [1.2, ['02', '屏蔽', '织成网，挡住电磁干扰']]],
         draw: function (t, k) {
@@ -188,14 +190,14 @@
           var tr = t - TR, front = tr * 1500;
           cx.globalCompositeOperation = 'source-over';
           var bg = cx.createRadialGradient(W / 2, H * .55, 0, W / 2, H * .55, Math.max(W, H) * .7);
-          bg.addColorStop(0, 'rgba(20,60,110,' + (.3 * k) + ')'); bg.addColorStop(1, 'rgba(0,0,0,0)');
+          bg.addColorStop(0, (LT ? 'rgba(255,212,0,' : 'rgba(20,60,110,') + (.3 * k) + ')'); bg.addColorStop(1, 'rgba(0,0,0,0)');
           cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
           /* 底网 */
           cx.beginPath();
           for (var s = 0; s < SEG.length; s += 2) { cx.moveTo(PX[SEG[s]], PY[SEG[s]]); cx.lineTo(PX[SEG[s + 1]], PY[SEG[s + 1]]); }
-          cx.strokeStyle = 'rgba(150,165,190,' + (.3 * k) + ')'; cx.lineWidth = 1; cx.stroke();
+          cx.strokeStyle = (LT ? 'rgba(70,78,92,' : 'rgba(150,165,190,') + ((LT ? .4 : .3) * k) + ')'; cx.lineWidth = 1; cx.stroke();
           /* 通电的纤维：按亮度分桶批量描边 */
-          cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round';
+          cx.globalCompositeOperation = ADD; cx.lineCap = 'round';
           var B = [[], [], [], [], []], heads = [];
           for (s = 0; s < SEG.length; s += 2) {
             var a = SEG[s], b = SEG[s + 1], ta = act[a], tb = act[b], nr = ta < tb ? a : b, fr = ta < tb ? b : a, tn = Math.min(ta, tb), tf = Math.max(ta, tb);
@@ -210,14 +212,14 @@
             if (!B[q].length) continue;
             cx.beginPath();
             for (var z = 0; z < B[q].length; z += 4) { cx.moveTo(B[q][z], B[q][z + 1]); cx.lineTo(B[q][z + 2], B[q][z + 3]); }
-            cx.strokeStyle = 'rgba(110,225,255,' + (((q + 1) / 5) * .9 * k).toFixed(3) + ')'; cx.lineWidth = 1.7; cx.stroke();
-            if (q >= 3) { cx.strokeStyle = 'rgba(255,255,255,' + (.7 * k) + ')'; cx.lineWidth = .8; cx.stroke(); }
+            cx.strokeStyle = (LT ? 'rgba(240,160,0,' : 'rgba(110,225,255,') + (((q + 1) / 5) * .9 * k).toFixed(3) + ')'; cx.lineWidth = LT ? 2.4 : 1.7; cx.stroke();
+            if (q >= 3) { cx.strokeStyle = (LT ? 'rgba(255,252,235,' : 'rgba(255,255,255,') + (.7 * k) + ')'; cx.lineWidth = .8; cx.stroke(); }
           }
           var hs = mobile ? 10 : 14;
           for (z = 0; z < heads.length; z += 2) cx.drawImage(SPW, heads[z] - hs / 2, heads[z + 1] - hs / 2, hs, hs);
           for (var n2 = 0; n2 < N; n2++) {
             var dt = t - act[n2]; if (dt < 0 || dt > .35) continue;
-            var ns = 30 * (1 - dt / .35); cx.globalAlpha = k; cx.drawImage(SPC, PX[n2] - ns / 2, PY[n2] - ns / 2, ns, ns); cx.globalAlpha = 1;
+            var ns = (LT ? 18 : 30) * (1 - dt / .35); cx.globalAlpha = LT ? k * .6 : k; cx.drawImage(SPC, PX[n2] - ns / 2, PY[n2] - ns / 2, ns, ns); cx.globalAlpha = 1;
           }
           /* 电磁波冲击：平面上的扩散环 */
           if (tr > 0 && tr < 1.3) {
@@ -230,8 +232,8 @@
               var sx = W / 2 + X2 * f / dz, sy = H * .54 + Y2 * f / dz;
               if (w) cx.lineTo(sx, sy); else cx.moveTo(sx, sy);
             }
-            cx.strokeStyle = 'rgba(200,170,255,' + ra + ')'; cx.lineWidth = 2; cx.stroke();
-            cx.strokeStyle = 'rgba(255,255,255,' + ra * .6 + ')'; cx.lineWidth = .8; cx.stroke();
+            cx.strokeStyle = (LT ? 'rgba(220,40,50,' : 'rgba(200,170,255,') + ra + ')'; cx.lineWidth = 2; cx.stroke();
+            cx.strokeStyle = (LT ? 'rgba(255,200,0,' : 'rgba(255,255,255,') + ra * .6 + ')'; cx.lineWidth = .8; cx.stroke();
           }
           /* 闪电击中中心 */
           if (t > .1 && t < .62) {
@@ -246,12 +248,13 @@
             var grow = cl((t - .1) / .3), last = Math.max(2, Math.ceil(grow * (bolt.length / 2))), fade = t < .42 ? 1 : 1 - (t - .42) / .2;
             cx.beginPath(); cx.moveTo(bolt[0], bolt[1]);
             for (w = 1; w < last; w++) cx.lineTo(bolt[w * 2], bolt[w * 2 + 1]);
-            cx.strokeStyle = 'rgba(120,200,255,' + (.28 * fade) + ')'; cx.lineWidth = 9; cx.stroke();
-            cx.strokeStyle = 'rgba(235,250,255,' + fade + ')'; cx.lineWidth = 2; cx.stroke();
+            cx.strokeStyle = (LT ? 'rgba(255,190,0,' : 'rgba(120,200,255,') + ((LT ? .4 : .28) * fade) + ')'; cx.lineWidth = 9; cx.stroke();
+            if (LT) { cx.strokeStyle = 'rgba(235,120,0,' + fade + ')'; cx.lineWidth = 3.2; cx.stroke(); }
+            cx.strokeStyle = 'rgba(255,252,240,' + fade + ')'; cx.lineWidth = LT ? 1.2 : 2; cx.stroke();
             var tx = bolt[(last - 1) * 2], ty = bolt[(last - 1) * 2 + 1];
             cx.drawImage(SPC, tx - 40, ty - 40, 80, 80);
           }
-          if (t > .4 && t < .75) { cx.fillStyle = 'rgba(150,215,255,' + (.28 * (1 - (t - .4) / .35)) + ')'; cx.fillRect(0, 0, W, H); }
+          if (t > .4 && t < .75) { cx.fillStyle = (LT ? 'rgba(255,255,255,' : 'rgba(150,215,255,') + ((LT ? .6 : .28) * (1 - (t - .4) / .35)) + ')'; cx.fillRect(0, 0, W, H); }
           cx.globalCompositeOperation = 'source-over';
         },
         src: function (i, t, out) { proj(t); var n2 = i % N; out[0] = PX[n2]; out[1] = PY[n2]; }
@@ -274,7 +277,7 @@
       var o = [0, 0];
       return {
         n: mobile ? 420 : 900,
-        pc: ['255,190,80', '255,120,40', '235,240,255'],
+        pc: LT ? ['255,150,0', '230,90,0', '80,90,108'] : ['255,190,80', '255,120,40', '235,240,255'],
         hud: 'HEAT \u00b7 DRAW \u00b7 SINTER',
         steps: [[.25, ['01', '高温', '金属纤维，耐得住高温']], [1.25, ['02', '烧结', '铺网烧结，成毡成芯']]],
         draw: function (t, k) {
@@ -282,9 +285,9 @@
           var z = 1.12 - .12 * eio(t / 2.0);
           cx.save(); cx.translate(W / 2, H / 2); cx.scale(z, z); cx.translate(-W / 2, -H / 2);
           var bg = cx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * .6);
-          bg.addColorStop(0, 'rgba(120,40,10,' + (.35 * h * k) + ')'); bg.addColorStop(1, 'rgba(0,0,0,0)');
+          bg.addColorStop(0, (LT ? 'rgba(255,150,30,' : 'rgba(120,40,10,') + (.35 * h * k) + ')'); bg.addColorStop(1, 'rgba(0,0,0,0)');
           cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
-          cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round';
+          cx.globalCompositeOperation = ADD; cx.lineCap = 'round';
           /* 纤维：根部白热 → 橙红 → 冷却成银 */
           for (var i = 0; i < M; i++) {
             var q = F[i], Lq = len(q, t); if (Lq < 4) continue;
@@ -292,11 +295,11 @@
             for (var kk = 0; kk < K; kk++) { P(q, t, kk, o); if (kk) cx.lineTo(o[0], o[1]); else { cx.moveTo(o[0], o[1]); var x0 = o[0], y0 = o[1]; } }
             var g = cx.createLinearGradient(x0, y0, o[0], o[1]), hl = 260 * h + 10;
             var s1 = Math.min(.97, 40 * h / Lq), s2 = Math.min(.98, Math.max(s1 + .01, 140 * h / Lq)), s3 = Math.min(.99, Math.max(s2 + .01, hl / Lq));
-            g.addColorStop(0, h > .05 ? 'rgba(255,250,225,' + k + ')' : 'rgba(210,222,240,' + .8 * k + ')');
-            g.addColorStop(s1, 'rgba(255,200,80,' + (.95 * h + .6 * (1 - h)) * k + ')');
+            g.addColorStop(0, h > .05 ? (LT ? 'rgba(255,120,0,' + k + ')' : 'rgba(255,250,225,' + k + ')') : (LT ? 'rgba(70,80,96,' + .8 * k + ')' : 'rgba(210,222,240,' + .8 * k + ')'));
+            g.addColorStop(s1, (LT ? 'rgba(255,170,0,' : 'rgba(255,200,80,') + (.95 * h + .6 * (1 - h)) * k + ')');
             g.addColorStop(s2, 'rgba(255,' + (90 + 120 * (1 - h)) + ',' + (30 + 200 * (1 - h)) + ',' + .8 * k + ')');
-            g.addColorStop(s3, 'rgba(175,192,215,' + .7 * k + ')');
-            g.addColorStop(1, 'rgba(215,228,245,' + .55 * k + ')');
+            g.addColorStop(s3, (LT ? 'rgba(80,90,108,' : 'rgba(175,192,215,') + .7 * k + ')');
+            g.addColorStop(1, (LT ? 'rgba(120,130,148,' : 'rgba(215,228,245,') + .55 * k + ')');
             cx.strokeStyle = g; cx.lineWidth = q.w; cx.stroke();
           }
           /* 炽热金属棒 */
@@ -306,7 +309,7 @@
           var rg = cx.createLinearGradient(W / 2 - 9, 0, W / 2 + 9, 0);
           rg.addColorStop(0, 'rgba(255,110,20,' + ba + ')'); rg.addColorStop(.5, 'rgba(255,' + (200 + 55 * h) + ',' + (120 + 120 * h) + ',' + ba + ')'); rg.addColorStop(1, 'rgba(255,110,20,' + ba + ')');
           cx.fillStyle = rg; cx.fillRect(W / 2 - 9 * fl, H / 2 - bhh, 18 * fl, bhh * 2);
-          cx.globalAlpha = ba * .7; cx.drawImage(SPW, W / 2 - 60, H / 2 - bhh * .9, 120, bhh * 1.8); cx.globalAlpha = 1;
+          cx.globalAlpha = ba * (LT ? .45 : .7); cx.drawImage(LT ? SPO : SPW, W / 2 - 60, H / 2 - bhh * .9, 120, bhh * 1.8); cx.globalAlpha = 1;
           /* 火花 */
           if (t > .15 && t < 1.7) for (var e = 0; e < (mobile ? 3 : 7); e++)
             SP.push({ x: W / 2 + rnd(-8, 8), y: H / 2 + rnd(-1, 1) * bhh, vx: (Math.random() < .5 ? -1 : 1) * rnd(250, 950), vy: rnd(-380, 160), l: rnd(.35, .9), a: 0 });
@@ -315,14 +318,14 @@
             var p = SP[i]; p.a += dt; if (p.a > p.l) { SP.splice(i, 1); continue; }
             p.vy += 900 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
             var fa = (1 - p.a / p.l) * k;
-            cx.strokeStyle = 'rgba(255,' + (150 + 90 * fa | 0) + ',60,' + fa + ')';
+            cx.strokeStyle = 'rgba(' + (LT ? 240 : 255) + ',' + ((LT ? 110 : 150) + 90 * fa | 0) + ',' + (LT ? 0 : 60) + ',' + fa + ')';
             cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.x - p.vx * .025, p.y - p.vy * .025); cx.stroke();
           }
           cx.restore();
           cx.globalCompositeOperation = 'source-over';
           /* 右上角温度条（只示意冷热，不写数值） */
           var tw = mobile ? 70 : 120, tx = W - L.hm - tw, ty = L.hm + 26;
-          cx.fillStyle = 'rgba(255,255,255,.12)'; cx.fillRect(tx, ty, tw, 2);
+          cx.fillStyle = LT ? 'rgba(0,0,0,.1)' : 'rgba(255,255,255,.12)'; cx.fillRect(tx, ty, tw, 2);
           var tg = cx.createLinearGradient(tx, 0, tx + tw, 0); tg.addColorStop(0, '#9fb4d0'); tg.addColorStop(.6, '#ff7a20'); tg.addColorStop(1, '#fff3c0');
           cx.fillStyle = tg; cx.fillRect(tx, ty, tw * (.15 + .85 * h * cl(t / .4)), 2);
         },
@@ -369,7 +372,7 @@
     function drawParticles(t) {
       var fade = 1 - cl((t - TNAME - .1) / .5); if (fade <= 0) return;
       var o = [0, 0], q = [0, 0], land = 0;
-      cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round';
+      cx.globalCompositeOperation = ADD; cx.lineCap = 'round';
       for (var col = 0; col < 3; col++) {
         cx.beginPath();
         for (var i = 0; i < NP; i++) {
@@ -383,7 +386,7 @@
       var ds = mobile ? 1.6 : 1.9;
       cx.fillStyle = 'rgba(255,45,60,' + fade + ')';
       for (i = 0; i < NP; i++) if ((t - TCONV - PD[i]) / FLY >= 1) { land++; if (i % 5) cx.fillRect(TX[i] - ds / 2, TY[i] - ds / 2, ds, ds); }
-      cx.fillStyle = 'rgba(255,255,255,' + fade + ')';
+      cx.fillStyle = (LT ? 'rgba(230,160,0,' : 'rgba(255,255,255,') + fade + ')';
       for (i = 0; i < NP; i += 5) if ((t - TCONV - PD[i]) / FLY >= 1) cx.fillRect(TX[i] - ds / 2, TY[i] - ds / 2, ds, ds);
       var lf = land / NP;
       if (lf > 0) { var gs = L.r * 2.6; cx.globalAlpha = .55 * lf * fade; cx.drawImage(SPR, W / 2 - gs / 2, L.ly - gs / 2, gs, gs); cx.globalAlpha = 1; }
@@ -391,21 +394,21 @@
       var tl = TCONV + FLY + SPREAD * .6, rt = (t - tl) / .7;
       if (rt > 0 && rt < 1) {
         cx.beginPath(); cx.arc(W / 2, L.ly, L.r * .5 + eo3(rt) * Math.max(W, H) * .5, 0, TAU);
-        cx.strokeStyle = 'rgba(255,255,255,' + (.5 * (1 - rt)) + ')'; cx.lineWidth = 1.5; cx.stroke();
+        cx.strokeStyle = (LT ? 'rgba(230,160,0,' : 'rgba(255,255,255,') + (.5 * (1 - rt)) + ')'; cx.lineWidth = 1.5; cx.stroke();
         cx.beginPath(); cx.arc(W / 2, L.ly, L.r * .5 + eo3(rt) * Math.max(W, H) * .32, 0, TAU);
         cx.strokeStyle = 'rgba(255,60,70,' + (.35 * (1 - rt)) + ')'; cx.lineWidth = 1; cx.stroke();
       }
       cx.globalCompositeOperation = 'source-over';
     }
     function drawHUD(t) {
-      var hp = cl(t / TEND), hm = L.hm, hf = 'rgba(255,255,255,.45)';
+      var hp = cl(t / TEND), hm = L.hm, hf = LT ? 'rgba(30,32,38,.55)' : 'rgba(255,255,255,.45)';
       cx.globalCompositeOperation = 'source-over';
       cx.font = '500 11px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace'; cx.fillStyle = hf; cx.textBaseline = 'middle';
       cx.textAlign = 'left'; cx.fillText('QL / METAL FIBER', hm, hm + 6);
       if (!mobile) { cx.textAlign = 'right'; cx.fillText(scene.hud, W - hm - 70, hm + 6); }
       if (!mobile) { cx.textAlign = 'left'; cx.fillText('EST. 2002 \u00b7 NEEQ 872336', hm, H - hm - 8); cx.textAlign = 'right'; cx.fillText(String(Math.round(hp * 100)).padStart(3, '0') + ' %', W - hm, H - hm - 8); }
-      cx.fillStyle = 'rgba(255,255,255,.10)'; cx.fillRect(hm, H - hm + 4, W - hm * 2, 1);
-      var pg = cx.createLinearGradient(hm, 0, hm + (W - hm * 2) * hp, 0); pg.addColorStop(0, 'rgba(255,255,255,.15)'); pg.addColorStop(1, 'rgba(255,45,60,1)');
+      cx.fillStyle = LT ? 'rgba(0,0,0,.08)' : 'rgba(255,255,255,.10)'; cx.fillRect(hm, H - hm + 4, W - hm * 2, 1);
+      var pg = cx.createLinearGradient(hm, 0, hm + (W - hm * 2) * hp, 0); pg.addColorStop(0, LT ? 'rgba(255,196,0,.5)' : 'rgba(255,255,255,.15)'); pg.addColorStop(1, 'rgba(255,45,60,1)');
       cx.fillStyle = pg; cx.fillRect(hm, H - hm + 3, (W - hm * 2) * hp, 2);
     }
 
@@ -427,7 +430,14 @@
       var t = (now - T0) / 1000;
       cx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1;
-      cx.fillStyle = '#020306'; cx.fillRect(0, 0, W, H);
+      if (LT) {
+        var bgl = cx.createLinearGradient(0, 0, W * .6, H * 1.1);
+        bgl.addColorStop(0, '#ffffff'); bgl.addColorStop(.45, '#fffbe8'); bgl.addColorStop(.78, '#fff1b0'); bgl.addColorStop(1, '#ffd84a');
+        cx.fillStyle = bgl; cx.fillRect(0, 0, W, H);
+        var bgr = cx.createRadialGradient(W * .5, H * .45, 0, W * .5, H * .45, Math.max(W, H) * .55);
+        bgr.addColorStop(0, 'rgba(255,255,255,.9)'); bgr.addColorStop(1, 'rgba(255,255,255,0)');
+        cx.fillStyle = bgr; cx.fillRect(0, 0, W, H);
+      } else { cx.fillStyle = '#020306'; cx.fillRect(0, 0, W, H); }
       var k = 1 - eio((t - TCONV + .05) / .45);
       if (k > .002) scene.draw(t, k);
       if (t >= TCONV) { if (!srcOK) captureSrc(TCONV); drawParticles(t); }
@@ -476,7 +486,7 @@
     if ((seen && !force) || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.remove(); return; }
     el.style.display = '';
     document.documentElement.classList.add('qi-lock');
-    var ctl = run(el, ({ a: 'micro', b: 'grid', c: 'heat' })[qm] || el.getAttribute('data-mode') || 'micro', { onEnd: function () {
+    var qk = qm && qm.charAt(0), ctl = run(el, ({ a: 'micro', b: 'grid', c: 'heat' })[qk] || el.getAttribute('data-mode') || 'micro', { light: qm ? /2$/.test(qm) : el.getAttribute('data-theme') === 'light', onEnd: function () {
       try { sessionStorage.setItem('qlIntro8', '1'); } catch (e) {}
       document.documentElement.classList.remove('qi-lock');
     } });

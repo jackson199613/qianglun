@@ -251,6 +251,21 @@ html.qi-lock,html.qi-lock body{overflow:hidden}
 #qlintro .qi-skip{position:absolute;right:var(--qhm);top:calc(var(--qhm) - 8px);z-index:4;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 16px;font:inherit;font-size:12px;letter-spacing:.1em;color:rgba(255,255,255,.8);cursor:pointer}
 #qlintro .qi-skip:hover{background:rgba(255,255,255,.16);color:#fff}
 @media(max-width:600px){#qlintro .qi-meta{flex-direction:column;align-items:center;gap:8px}#qlintro .qi-step{top:calc(var(--qhm) + 22px)}#qlintro .qi-tag{font-size:13px}}
+/* 浅色版（?intro=a2/b2/c2 或 data-theme="light"）：白 → 浅金 → 品牌黄渐变底 */
+#qlintro.qi-light{background:linear-gradient(160deg,#fff 0%,#fffbe8 45%,#fff1b0 78%,#ffd84a 100%);color:#1f2227}
+#qlintro.qi-light::after{background:radial-gradient(ellipse at center,transparent 55%,rgba(255,196,0,.18) 100%)}
+#qlintro.qi-light .qi-step b{color:#fff;background:#1f2227}
+#qlintro.qi-light .qi-step em{color:#1f2227}
+#qlintro.qi-light .qi-step span{color:rgba(31,34,39,.65)}
+#qlintro.qi-light .qi-mark{box-shadow:0 0 0 1px rgba(255,196,0,.6),0 0 0 9px rgba(255,212,0,.16),0 18px 50px rgba(180,120,0,.25),0 0 90px rgba(255,212,0,.45)}
+#qlintro.qi-light h2{background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) 120% 0/250% 100% no-repeat,linear-gradient(180deg,#3a3e45 0%,#1f2227 45%,#8a6a10 56%,#2a2d33 75%,#1f2227 100%);-webkit-background-clip:text;background-clip:text}
+#qlintro.qi-light .qi-en{color:rgba(31,34,39,.7)}
+#qlintro.qi-light .qi-rule{background:linear-gradient(90deg,transparent,#ffb300,transparent)}
+#qlintro.qi-light .qi-tag{color:#2a2d33}
+#qlintro.qi-light .qi-meta{color:rgba(31,34,39,.75)}
+#qlintro.qi-light .qi-meta span{border-color:rgba(31,34,39,.16);background:rgba(255,255,255,.55)}
+#qlintro.qi-light .qi-skip{background:rgba(255,255,255,.6);border-color:rgba(31,34,39,.2);color:#1f2227}
+#qlintro.qi-light .qi-skip:hover{background:#fff}
 /* 2026.12.01 甲方6.0：服务行业全量列表（行业名） */
 .ind-all{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;margin:-4px 0 22px;padding:16px 18px;border-radius:14px;background:var(--gold-soft,#fbf6e9);border:1px solid var(--line)}
 .ind-all span{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:.06em;margin-right:6px}
