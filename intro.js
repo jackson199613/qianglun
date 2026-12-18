@@ -471,12 +471,12 @@
   if (!window.QL_INTRO_PREVIEW) {
     var el = document.getElementById('qlintro');
     if (!el) return;
-    var force = /[?&]intro=1/.test(location.search), seen = false;
+    var qm = (location.search.match(/[?&]intro=([a-z0-9]+)/) || [])[1], force = !!qm, seen = false;
     try { seen = sessionStorage.getItem('qlIntro8') === '1'; } catch (e) {}
     if ((seen && !force) || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.remove(); return; }
     el.style.display = '';
     document.documentElement.classList.add('qi-lock');
-    var ctl = run(el, el.getAttribute('data-mode') || 'micro', { onEnd: function () {
+    var ctl = run(el, ({ a: 'micro', b: 'grid', c: 'heat' })[qm] || el.getAttribute('data-mode') || 'micro', { onEnd: function () {
       try { sessionStorage.setItem('qlIntro8', '1'); } catch (e) {}
       document.documentElement.classList.remove('qi-lock');
     } });
