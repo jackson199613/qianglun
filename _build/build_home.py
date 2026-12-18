@@ -92,7 +92,7 @@ schema = json.dumps({"@context": "https://schema.org", "@graph": [
 
 # ── 进站动画 v6（2026.11.23 客户：要酷炫、高端大气）：金银纤维旋流 → 汇聚成 logo 与公司全称 → 高光扫过 → 炸散、金光铺开
 #    逻辑在 intro.js；样式在 home.css（#qlintro）
-INTRO = """<div id="qlintro" aria-hidden="true" style="display:none">
+INTRO = """<div id="qlintro" data-mode="grid" aria-hidden="true" style="display:none">
   <canvas></canvas>
   <div class="qi-step"><b>01</b><em>拉丝</em><span>一根金属丝，拉成微米级纤维</span></div>
   <div class="qi-name"><span class="qi-mark"><img src="img/logo-mark.png" alt=""></span>
