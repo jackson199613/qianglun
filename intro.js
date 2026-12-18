@@ -1,4 +1,5 @@
-/* 强纶官网 · 进站动画 v7（2026.11.27，甲方 4.0 第 1 条；2026.12.03 甲方 9.01 删减为 拉丝 → 加捻 → 成字，约 3 秒）
+/* 2026.12.18 客户意见第7条：动画过程不变，视觉改为黑底极光 + 全息渐变纤维 + 现代无衬线字体的风格
+   强纶官网 · 进站动画 v7（2026.11.27，甲方 4.0 第 1 条；2026.12.03 甲方 9.01 删减为 拉丝 → 加捻 → 成字，约 3 秒）
    讲的是产品本身：一根金属丝 → 拉成微米级纤维 → 加捻成线 → 织成布带 → 铺网烧结成毡 → 汇聚成强纶 logo 与公司全称
    画面里从头到尾是同一束纤维在变形，对应强纶的全产业链。
    每次会话播一次；点击 / 按键 / 滚轮 / “跳过”可跳过；?intro=1 强制重放；减少动态效果时不播 */
@@ -19,11 +20,11 @@
 
   /* M 根纤维，每根取 K 个点；全程是同一批点在几种形态之间过渡 */
   var M = mobile ? 84 : 150, K = mobile ? 20 : 26, N = M * K;
-  var SILV = ['214,220,228', '188,196,206', '240,243,247', '168,176,188'], GOLD = ['255,212,0', '255,226,90', '240,196,70'];
+  var SILV = ['235,240,255', '140,220,255', '170,150,255', '110,170,255', '255,255,255'], GOLD = ['255,212,0', '255,236,120'];
   var F = [], TG = new Float32Array(N * 2), T0 = 0, done = false, raf, targetsReady = false;
   for (var i = 0; i < M; i++) {
     F.push({
-      c: Math.random() < 0.2 ? GOLD[i % GOLD.length] : SILV[i % SILV.length],
+      c: Math.random() < 0.16 ? GOLD[i % GOLD.length] : SILV[i % SILV.length],
       d: Math.random(),                 // 过渡先后
       ph: Math.random() * Math.PI * 2,  // 加捻相位
       rr: 0.3 + Math.random() * 0.7,    // 加捻半径
@@ -68,7 +69,7 @@
       o.drawImage(img, W / 2 - logoR / 2, cy - logoR * 1.05, logoR, logoR); o.restore();
     } catch (e) {}
     o.fillStyle = '#c00000';
-    o.font = '900 ' + fs + 'px "Noto Serif SC","Songti SC","SimSun",serif';
+    o.font = '700 ' + fs + 'px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
     o.textAlign = 'center'; o.textBaseline = 'middle';
     var name = '福建强纶新材料股份有限公司';
     if (W < 560) { o.fillText('福建强纶新材料', W / 2, cy + fs * 1.0); o.fillText('股份有限公司', W / 2, cy + fs * 2.25); }
@@ -145,12 +146,12 @@
       /* 只有一根丝：画一条带辉光的细线，线头有一点火花 */
       var L0 = Math.min(W * 0.8, 1120), x0 = cxp - L0 / 2, x1 = x0 + L0 * draw;
       var g = cx.createLinearGradient(x0, 0, x1, 0);
-      g.addColorStop(0, 'rgba(214,220,228,0)'); g.addColorStop(0.12, 'rgba(214,220,228,.85)'); g.addColorStop(1, 'rgba(255,240,190,1)');
+      g.addColorStop(0, 'rgba(160,140,255,0)'); g.addColorStop(0.35, 'rgba(140,220,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,1)');
       cx.strokeStyle = g; cx.lineWidth = 1.4; cx.beginPath(); cx.moveTo(x0, cyp); cx.lineTo(x1, cyp); cx.stroke();
-      cx.strokeStyle = 'rgba(255,212,0,.10)'; cx.lineWidth = 7; cx.beginPath(); cx.moveTo(x0 + L0 * .1, cyp); cx.lineTo(x1, cyp); cx.stroke();
+      cx.strokeStyle = 'rgba(120,200,255,.14)'; cx.lineWidth = 9; cx.beginPath(); cx.moveTo(x0 + L0 * .1, cyp); cx.lineTo(x1, cyp); cx.stroke();
       if (draw < 1) {
         var hg = cx.createRadialGradient(x1, cyp, 0, x1, cyp, 26);
-        hg.addColorStop(0, 'rgba(255,236,170,.95)'); hg.addColorStop(1, 'rgba(255,200,60,0)');
+        hg.addColorStop(0, 'rgba(255,255,255,1)'); hg.addColorStop(0.35, 'rgba(255,212,0,.55)'); hg.addColorStop(1, 'rgba(255,212,0,0)');
         cx.fillStyle = hg; cx.fillRect(x1 - 26, cyp - 26, 52, 52);
       }
     }
@@ -181,7 +182,7 @@
         }
         /* 汇聚成字：每个点落到 logo / 字形上 */
         if (toName > 0.02) {
-          cx.fillStyle = 'rgba(' + (i % 3 ? '255,214,40' : f.c) + ',' + Math.min(1, alpha * toName * 1.15).toFixed(3) + ')';
+          cx.fillStyle = 'rgba(' + (i % 3 ? '255,255,255' : f.c) + ',' + Math.min(1, alpha * toName * 1.15).toFixed(3) + ')';
           for (var k3 = 0; k3 < K; k3++) cx.fillRect(X[k3] - 0.9, Y[k3] - 0.9, 1.9, 1.9);
         }
       }
@@ -189,8 +190,17 @@
     /* 中心暖光 */
     var gl = cx.createRadialGradient(cxp, cyp, 0, cxp, cyp, Math.max(W, H) * 0.45);
     var ga = 0.05 + 0.05 * clamp((e - TS[2]) / 1);
-    gl.addColorStop(0, 'rgba(255,200,60,' + ga + ')'); gl.addColorStop(1, 'rgba(255,200,60,0)');
+    gl.addColorStop(0, 'rgba(120,140,255,' + ga + ')'); gl.addColorStop(1, 'rgba(120,140,255,0)');
     cx.fillStyle = gl; cx.fillRect(0, 0, W, H);
+    /* 四角 HUD 与底部进度线（纯装饰，不影响动画过程） */
+    cx.globalCompositeOperation = 'source-over';
+    var hp = Math.min(1, e / T_OUT), hm = mobile ? 18 : 34, hf = 'rgba(255,255,255,.42)';
+    cx.font = '500 11px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace'; cx.fillStyle = hf; cx.textBaseline = 'middle';
+    cx.textAlign = 'left'; cx.fillText('QL / METAL FIBER', hm, hm + 6);
+    if (!mobile) { cx.textAlign = 'left'; cx.fillText('EST. 2002 \u00b7 NEEQ 872336', hm, H - hm - 6); cx.textAlign = 'right'; cx.fillText(String(Math.round(hp * 100)).padStart(3, '0') + ' %', W - hm, H - hm - 6); }
+    cx.fillStyle = 'rgba(255,255,255,.10)'; cx.fillRect(hm, H - hm + 6, W - hm * 2, 1);
+    var pg = cx.createLinearGradient(hm, 0, hm + (W - hm * 2) * hp, 0); pg.addColorStop(0, 'rgba(140,220,255,.2)'); pg.addColorStop(1, 'rgba(255,212,0,1)');
+    cx.fillStyle = pg; cx.fillRect(hm, H - hm + 5, (W - hm * 2) * hp, 2);
     if (!done) raf = requestAnimationFrame(frame);
   }
 
@@ -215,7 +225,7 @@
   /* 等字体与 logo 就绪（最多 700ms），保证字形采样正确 */
   var img = el.querySelector('.qi-mark img'), waits = [];
   if (img && !img.complete) waits.push(new Promise(function (r) { img.onload = img.onerror = r; }));
-  if (document.fonts && document.fonts.load) waits.push(document.fonts.load('900 60px "Noto Serif SC"', '福建强纶新材料股份有限公司').catch(function () {}));
+  if (document.fonts && document.fonts.load) waits.push(document.fonts.load('700 60px "Noto Sans SC"', '福建强纶新材料股份有限公司').catch(function () {}));
   Promise.race([Promise.all(waits), new Promise(function (r) { setTimeout(r, 700); })]).then(start);
   at(6000, finish);
 

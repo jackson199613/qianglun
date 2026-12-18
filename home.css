@@ -211,19 +211,27 @@ h2.t em{font-style:normal;background:linear-gradient(transparent 58%,var(--gold)
    进站动画 v6：金银纤维旋流成字 → 高光扫过 → 炸散、金光铺开
    ========================================================= */
 html.qi-lock,html.qi-lock body{overflow:hidden}
-#qlintro{position:fixed;inset:0;z-index:9999;background:radial-gradient(120vw 90vh at 50% 50%,#2a2316 0%,#14120e 45%,#0b0a08 100%);overflow:hidden;cursor:pointer;
-  transition:opacity .6s ease .1s}
-#qlintro canvas{position:absolute;inset:0;display:block}
-#qlintro::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px)}
-/* 成字后叠加清晰的 logo 与公司全称（金属渐变） */
+/* 2026.12.18 客户意见第7条：动画过程不变；视觉改为纯黑底 + 流动极光 + 胶片颗粒 + 全息渐变纤维 + 现代无衬线排版 */
+#qlintro{position:fixed;inset:0;z-index:9999;background:#030305;overflow:hidden;cursor:pointer;
+  transition:opacity .6s ease .1s;font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+#qlintro::before{content:"";position:absolute;inset:-20%;pointer-events:none;filter:blur(60px);opacity:.9;
+  background:radial-gradient(32% 28% at 30% 40%,rgba(90,110,255,.55),transparent 70%),radial-gradient(28% 26% at 72% 58%,rgba(0,200,255,.35),transparent 70%),radial-gradient(22% 20% at 55% 30%,rgba(255,212,0,.22),transparent 70%),radial-gradient(26% 24% at 45% 75%,rgba(170,90,255,.30),transparent 70%);
+  animation:qiAurora 6s ease-in-out infinite alternate}
+@keyframes qiAurora{from{transform:translate3d(-3%,-2%,0) rotate(0deg) scale(1)}to{transform:translate3d(3%,2%,0) rotate(8deg) scale(1.08)}}
+#qlintro::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#qlintro canvas{position:absolute;inset:0;display:block;z-index:1}
+#qlintro .qi-name,#qlintro .qi-sub,#qlintro .qi-meta,#qlintro .qi-step,#qlintro .qi-flash{z-index:2}
+/* 成字后叠加清晰的 logo 与公司全称 */
 #qlintro .qi-name{position:absolute;left:0;right:0;top:0;height:0;opacity:0;transition:opacity .9s ease}
-#qlintro .qi-mark{position:absolute;left:50%;top:var(--qly);width:var(--qlr);height:var(--qlr);margin:calc(var(--qlr)/-2) 0 0 calc(var(--qlr)/-2);border-radius:50%;
-  box-shadow:0 0 0 2px rgba(255,212,0,.9),0 0 40px rgba(255,200,40,.55),0 0 120px rgba(255,190,0,.35);background:#fff;display:grid;place-items:center}
-#qlintro .qi-mark img{width:88%;height:88%;border-radius:50%}
-#qlintro h2{position:absolute;left:0;right:0;top:var(--qty);transform:translateY(-50%);margin:0;text-align:center;font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;
-  font-size:var(--qfs);line-height:1.25;letter-spacing:.04em;
-  background:linear-gradient(100deg,#b8860b 0%,#ffe9a3 22%,#fff8dc 30%,#ffd400 45%,#c99a1a 62%,#fff1b8 78%,#d4a017 100%);background-size:220% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,200,40,.35))}
+#qlintro .qi-mark{position:absolute;left:50%;top:var(--qly);width:var(--qlr);height:var(--qlr);margin:calc(var(--qlr)/-2) 0 0 calc(var(--qlr)/-2);border-radius:28%;
+  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(235,240,255,.85));display:grid;place-items:center;
+  box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 0 10px rgba(255,255,255,.04),0 30px 80px rgba(80,110,255,.35),0 0 60px rgba(0,200,255,.18)}
+#qlintro .qi-mark img{width:80%;height:80%;border-radius:50%}
+#qlintro h2{position:absolute;left:0;right:0;top:var(--qty);transform:translateY(-50%);margin:0;text-align:center;font-family:inherit;font-weight:700;
+  font-size:var(--qfs);line-height:1.2;letter-spacing:.02em;
+  background:linear-gradient(100deg,#ffffff 0%,#ffffff 38%,#8fe3ff 46%,#ffd400 52%,#b9a6ff 58%,#ffffff 66%,#cfd6e6 100%);background-size:260% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
 #qlintro h2 .w{display:inline}
 #qlintro.qi-narrow h2 .w{display:block}
 #qlintro.qi-s2 .qi-name{opacity:1}
@@ -233,14 +241,15 @@ html.qi-lock,html.qi-lock body{overflow:hidden}
 #qlintro.qi-narrow .qi-sub{top:calc(var(--qty) + var(--qfs) * 1.7)}
 #qlintro.qi-s2 .qi-sub{opacity:1;transform:none}
 #qlintro p{text-align:center}
-#qlintro .qi-en{margin:0;font-family:"Barlow Condensed",Arial,sans-serif;letter-spacing:.5em;font-size:clamp(11px,1vw,14px);color:#d9c27a;padding-left:.5em}
-#qlintro .qi-rule{display:block;height:1px;width:min(440px,70vw);margin:16px auto 14px;background:linear-gradient(90deg,transparent,#ffd400,transparent)}
-#qlintro .qi-tag{margin:0;font-size:clamp(15px,1.5vw,20px);letter-spacing:.6em;color:#fff6d6;padding-left:.6em}
-#qlintro .qi-meta{position:absolute;left:0;right:0;bottom:6vh;display:flex;justify-content:center;gap:34px;font-size:12.5px;letter-spacing:.2em;color:rgba(230,215,170,.75);opacity:0;transition:opacity .8s ease .6s}
+#qlintro .qi-en{margin:0;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-weight:500;letter-spacing:.28em;font-size:clamp(10px,.85vw,12px);color:rgba(255,255,255,.5);padding-left:.28em;text-transform:uppercase}
+#qlintro .qi-rule{display:block;height:1px;width:min(220px,50vw);margin:18px auto 16px;background:linear-gradient(90deg,transparent,#8fe3ff 30%,#ffd400 50%,#b9a6ff 70%,transparent)}
+#qlintro .qi-tag{margin:0;font-size:clamp(15px,1.35vw,19px);font-weight:300;letter-spacing:.5em;color:rgba(255,255,255,.9);padding-left:.5em}
+#qlintro .qi-meta{position:absolute;left:0;right:0;bottom:calc(6vh + 22px);display:flex;justify-content:center;gap:10px;font-size:12px;letter-spacing:.1em;color:rgba(255,255,255,.7);opacity:0;transition:opacity .8s ease .6s}
+#qlintro .qi-meta span{padding:7px 16px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 #qlintro.qi-s2 .qi-meta{opacity:1}
-/* 炸散：金光从中心铺开，露出明亮首页 */
+/* 炸散：白光从中心铺开，露出明亮首页 */
 #qlintro .qi-flash{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;
-  background:radial-gradient(circle,#fff 0%,#fff9e0 35%,#ffe680 60%,rgba(255,212,0,0) 72%);transform:scale(0);opacity:0}
+  background:radial-gradient(circle,#fff 0%,#fff 42%,#d9f4ff 55%,#fff3b0 63%,rgba(185,166,255,0) 72%);transform:scale(0);opacity:0}
 #qlintro.qi-s3 .qi-name,#qlintro.qi-s3 .qi-sub,#qlintro.qi-s3 .qi-meta{opacity:0;transition:opacity .35s ease}
 #qlintro.qi-s3 .qi-flash{animation:qiFlash .9s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes qiFlash{0%{opacity:0;transform:scale(0)}25%{opacity:1}100%{opacity:1;transform:scale(400)}}
@@ -248,13 +257,14 @@ html.qi-lock,html.qi-lock body{overflow:hidden}
 /* v7：阶段说明（拉丝 / 加捻 / 织造 / 烧结） */
 #qlintro .qi-step{position:absolute;left:0;right:0;top:calc(45vh + min(27vh,230px));display:flex;justify-content:center;align-items:baseline;gap:14px;opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease;pointer-events:none;padding:0 20px;flex-wrap:wrap}
 #qlintro .qi-step.on{opacity:1;transform:none}
-#qlintro .qi-step b{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:600;font-size:13px;letter-spacing:.18em;color:#14120e;background:#ffd400;border-radius:4px;padding:2px 8px 1px}
-#qlintro .qi-step em{font-style:normal;font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;font-size:clamp(20px,2.1vw,30px);letter-spacing:.3em;color:#fff6d6}
-#qlintro .qi-step span{font-size:clamp(13px,1.15vw,16px);letter-spacing:.22em;color:rgba(230,215,170,.82)}
+#qlintro .qi-step b{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-weight:600;font-size:11px;letter-spacing:.14em;color:#030305;background:#ffd400;border-radius:999px;padding:2px 10px 1px}
+#qlintro .qi-step em{font-style:normal;font-weight:700;font-size:clamp(20px,2vw,28px);letter-spacing:.2em;color:#fff}
+#qlintro .qi-step span{font-size:clamp(13px,1.1vw,15px);letter-spacing:.16em;color:rgba(255,255,255,.6)}
 #qlintro.qi-s2 .qi-step{opacity:0}
-#qlintro .qi-skip{position:absolute;right:26px;top:22px;z-index:3;background:rgba(255,255,255,.08);border:1px solid rgba(255,212,0,.45);border-radius:999px;padding:7px 18px;font-size:13px;color:#f3e3a6;cursor:pointer;letter-spacing:.1em}
-#qlintro .qi-skip:hover{background:rgba(255,212,0,.18)}
-@media(max-width:600px){#qlintro .qi-meta{flex-direction:column;gap:6px;align-items:center;bottom:5vh}}
+#qlintro .qi-skip{position:absolute;right:30px;top:24px;z-index:3;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 18px;font-size:12px;color:rgba(255,255,255,.85);cursor:pointer;letter-spacing:.2em;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#qlintro .qi-skip:hover{background:rgba(255,255,255,.16);color:#fff}
+@media(max-width:600px){#qlintro .qi-meta{flex-direction:column;gap:8px;align-items:center;bottom:calc(5vh + 18px)}#qlintro .qi-skip{right:16px;top:14px}}
+@media (prefers-reduced-motion:reduce){#qlintro::before{animation:none}}
 /* 2026.12.01 甲方6.0：服务行业全量列表（行业名） */
 .ind-all{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;margin:-4px 0 22px;padding:16px 18px;border-radius:14px;background:var(--gold-soft,#fbf6e9);border:1px solid var(--line)}
 .ind-all span{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:.06em;margin-right:6px}
