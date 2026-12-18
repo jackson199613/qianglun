@@ -39,7 +39,7 @@ w('about.html', head(
         <p>{P[0]}</p>
         <p>{P[1]}</p>
       </div>
-      <figure class="abz-im"><img src="img/about-hall-v2.webp" alt="龙岩高新区新材料创新产业园 · 强纶新材料创新研究院大厅" loading="lazy"><figcaption>研究院大厅</figcaption></figure>
+      <figure class="abz-im"><img src="img/about-hall-v3.webp" alt="龙岩高新区新材料创新产业园 · 强纶新材料创新研究院大厅" loading="lazy"><figcaption>研究院大厅</figcaption></figure>
     </div>
     <div class="abz-row rev rv">
       <div class="abz-tx">
