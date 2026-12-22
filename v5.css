@@ -513,7 +513,7 @@ img[src*="img/pc-"][src][src]{object-fit:contain!important;background:#f6f6f4!im
 /* 2026.12.22 产品说明：小标题 + 短段 */
 .pc8 h3{margin-bottom:16px}
 .pc8 .sp{display:grid;gap:13px}
-.pc8 .si b{display:block;margin:0 0 4px;padding-left:10px;border-left:3px solid var(--gold);font-size:13.5px;font-weight:800;line-height:1.3;letter-spacing:.1em;color:var(--ink)}
+.pc8 .si b{display:block;margin:0 0 4px;padding-left:10px;border-left:3px solid var(--gold);font-size:15px;font-weight:800;line-height:1.4;letter-spacing:.03em;color:var(--ink)}
 .pc8 .si p{line-height:1.75;text-align:left}
 @media(max-width:980px){.pcgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.pcgrid{grid-template-columns:1fr}}
