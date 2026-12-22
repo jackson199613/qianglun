@@ -585,3 +585,5 @@ main p,main li,main dd,main td,.ph-lead,.ph p,footer .fbrand p{text-align:justif
 .util .util-links{flex:1;min-width:0;display:flex;gap:26px;padding-left:28px;border-left:1px solid rgba(0,0,0,.2);white-space:nowrap;overflow:hidden}
 .util .util-r{display:flex;gap:22px;white-space:nowrap}
 @media (max-width:1240px){.util .wrap>span{display:none}.util .util-links{padding-left:0;border-left:0}}
+/* 2026.12.22 页脚公司名下方加口号「强纶新材 · 智造未来」 */
+footer .fbrand p.fslogan{font-family:"Noto Serif SC","Songti SC",serif;font-size:19px;font-weight:700;letter-spacing:.2em;margin:16px 0 4px;text-align:left;color:inherit}

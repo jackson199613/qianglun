@@ -94,7 +94,6 @@ w('history.html', head(
       <div class="gal c3" style="grid-template-columns:1fr">
         <figure style="aspect-ratio:auto"><img src="img/campus-gate.webp" alt="福建强纶新材料股份有限公司大门" loading="lazy" style="aspect-ratio:2200/982;height:auto"><figcaption>公司大门</figcaption></figure>
       </div>
-      <div class="note" style="margin-top:20px"><b>注册资本变化</b><br>2002 年设立 3800 万元 → 2026 年完成定向增发，增至 4275 万元。</div>
     </aside>
   </div>
 </div></section>"""

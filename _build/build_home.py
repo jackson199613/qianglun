@@ -122,7 +122,7 @@ html = head(
 <section class="hhero" aria-label="首屏">
   <div class="wrap">
     <div>
-      <div class="kick">Leading Metal Fiber Products · Since 2002</div>
+      <div class="kick cn">强纶新材 · 智造未来</div>
       <h1><em>金属纤维制品</em><br>领跑者</h1>
       <p class="lead">二十余年专注金属纤维及其制品。从一根金属纤维，到烧结毡、滤芯滤片、金属纤维纱/线与成套净化装备，服务化纤与薄膜、石油化工、冶金、新能源、环保、玻璃制造、汽车、电子通讯与航空航天等行业。</p>
       <div class="ctas">

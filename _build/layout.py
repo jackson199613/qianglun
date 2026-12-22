@@ -167,6 +167,7 @@ def footer():
   <div class="wrap ft">
     <div class="fbrand">
       {brand_html()}
+      <p class="fslogan">强纶新材 · 智造未来</p>
       <p>专注金属纤维及其制品、过滤成套装备的研发、生产、销售与技术服务。</p>
       <ul class="fct"><li>销售热线 <a class="num" href="tel:{TEL_RAW}">{TEL}</a></li><li>企业邮箱 <a href="mailto:hcq@jl-jiber.com">hcq@jl-jiber.com</a></li><li>{ADDR}</li></ul>
       <div class="fqr">

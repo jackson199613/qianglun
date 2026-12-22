@@ -312,3 +312,5 @@ html.qi-lock,html.qi-lock body{overflow:hidden}
 .bcard h3 a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 12px;border-radius:999px;background:var(--ygrad);color:var(--ink);font-weight:700;font-size:clamp(15.5px,1.28vw,18px);line-height:1.3;text-align:center;box-shadow:0 10px 24px -12px rgba(255,180,0,.8);transition:filter .25s,transform .25s,box-shadow .25s}
 .bcard h3 a:hover{filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 16px 30px -14px rgba(255,170,0,.9)}
 @media(max-width:1200px){.bcard h3 a{font-size:18px}}
+/* 2026.12.22 首屏大标题上方小字换成口号「强纶新材 · 智造未来」 */
+.hhero .kick.cn{font-family:"Noto Sans SC","PingFang SC",sans-serif!important;font-size:18px!important;letter-spacing:.32em;font-weight:700;color:#7a6400}
