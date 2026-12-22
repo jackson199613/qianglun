@@ -13,12 +13,13 @@ IND = [
  dict(f="a-filtration.html", gal=[("img/fts-site-huayou-v2.webp","大流量槽体方案"),("img/fts-bamo-03.webp","槽体与管路"),("img/fts-tank-02.webp","罐式收油系统"),("img/fts-scene-03.webp","过滤与除油联合装置")], en="FILTRATION", zh="过滤分离", img="img/pc-mach-fluid.webp", hero="img/fts-scene-01.webp",
       claim="高温、高粘、强腐蚀，<em>常规滤材扛不住的地方</em>",
       pain="化纤熔体与黏胶应用场景下，传统滤纸滤布不耐高温高压、金属网易堵塞易碎；萃取料液中的微米级乳化油又会污染后端树脂与膜。",
-      sol="以金属纤维烧结毡/烧结网为滤材的滤芯、滤片与成套过滤器，配合 FTS 收油系统完成预除油，形成「除油 + 精滤」的完整链条。",
+      solh="我们不是简单提供设备，我们是过滤问题的解决者",  # 12.22 客户改
+      sol="以金属纤维烧结毡/烧结网为滤材的核心组件、搭配其他分离方式，结合强纶新材多年的过滤工程经验，在固液分离，油份回收，气体除尘为客户提供系统的工程解决方案。",
       prods=[("金属纤维烧结毡","p-felt.html","绝对精度 10–60μm，纳污量大、升压慢、可清洗再生"),
              ("滤芯与精密机加工件","p-element.html","熔体滤芯、水滤芯、除尘滤芯、叶片滤片，整体烧结成型"),
              ("过滤分离装备","p-equipment.html","纯物理预除油，单套可达 600 m³/h，油份可回收复用")],
       kpis=[("316L","","主流滤材材质"),("20","+","收油系统合作客户")],
-      cases="广东芳源、衢州华友、江西铜业、格林美、湖南邦普、中国恩菲、紫金铜业等"),
+      cases="广东芳源、华友钴业、江西铜业、格林美、湖南邦普、中国恩菲、紫金铜业等"),
  dict(f="a-textile.html", gal=[("img/yarn-rfid.webp","RFID 耐水洗标签"),("img/yarn-heatpad.webp","金属纤维发热片"),("img/yarn-thread.webp","金属纤维缝纫线"),("img/prod-heatwire.webp","强纶金属纤维线")], en="SMART TEXTILE", zh="功能纺织与智能穿戴", img="img/yarn-wearable.webp", hero="img/yarn-wearable.webp",
       claim="把金属<em>织进衣服里</em>",
       pain="智能穿戴的发热与信号传输要求材料柔软、耐水洗、弯折寿命长，普通金属丝难以兼顾。",
@@ -153,7 +154,7 @@ for n, i in enumerate(IND):
   {indbar(i['f'])}
   <div class="g2 wide sol2">
     <div class="prose rv">
-      <h3 style="margin-top:0">强纶的应对方案</h3>
+      <h3 style="margin-top:0">{i.get('solh', '强纶的应对方案')}</h3>
       <p>{i['sol']}</p>
       <h3>典型应用</h3>
       <p>{i['cases']}</p>
