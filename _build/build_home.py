@@ -32,7 +32,7 @@ INDS = [
 ]
 
 FAQ = [
-    ("强纶主要做哪些产品？", "强纶专注金属纤维及其制品，产品覆盖五大类：过滤分离装备、滤芯与滤片、金属纤维与烧结毡、金属纤维纱线，以及耐高温金属纤维织物。"),
+    ("强纶主要做哪些产品？", "强纶专注金属纤维及其制品，产品覆盖五大类：过滤分离装备、滤芯与精密机加工件、金属纤维烧结毡、金属纤维与纱线、耐高温金属纤维制品。"),
     ("烧结毡和滤布怎么选？", "高温、高粘度或有腐蚀性的场合选金属纤维烧结毡：耐温耐腐蚀、可清洗再生；常温、要求不高的场合可用滤布。"),
     ("金属纤维滤芯能清洗再用吗？", "可以。金属纤维滤材耐高温、耐腐蚀，可反复清洗再生，使用寿命长。"),
     ("强纶收油系统适合什么场合？", "适合镍钴湿法冶金、化工萃取等溶液的预除油：纯物理分离不加药剂，分离出的油可回收复用。"),
@@ -81,7 +81,7 @@ schema = json.dumps({"@context": "https://schema.org", "@graph": [
      "foundingDate": "2002-12", "tickerSymbol": "872336",
      "address": {"@type": "PostalAddress", "streetAddress": "龙岩市东肖镇经济技术开发区黄邦路11号", "addressLocality": "龙岩市", "addressRegion": "福建省", "addressCountry": "CN"},
      "telephone": "+86-15359927344", "email": "hcq@jl-jiber.com",
-     "description": "专注金属纤维及其制品、过滤成套装备研发生产的国家级专精特新“小巨人”企业，产品覆盖净化装备、滤芯、烧结毡、纱线与耐高温织物，证券代码872336。"},
+     "description": "专注金属纤维及其制品、过滤成套装备研发生产的国家级专精特新“小巨人”企业，产品覆盖过滤分离装备、滤芯与精密机加工件、金属纤维烧结毡、金属纤维与纱线、耐高温金属纤维制品，证券代码872336。"},
     {"@type": "WebSite", "@id": f"{SITE}/#site", "url": f"{SITE}/", "name": "强纶新材中文官网", "publisher": {"@id": f"{SITE}/#org"},
      "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": f"{SITE}/search.html?q={{search_term_string}}"}, "query-input": "required name=search_term_string"}},
     {"@type": "ItemList", "name": "强纶产品中心", "itemListElement": [
@@ -113,7 +113,7 @@ cats = "".join(f"<option>{d['cat']}</option>" for d in DIVS)
 
 html = head(
     "福建强纶新材料股份有限公司 | 金属纤维制品研发制造商",
-    "福建强纶新材料股份有限公司（证券代码 872336）创立于2002年，专注金属纤维及其制品、过滤成套装备，产品涵盖净化装备、滤芯、烧结毡、纱线与耐高温织物，服务化纤与薄膜、石油化工、冶金、新能源、环保、玻璃制造、汽车、电子通讯、智能穿戴与航空航天等行业。",
+    "福建强纶新材料股份有限公司（证券代码 872336）创立于2002年，专注金属纤维及其制品、过滤成套装备，产品涵盖过滤分离装备、滤芯与精密机加工件、金属纤维烧结毡、金属纤维与纱线、耐高温金属纤维制品，服务化纤与薄膜、石油化工、冶金、新能源、环保、玻璃制造、汽车、电子通讯、智能穿戴与航空航天等行业。",
     "金属纤维,金属纤维制品,耐高温,耐腐蚀,导电,防静电,电磁屏蔽,高孔隙率,可清洗再生,过滤精度,金属纤维烧结毡,金属滤芯,收油系统,金属纤维线,耐高温套管,强纶新材",
     "", extra_css='<link rel="stylesheet" href="home.css">', schema=schema, og_img="img/campus-gate-bright.webp"
 ) + INTRO + header("index.html") + f"""
@@ -165,7 +165,7 @@ html = head(
 <section class="sec soft" id="products">
   <div class="wrap">
     <div class="head rv"><div><span class="eb">PRODUCTS · 产品中心</span><h2 class="t">从一根金属纤维，<em>到成套过滤装备</em></h2>
-      <p class="lead2">强纶以自产金属纤维为源头，延伸出烧结毡、滤芯、纱线、织物与过滤分离装备五类产品。选择您需要的产品类别，查看全部产品与应用场景。</p></div>
+      <p class="lead2">强纶以自产金属纤维为源头，延伸出过滤分离装备、滤芯与精密机加工件、金属纤维烧结毡、金属纤维与纱线、耐高温金属纤维制品五类产品。选择您需要的产品类别，查看全部产品与应用场景。</p></div>
       <a class="pill pill-line" href="products.html">进入产品中心{ARW}</a></div>
     <div class="tree">
       <div class="root rv"><a href="products.html"><img class="lmr" src="img/logo-mark-r.png" alt="强纶新材 logo">强纶新材 · 产品中心</a></div>
@@ -211,7 +211,7 @@ html = head(
       <p class="lead2">福建强纶新材料股份有限公司创立于 2002 年，坐落于福建龙岩，2017 年在新三板挂牌（872336）。公司自主研发复合拉拔工艺，打通从金属纤维、纱线、织物、烧结毡到过滤元器件与净化装备的完整产业链。</p>
       <ul class="pts">
         <li>国家级专精特新“小巨人”企业、国家高新技术企业</li>
-        <li>产品涵盖过滤分离装备、滤芯、烧结毡、金属纤维与纱线与耐高温织物</li>
+        <li>产品涵盖过滤分离装备、滤芯与精密机加工件、金属纤维烧结毡、金属纤维与纱线、耐高温金属纤维制品</li>
         <li>产品服务化纤与聚酯薄膜、石油化工、有色冶金、新能源、环保、玻璃制造、汽车、精密电子与电子通讯、电线电缆、半导体封装、包装印刷、航空航天与船舶、燃气轮机、特种防护与智能穿戴等行业</li>
       </ul>
       <div class="btns"><a class="pill pill-gold" href="about.html">企业简介{ARW}</a><a class="pill pill-line" href="history.html">发展历程</a><a class="pill pill-line" href="#film">观看宣传片</a></div>
