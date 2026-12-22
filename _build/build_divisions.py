@@ -25,7 +25,7 @@ KW = {
 
 # 2026.12.02 甲方8.0 第10/11/22条：弱化事业部；产品中心只展示产品——图片 + 产品名 + 一段简介
 # 简介严格取自「二.产品资料」各文件夹里的产品描述，不写具体数字（防竞品套信息）
-from build_divisions_data import INTRO, CAT_DESC
+from build_divisions_data import INTRO, CAT_DESC, SPEC
 
 
 # 2026.12.07 甲方12.0 第7条：首屏 AI 渲染图换成资料里的实拍图（滤芯 / 烧结毡取自《5.产品应用场景图/滤材》，热动取自《热动事业部/产品图片/针织金属套2.JPG》）
@@ -39,13 +39,21 @@ def catbar(cur):
         f'<a class="pb {"on" if u == cur else ""}" href="{u}">{t}</a>' for t, u in items) + "</nav>"
 
 
+def spec_html(k, i):
+    # 2026.12.22 客户：产品说明要有小标题、分段，拒绝大篇幅
+    sp = SPEC.get((k, i))
+    if not sp:
+        return f"<p>{INTRO[(k, i)]}</p>"
+    return '<div class="sp">' + "".join(f'<div class="si"><b>{t}</b><p>{x}</p></div>' for t, x in sp) + '</div>'
+
+
 def pcards(ds):
     out = ""
     for d in ds:
         for p in d["products"]:
             out += f'''<article class="pc8 rv" id="{p['id']}">
   <div class="im"><img loading="lazy" src="{p['img']}" alt="{p['name']}"></div>
-  <div class="bd"><h3>{p['name']}</h3><p>{INTRO[(d['key'], p['id'])]}</p></div>
+  <div class="bd"><h3>{p['name']}</h3>{spec_html(d['key'], p['id'])}</div>
 </article>'''
     return out
 
