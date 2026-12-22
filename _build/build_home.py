@@ -165,7 +165,7 @@ html = head(
 <section class="sec soft" id="products">
   <div class="wrap">
     <div class="head rv"><div><span class="eb">PRODUCTS · 产品中心</span><h2 class="t">从一根金属纤维，<em>到成套过滤装备</em></h2>
-      <p class="lead2">强纶以自产金属纤维为源头，延伸出烧结毡、滤芯、纱线织物与过滤分离装备五类产品。选择您需要的产品类别，查看全部产品与应用场景。</p></div>
+      <p class="lead2">强纶以自产金属纤维为源头，延伸出烧结毡、滤芯、纱线、织物与过滤分离装备五类产品。选择您需要的产品类别，查看全部产品与应用场景。</p></div>
       <a class="pill pill-line" href="products.html">进入产品中心{ARW}</a></div>
     <div class="tree">
       <div class="root rv"><a href="products.html"><img class="lmr" src="img/logo-mark-r.png" alt="强纶新材 logo">强纶新材 · 产品中心</a></div>
@@ -208,7 +208,7 @@ html = head(
     <div class="rv">
       <span class="eb">ABOUT · 关于强纶</span>
       <h2 class="t">二十余年，<br><em>专注把金属做成纤维</em></h2>
-      <p class="lead2">福建强纶新材料股份有限公司创立于 2002 年，坐落于福建龙岩，2017 年在新三板挂牌（872336）。公司自主研发复合拉拔工艺，打通从金属纤维、纱线织物、烧结毡到过滤元器件与净化装备的完整产业链。</p>
+      <p class="lead2">福建强纶新材料股份有限公司创立于 2002 年，坐落于福建龙岩，2017 年在新三板挂牌（872336）。公司自主研发复合拉拔工艺，打通从金属纤维、纱线、织物、烧结毡到过滤元器件与净化装备的完整产业链。</p>
       <ul class="pts">
         <li>国家级专精特新“小巨人”企业、国家高新技术企业</li>
         <li>产品涵盖过滤分离装备、滤芯、烧结毡、金属纤维纱线与耐高温织物</li>

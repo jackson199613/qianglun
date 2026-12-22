@@ -86,7 +86,7 @@ w('history.html', head(
  + crumb([("关于强纶", "about.html"), ("发展历程", None)])
  + page_hero("02", "HISTORY", "发展历程",
              "从一台拉拔机，<em>到一条完整产业链</em>",
-             "二十余年间，强纶从单一金属纤维制品起步，逐步补齐纱线织物、烧结滤材、过滤元件与成套净化装备，形成自主可控的全链条能力。")
+             "二十余年间，强纶从单一金属纤维制品起步，逐步补齐纱线、织物、烧结滤材、过滤元件与成套净化装备，形成自主可控的全链条能力。")
  + f"""<section class="sec"><div class="wrap">{anav(1)}
   <div class="g2 r7-5 wide">
     <div class="tl">{tl_html}</div>
