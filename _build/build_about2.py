@@ -81,10 +81,13 @@ HON_GAL = [
  ("市级", [("hon-19", "龙岩市科技小巨人领军企业"), ("hon-21", "市级工业设计中心"), ("hon-22", "市级企业技术中心"),
           ("hon-24", "龙岩市专利奖三等奖")]),
 ]
-hon_gal = "".join(
-    f'<div class="hongrp rv"><h3>{lv}</h3><div class="hongal">' + "".join(
-        f'<figure><div class="fr"><img loading="lazy" src="img/{f}.webp" alt="{t}"></div><figcaption>{t}</figcaption></figure>' for f, t in items)
-    + '</div></div>' for lv, items in HON_GAL)
+# 2026.12.22 客户：证书“太多了，混在一起不分，选几张含金量高的” → 不再分国家级/省级/市级三组，合并为一组 8 张
+HON_PICK = [("hon-17", "高新技术企业"), ("hon-02", "全国分离机械标准化技术委员会委员单位"),
+            ("hon-04", "全国颗粒表征与分检及筛网标准化技术委员会委员单位"), ("hon-09", "福建省省级新型研发机构"),
+            ("hon-13", "省级企业技术中心"), ("hon-14", "省级博士后创新实践基地"),
+            ("hon-10", "福建省知识产权优势企业"), ("hon-16", "福建省专精特新中小企业")]
+hon_gal = '<div class="hongrp rv"><div class="hongal">' + "".join(
+    f'<figure><div class="fr"><img loading="lazy" src="img/{f}.webp" alt="{t}"></div><figcaption>{t}</figcaption></figure>' for f, t in HON_PICK) + '</div></div>'
 
 w('honors.html', head(
     "资质荣誉 | 强纶新材",
