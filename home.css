@@ -301,3 +301,9 @@ html.qi-lock,html.qi-lock body{overflow:hidden}
 .mosaic figcaption::before{width:10px;height:10px;margin-right:10px}
 @media(max-width:1100px){.mosaic figcaption{font-size:16px;padding:8px 16px 8px 13px;left:12px;bottom:12px}}
 @media(max-width:700px){.mosaic figcaption{font-size:15px;padding:7px 14px 7px 12px;left:10px;bottom:10px}}
+/* 2026.12.22 首页「应用领域」七个行业卡片整体放大，标题更大（客户要求） */
+.ind-grid{gap:14px;margin-bottom:26px}
+.ind-grid a{padding:20px 22px;border-radius:16px}
+.ind-grid a b{font-size:21px;margin-bottom:8px;line-height:1.35;text-wrap:balance}
+.ind-grid a span{font-size:15px;line-height:1.7;text-wrap:pretty}
+@media(max-width:600px){.ind-grid{gap:10px}.ind-grid a{padding:14px 14px}.ind-grid a b{font-size:17px;margin-bottom:5px}.ind-grid a span{font-size:13.5px}}
