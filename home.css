@@ -296,3 +296,8 @@ html.qi-lock,html.qi-lock body{overflow:hidden}
 .trust div{font-size:16px}.trust i{width:40px;height:40px}.trust i svg{width:20px;height:20px}
 @media (min-width:1321px){.trust .wrap{grid-template-columns:repeat(5,auto);justify-content:space-between}.trust div{white-space:nowrap;padding:24px 18px}.trust div:last-child{padding-right:0}}
 @media (min-width:1101px) and (max-width:1320px){.trust .wrap{grid-template-columns:repeat(3,1fr)}.trust div{white-space:nowrap}.trust div:nth-child(4){border-left:0;padding-left:0}}
+/* 2026.12.22 首页首屏三张产品图的标题放大（客户要求：放大标题，不放大图片） */
+.mosaic figcaption{font-size:19px;font-weight:700;padding:10px 20px 10px 16px;left:16px;bottom:16px;box-shadow:0 6px 18px -8px rgba(40,30,0,.35)}
+.mosaic figcaption::before{width:10px;height:10px;margin-right:10px}
+@media(max-width:1100px){.mosaic figcaption{font-size:16px;padding:8px 16px 8px 13px;left:12px;bottom:12px}}
+@media(max-width:700px){.mosaic figcaption{font-size:15px;padding:7px 14px 7px 12px;left:10px;bottom:10px}}
