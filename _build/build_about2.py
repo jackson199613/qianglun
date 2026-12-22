@@ -23,9 +23,6 @@ w('quality.html', head(
       <p><strong>过程控制 IPQC/PQC</strong>：拉拔、成条、铺网、烧结、折波、焊接等关键工序设置控制点，按《产品监视与测量控制程序》（QL-CP-25-D1）执行，工序记录可追溯。</p>
       <p><strong>成品检验 FQC</strong>：按型号逐项检测过滤精度、气泡点压力、透气值、厚度与外观；过滤元件另做压力与密封试验。</p>
       <p><strong>出货检验 OQC</strong>：发货前最后的把关，核对订单、数量、包装、标签、型号、批次、随货资料和运输防护。</p>
-      <h3>可出具的检测项目</h3>
-      <p>绝对过滤等级、过滤效率、孔隙率、初始起泡压强与平均起泡压强、透气度（200Pa）、厚度、面密度等；另可按订单约定提供 ROHS 等第三方检测报告。</p>
-      <div class="note" style="margin-top:28px"><b>追溯</b>：每批产品对应独立批次号，工艺参数、检验数据与出厂报告一一对应，便于客户在产线异常时快速定位。</div>
     </div>
     <div class="rv d1">
       <h3 style="font-family:'Noto Serif SC',serif;font-size:21px;font-weight:700;margin-bottom:20px">管理体系认证</h3>
