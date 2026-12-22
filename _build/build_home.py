@@ -134,7 +134,6 @@ html = head(
         <div><b class="num">2002</b><span>公司创立</span></div>
         <div><b class="num">872336</b><span>新三板挂牌</span></div>
         <div><b class="cn">专精特新</b><span>国家级“小巨人”</span></div>
-        <div><b class="num">5</b><span>大类产品</span></div>
       </div>
     </div>
     <div class="mosaic">
