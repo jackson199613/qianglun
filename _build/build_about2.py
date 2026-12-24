@@ -30,7 +30,7 @@ w('quality.html', head(
         <figure><img src="img/cert-iso9001.webp" alt="质量管理体系认证证书" loading="lazy"><figcaption>ISO 9001 质量管理体系<br><small style="color:var(--muted)">证书号 00224Q21982R1M<br>有效期至 2027.04.11</small></figcaption></figure>
         <figure><img src="img/cert-iso14001-cn.webp" alt="环境管理体系认证证书" loading="lazy"><figcaption>ISO 14001 环境管理体系<br><small style="color:var(--muted)">证书号 00224E31380R1M<br>有效期至 2027.04.11</small></figcaption></figure>
         <figure><img src="img/cert-iso45001-cn.webp" alt="职业健康安全管理体系认证证书" loading="lazy"><figcaption>ISO 45001 职业健康安全管理体系<br><small style="color:var(--muted)">证书号 00224S21241R1M<br>有效期至 2027.04.11</small></figcaption></figure>
-        <figure><img src="img/cert-gjb9001c.webp" alt="武器装备质量管理体系认证证书（国军标 GJB 9001C）" loading="lazy"><figcaption>GJB 9001C 国军标质量管理体系<br><small style="color:var(--muted)">注册号 24QJ30779R2M<br>有效期至 2027.10.09</small></figcaption></figure>
+        <figure><img src="img/cert-gjb9001c.webp?v=2" alt="武器装备质量管理体系认证证书（国军标 GJB 9001C）" loading="lazy"><figcaption>GJB 9001C 国军标质量管理体系<br><small style="color:var(--muted)">注册号 24QJ30779R2M<br>有效期至 2027.10.09</small></figcaption></figure>
       </div>
     </div>
   </div>
