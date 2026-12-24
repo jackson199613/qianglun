@@ -16,7 +16,7 @@ w('quality.html', head(
              "过滤产品的质量，<em>落实在客户的产线上</em>",
              "公司已建立覆盖来料检验、过程控制、出厂检验的完整质量控制流程，并通过 ISO 9001 质量管理体系认证与国军标质量管理体系认证；同时建立环境、职业健康安全管理体系，形成三体系运行。")
  + f"""<section class="sec"><div class="wrap">{anav(3)}
-  <div class="g2 wide">
+  <div class="g2 wide qcols">
     <div class="prose rv">
       <h3 style="margin-top:0">四道检验关口</h3>
       <p><strong>来料检验 IQC</strong>：原材料入厂按牌号、丝径、化学成分与力学性能抽检，合金材质留样备查。</p>
@@ -27,10 +27,10 @@ w('quality.html', head(
     <div class="rv d1">
       <h3 style="font-family:'Noto Serif SC',serif;font-size:21px;font-weight:700;margin-bottom:20px">管理体系认证</h3>
       <div class="certs certs4" style="grid-template-columns:1fr 1fr">
-        <figure><img src="img/cert-iso9001.webp" alt="质量管理体系认证证书" loading="lazy"><figcaption>ISO 9001 质量管理体系<br><small style="color:var(--muted)">证书号 00224Q21982R1M<br>有效期至 2027.04.11</small></figcaption></figure>
-        <figure><img src="img/cert-iso14001-cn.webp" alt="环境管理体系认证证书" loading="lazy"><figcaption>ISO 14001 环境管理体系<br><small style="color:var(--muted)">证书号 00224E31380R1M<br>有效期至 2027.04.11</small></figcaption></figure>
-        <figure><img src="img/cert-iso45001-cn.webp" alt="职业健康安全管理体系认证证书" loading="lazy"><figcaption>ISO 45001 职业健康安全管理体系<br><small style="color:var(--muted)">证书号 00224S21241R1M<br>有效期至 2027.04.11</small></figcaption></figure>
-        <figure><img src="img/cert-gjb9001c.webp?v=2" alt="武器装备质量管理体系认证证书（国军标 GJB 9001C）" loading="lazy"><figcaption>GJB 9001C 国军标质量管理体系<br><small style="color:var(--muted)">注册号 24QJ30779R2M<br>有效期至 2027.10.09</small></figcaption></figure>
+        <figure><img src="img/cert-iso9001.webp" alt="质量管理体系认证证书" loading="lazy"><figcaption class="cc"><b>ISO 9001</b><span>质量管理体系</span><small>证书号 00224Q21982R1M</small><small>有效期至 2027.04.11</small></figcaption></figure>
+        <figure><img src="img/cert-iso14001-cn.webp" alt="环境管理体系认证证书" loading="lazy"><figcaption class="cc"><b>ISO 14001</b><span>环境管理体系</span><small>证书号 00224E31380R1M</small><small>有效期至 2027.04.11</small></figcaption></figure>
+        <figure><img src="img/cert-iso45001-cn.webp" alt="职业健康安全管理体系认证证书" loading="lazy"><figcaption class="cc"><b>ISO 45001</b><span>职业健康安全管理体系</span><small>证书号 00224S21241R1M</small><small>有效期至 2027.04.11</small></figcaption></figure>
+        <figure><img src="img/cert-gjb9001c.webp?v=2" alt="武器装备质量管理体系认证证书（国军标 GJB 9001C）" loading="lazy"><figcaption class="cc"><b>GJB 9001C</b><span>国军标质量管理体系</span><small>注册号 24QJ30779R2M</small><small>有效期至 2027.10.09</small></figcaption></figure>
       </div>
     </div>
   </div>

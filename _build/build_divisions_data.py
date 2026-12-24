@@ -141,5 +141,5 @@ SPEC = {
 def pname(name):
     """2026.12.24 客户：产品名统一「强纶·XXX」，名称加黄色元素。把「强纶」做成金色标签。"""
     if name.startswith("强纶·"):
-        return '<b class="pnb">强纶</b><i class="pnd">·</i>' + name[3:]
-    return name
+        return '<span class="pnw">' + name + '</span>'   # 12.24 二次反馈：整个产品名一起标出来，不能只标「强纶」
+    return '<span class="pnw">' + name + '</span>'
