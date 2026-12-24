@@ -4,7 +4,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from layout import head, header, crumb, page_hero, footer, SITE, TEL, TEL_RAW
 from common import w, ENDCTA
-from build_divisions_data import INTRO, pname
+from build_divisions_data import INTRO, SPEC, pname
 from divisions import DIVS
 PBY = {(d["key"], p["id"]): (d, p) for d in DIVS for p in d["products"]}
 
@@ -93,6 +93,23 @@ def indbar(cur):
         f'<a class="pb {"on" if u == cur else ""}" href="{u}">{t}</a>' for t, u in items) + "</nav>"
 
 
+# 2026.12.24 客户：应用领域的产品描述参照产品中心的排版（小标题 + 短段）
+SPEC_OV = {
+    '强纶·特种材质烧结毡（铁铬铝、310S）': [("铁铬铝、310S 等特种材质", "以铁铬铝、310S 等特种材质制成的金属纤维烧结毡。"),
+                              ("适配高温氧化环境", "适配高温氧化环境，用作燃气燃烧器的多孔介质与表面燃烧材料。")],
+    '强纶·特种材质烧结毡（镍、钛、铜毡）': [("镍、钛、铜等特种材质", "以镍、钛、铜等特种材质制成的金属纤维烧结毡。"),
+                            ("孔隙均匀，具备导电性", "孔隙连通均匀、孔隙率高并具备金属导电性。"),
+                            ("用于扩散层与集流体", "用于制氢设备气体扩散层与液流电池集流体。")],
+}
+
+
+def card_desc(k, d, p):
+    sp = SPEC_OV.get(k[2]) if len(k) > 2 else SPEC.get((d['key'], p['id']))
+    if not sp:
+        return f"<p>{k[3] if len(k) > 3 else INTRO[(d['key'], p['id'])]}</p>"
+    return '<div class="sp">' + "".join(f'<div class="si"><b>{t}</b><p>{x}</p></div>' for t, x in sp) + '</div>'
+
+
 def ind_cards(i):
     out = ""
     for k in i["prods"]:
@@ -100,7 +117,7 @@ def ind_cards(i):
         label = k[2] if len(k) > 2 else p['name']
         out += f'''<article class="pc8 rv">
   <div class="im"><img loading="lazy" src="{k[4] if len(k) > 4 else p['img']}" alt="{label}"></div>
-  <div class="bd"><h3 class="pn">{pname(label)}</h3><p>{k[3] if len(k) > 3 else INTRO[(d['key'], p['id'])]}</p></div>
+  <div class="bd"><h3 class="pn">{pname(label)}</h3>{card_desc(k, d, p)}</div>
 </article>'''
     return out
 
@@ -138,7 +155,7 @@ def rel_cards(i):
         fit = " contain" if p.get("fit") == "contain" else ""
         # 2026.12.04 甲方11.0 第1条：行业页的相关产品，简介完整展示，去掉「查看产品」，卡片不再跳转
         out += f'''<article class="rpc rpc-full rv"><div class="im{fit}"><img loading="lazy" src="{k[4] if len(k) > 4 else p['img']}" alt="{label}"></div>
-<div class="bd"><span class="cat">{d['cat']}</span><h3 class="pn">{pname(label)}</h3><p>{k[3] if len(k) > 3 else INTRO[(d['key'], p['id'])]}</p></div></article>'''
+<div class="bd"><span class="cat">{d['cat']}</span><h3 class="pn">{pname(label)}</h3>{card_desc(k, d, p)}</div></article>'''
     return out
 
 

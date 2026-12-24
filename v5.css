@@ -515,6 +515,10 @@ img[src*="img/pc-"][src][src]{object-fit:contain!important;background:#f6f6f4!im
 .pc8 .sp{display:grid;gap:13px}
 .pc8 .si b{display:block;margin:0 0 4px;padding-left:10px;border-left:3px solid var(--gold);font-size:15px;font-weight:800;line-height:1.4;letter-spacing:.03em;color:var(--ink)}
 .pc8 .si p{line-height:1.75;text-align:left}
+/* 12.24 应用领域各页的相关产品卡片同样用小标题 + 短段 */
+.rpc .sp{display:grid;gap:12px;margin-top:8px}
+.rpc .si b{display:block;margin:0 0 4px;padding-left:10px;border-left:3px solid var(--gold);font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:.03em;color:var(--ink)}
+.rpc.rpc-full .si p{font-size:14.5px;line-height:1.75;text-align:left}
 @media(max-width:980px){.pcgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.pcgrid{grid-template-columns:1fr}}
 /* 2026.12.02 甲方8.0 第4/5条：企业简介（原文 + 企业相关配图，图文交错） */
@@ -597,6 +601,7 @@ footer .fbrand p.fslogan{font-family:"Noto Serif SC","Songti SC",serif;font-size
 h3.pn{margin-bottom:16px!important;line-height:1.75}
 h3.pn .pnw{display:inline;padding:4px 14px 5px;border-radius:9px;background:var(--ygrad);color:var(--ink);font-weight:800;letter-spacing:.02em;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:0 8px 16px -10px rgba(255,180,0,.9)}
 .rpc h3.pn{margin-bottom:6px!important}
+h3.pn .pnw.lg{font-size:.84em;padding-left:11px;padding-right:11px;letter-spacing:0}
 /* 2026.12.24 质量体系页：四张证书（三体系 + 国军标） */
 .certs.certs4{grid-template-columns:repeat(4,1fr)!important}
 .certs.certs4{gap:12px!important;align-items:stretch}
