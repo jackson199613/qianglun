@@ -291,6 +291,11 @@ html.qi-lock,html.qi-lock body{overflow:hidden}
 /* 2026.12.03 甲方9.01 第5条：首页实验室图六张等比例 4:3，不再裁成细长条 */
 .labwall.u6{grid-auto-rows:auto}
 .labwall.u6 figure{aspect-ratio:4/3}
+/* 2026.12.24 客户：六张图显得挤 → 改成两列三行、图放大、间距加宽；左列电镜（整机→装样→镜筒），右列化学检测（实验→仪器→分析） */
+.labwall.u6{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:20px}
+.labwall.u6 figure{border-radius:18px;box-shadow:0 18px 36px -26px rgba(20,22,26,.45)}
+.labwall.u6 figcaption{left:14px;bottom:14px;font-size:14px;padding:6px 14px}
+@media (max-width:700px){.labwall.u6{gap:12px}.labwall.u6 figcaption{left:8px;bottom:8px;font-size:12px;padding:4px 9px}}
 
 /* 2026.12.18 客户意见第3条：资质条字号放大，「小巨人」等不换行 */
 .trust div{font-size:16px}.trust i{width:40px;height:40px}.trust i svg{width:20px;height:20px}
