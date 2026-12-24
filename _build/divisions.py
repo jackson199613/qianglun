@@ -90,7 +90,7 @@ DIVS = [
         "products": [
             {"id": "hydraulic", "name": "强纶·液压滤芯", "img": "img/pc-mach-hydraulic.webp",
              "what": "滤芯板块完成滤材裁切、折叠、成型、粘接、端盖组装、密封试压全流程作业，可定制生产。", "feats": [], "scenes": []},
-            {"id": "dust", "name": "强纶·除尘滤芯", "img": "img/pc-purify-gas-v13.webp",  # 12.04 用户反馈：去掉圆角相框，调成中性高调色并柔化边缘融入浅色底
+            {"id": "dust", "name": "强纶·除尘滤芯", "img": "img/pc-purify-gas-v16.webp",  # 12.04 用户反馈：去掉圆角相框，调成中性高调色并柔化边缘融入浅色底
              "what": "滤芯板块完成滤材裁切、折叠、成型、粘接、端盖组装、密封试压全流程作业，可定制生产。", "feats": [], "scenes": []},
             {"id": "air", "name": "强纶·空压机滤芯", "img": "img/pc-mach-air.webp",
              "what": "滤芯板块完成滤材裁切、折叠、成型、粘接、端盖组装、密封试压全流程作业，可定制生产。", "feats": [], "scenes": []},
