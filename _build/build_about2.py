@@ -26,12 +26,12 @@ w('quality.html', head(
     </div>
     <div class="rv d1">
       <h3 style="font-family:'Noto Serif SC',serif;font-size:21px;font-weight:700;margin-bottom:20px">管理体系认证</h3>
-      <div class="certs" style="grid-template-columns:1fr 1fr">
+      <div class="certs certs4" style="grid-template-columns:1fr 1fr">
         <figure><img src="img/cert-iso9001.webp" alt="质量管理体系认证证书" loading="lazy"><figcaption>ISO 9001 质量管理体系<br><small style="color:var(--muted)">证书号 00224Q21982R1M<br>有效期至 2027.04.11</small></figcaption></figure>
         <figure><img src="img/cert-iso14001-cn.webp" alt="环境管理体系认证证书" loading="lazy"><figcaption>ISO 14001 环境管理体系<br><small style="color:var(--muted)">证书号 00224E31380R1M<br>有效期至 2027.04.11</small></figcaption></figure>
         <figure><img src="img/cert-iso45001-cn.webp" alt="职业健康安全管理体系认证证书" loading="lazy"><figcaption>ISO 45001 职业健康安全管理体系<br><small style="color:var(--muted)">证书号 00224S21241R1M<br>有效期至 2027.04.11</small></figcaption></figure>
+        <figure><img src="img/cert-gjb9001c.webp" alt="武器装备质量管理体系认证证书（国军标 GJB 9001C）" loading="lazy"><figcaption>GJB 9001C 国军标质量管理体系<br><small style="color:var(--muted)">注册号 24QJ30779R2M<br>有效期至 2027.10.09</small></figcaption></figure>
       </div>
-      <p class="tnote">认证范围：金属纤维及金属线、耐高温金属膜滤料、多层金属烧结网、金属过滤元件（滤芯、过滤器）产品的设计、生产和售后服务。</p>
     </div>
   </div>
 
@@ -53,7 +53,7 @@ w('quality.html', head(
 
 # ───────────────────────────── 5. 资质荣誉
 HON = {
- "国家级": ["国家级专精特新“小巨人”企业","国家高新技术企业","国家知识产权优势企业",
+ "国家级": ["国家级专精特新“小巨人”企业","国家高新技术企业","国家知识产权示范企业",
             "全国过滤与分离产业技术创新常务理事单位（2016—2020）","第八届全国分离机械标准化技术委员单位（2021—2026.8）",
             "第五届全国颗粒表征与分检及筛网标准化技术委员会先进集体单位","第六届全国颗粒表征与分检及筛网标准化技术委员会委员单位（2019—2024）",
             "入围第十一届中国创新创业大赛全国赛"],
@@ -92,7 +92,7 @@ hon_gal = '<div class="hongrp rv"><div class="hongal">' + "".join(
 w('honors.html', head(
     "资质荣誉 | 强纶新材",
     "强纶新材资质荣誉：国家级 5 项、省级 9 项、市级 10 项，含省级新型研发机构、省级企业技术中心、博士后创新实践基地、高新技术企业等。",
-    "强纶资质,专精特新小巨人,高新技术企业,知识产权优势企业,荣誉证书",
+    "强纶资质,专精特新小巨人,高新技术企业,知识产权示范企业,荣誉证书",
     "honors.html")
  + header('about.html')
  + crumb([("关于强纶", "about.html"), ("资质荣誉", None)])

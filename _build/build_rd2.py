@@ -38,21 +38,21 @@ def _pc(n, kind, note):
 cert_tiles = ('<div class="patc all"><b class="num">62</b><span>项授权专利</span><em>国家知识产权局授权</em></div>'
               '<div class="patc"><b class="num">5</b><span>项参与制修订国家标准</span><em>见下方标准清单</em></div>'
               '<div class="patc"><b class="num">1</b><span>项参与制修订行业标准</span><em>见下方标准清单</em></div>'
-              '<div class="patc"><b style="font-family:\'Noto Serif SC\',serif;font-size:44px;font-weight:900">优势</b><span>国家知识产权优势企业</span><em>国家知识产权局</em></div>')
+              '<div class="patc"><b style="font-family:\'Noto Serif SC\',serif;font-size:44px;font-weight:900">示范</b><span>国家知识产权示范企业</span><em>国家知识产权局</em></div>')
 
 w('patents.html', head(
     "专利与标准 | 授权专利 62 项 · 国标 5 项 — 强纶新材",
     "强纶累计获得授权专利 62 项，参与制修订国家标准 5 项、行业标准 1 项，是全国颗粒表征与分检及筛网标委会委员单位。",
-    "强纶专利,专利成果,国家标准,GB/T 20100,金属纤维标准,知识产权优势企业",
+    "强纶专利,专利成果,国家标准,GB/T 20100,金属纤维标准,知识产权示范企业",
     "patents.html")
  + header('rd.html')
  + crumb([("科研创新", "rd.html"), ("专利与标准", None)])
  + page_hero("05", "PATENTS", "专利与标准",
              "<em>62 项</em>专利，<em>6 项</em>标准",
-             "作为国家知识产权优势企业与全国颗粒表征与分检及筛网标准化技术委员会委员单位，强纶不仅做产品，也参与定义行业的度量方式。",
+             "作为国家知识产权示范企业与全国颗粒表征与分检及筛网标准化技术委员会委员单位，强纶不仅做产品，也参与定义行业的度量方式。",
              [("62","项","授权专利"),("5","项","参与国家标准"),("1","项","参与行业标准")], bg="img/h15-patents.webp")
  + f"""<section class="sec"><div class="wrap">{rnav(4)}
-  <div class="sec-h"><h2>专利成果</h2><p>公司坚持自主创新，累计获得国家知识产权局授权专利 62 项，是国家知识产权优势企业。</p></div>
+  <div class="sec-h"><h2>专利成果</h2><p>公司坚持自主创新，累计获得国家知识产权局授权专利 62 项，是国家知识产权示范企业。</p></div>
   <div class="patwall rv">{cert_tiles}</div>
   <p class="tnote">专利证书原件可在来访交流时查阅。</p>
 

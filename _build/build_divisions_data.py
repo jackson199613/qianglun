@@ -136,3 +136,10 @@ SPEC = {
     ('热防护与机械缓冲', '为高温工况下的工件或设备提供热防护和机械缓冲。'),
  ],
 }
+
+
+def pname(name):
+    """2026.12.24 客户：产品名统一「强纶·XXX」，名称加黄色元素。把「强纶」做成金色标签。"""
+    if name.startswith("强纶·"):
+        return '<b class="pnb">强纶</b><i class="pnd">·</i>' + name[3:]
+    return name

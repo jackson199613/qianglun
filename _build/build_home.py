@@ -18,15 +18,15 @@ INDS = [
      ["化纤与聚酯薄膜", "石油化工", "化工", "有色冶金", "新能源", "环保", "油脂", "高温过滤"],
      "熔体、料液与烟气的精密过滤，固液、气固与油水分离，以及油份回收。", "过滤分离装备 · 滤芯与精密机加工件 · 金属纤维烧结毡"),
     ("a-textile.html", "img/yarn-wearable.webp", "功能纺织与智能穿戴", ["智能穿戴", "柔性信号传输", "特种防护"],
-     "导电、发热又柔软耐弯折，能直接织进、缝进衣物。", "强纶金属纤维线 · 强纶金属纤维纱 · 强纶金属包胶线"),
+     "导电、发热又柔软耐弯折，能直接织进、缝进衣物。", "强纶·金属纤维线 · 强纶·金属纤维纱 · 强纶·金属包胶线"),
     ("a-glass.html", "img/yarn-glassbelt.webp", "玻璃制造", ["汽车玻璃成型", "瓶罐玻璃", "钢化玻璃"],
      "高温成型与输送时保护玻璃表面，不划伤、不留痕。", "耐高温金属纤维制品"),
     ("a-burner.html", "img/ind-burner-13.webp", "燃烧器用多孔材料", ["燃气燃烧器", "表面燃烧"],
-     "铁铬铝、310S 等特种材质烧结毡，用作燃气燃烧器的多孔介质。", "特种材质烧结毡（铁铬铝、310S）"),
+     "铁铬铝、310S 等特种材质烧结毡，用作燃气燃烧器的多孔介质。", "强纶·特种材质烧结毡（铁铬铝、310S）"),
     ("a-hydrogen.html", "img/ind-h2-12.webp", "水电解制氢及液流电池集流体", ["水电解制氢", "液流电池"],
-     "镍、钛、铜等特种材质烧结毡，用于制氢设备气体扩散层与液流电池集流体。", "特种材质烧结毡（镍、钛、铜毡）"),
+     "镍、钛、铜等特种材质烧结毡，用于制氢设备气体扩散层与液流电池集流体。", "强纶·特种材质烧结毡（镍、钛、铜毡）"),
     ("a-emi.html", "img/ind-emi-12.webp", "电磁屏蔽与防静电", ["防静电织造", "精密电子", "电子通讯", "电线电缆", "半导体封装"],
-     "释放静电、屏蔽电磁干扰，耐水洗、效果持久。", "强纶金属纤维 · 强纶金属机织带"),
+     "释放静电、屏蔽电磁干扰，耐水洗、效果持久。", "强纶·金属纤维 · 强纶·金属机织带"),
     ("a-other.html", "img/other-network.webp", "其他应用", ["更多可能"],
      "金属纤维兼具导电、耐高温、耐腐蚀与多孔等特性，很多行业都有可能用得上。欢迎带着需求来，和我们一起找到新的可能。", ""),
 ]
@@ -191,12 +191,12 @@ html = head(
       <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a class="pill pill-gold" href="rd.html">进入科研创新{ARW}</a><a class="pill pill-line" href="lab.html">研发中心与实验室</a></div>
     </div>
     <div class="labwall u6 rv">
-      <figure><img loading="lazy" src="img/lab-wide-01.webp" alt="理化实验室"><figcaption>理化实验室</figcaption></figure>
+      <figure><img loading="lazy" src="img/eq-sem-col.webp" alt="电镜镜筒与探测器"><figcaption>电镜镜筒与探测器</figcaption></figure>
       <figure><img loading="lazy" src="img/news/news08-2.webp" alt="研发人员实验检测" style="object-position:50% 12%"><figcaption>实验检测</figcaption></figure>
-      <figure><img loading="lazy" src="img/lab-chem-03.webp" alt="化学分析"><figcaption>化学分析</figcaption></figure>
+      <figure><img loading="lazy" src="img/sem-sample.webp" alt="电镜样品装载"><figcaption>电镜样品装载</figcaption></figure>
       <figure><img loading="lazy" src="img/lab-op-01.webp" alt="检测分析"><figcaption>检测分析</figcaption></figure>
       <figure><img loading="lazy" src="img/eq-sem.webp" alt="扫描电镜"><figcaption>扫描电镜</figcaption></figure>
-      <figure><img loading="lazy" src="img/lab-chem-04.webp" alt="化学分析实验台"><figcaption>化学分析实验台</figcaption></figure>
+      <figure><img loading="lazy" src="img/eq-afs.webp" alt="原子吸收分光光度计"><figcaption>原子吸收分光光度计</figcaption></figure>
     </div>
   </div>
 </section>
@@ -242,7 +242,7 @@ html = head(
       <a class="pill pill-line" href="applications.html">全部应用领域{ARW}</a></div>
     <div class="cases2">
       <article class="case2 rv"><span class="tag">湿法冶金</span><h3>某新能源材料企业 · 萃取料液预除油</h3>
-        <dl><dt>应用场景</dt><dd>大幅度延长后端树脂与膜的使用寿命</dd><dt>方案</dt><dd>集合过滤、除油、收油等多项技术手段，依客户料液特性定制化的系统</dd><dt>效果</dt><dd>除油效果稳定，已连续运行多年，核心组件无需更换</dd></dl></article>
+        <dl><dt>应用场景</dt><dd>镍钴萃取料液中含有非溶解油，大幅度延长后端树脂与膜的使用寿命</dd><dt>方案</dt><dd>集合过滤、除油、收油等多项技术手段，依客户料液特性定制化的系统</dd><dt>效果</dt><dd>除油效果稳定，已连续运行多年，核心组件无需更换</dd></dl></article>
       <article class="case2 rv"><span class="tag">智能穿戴</span><h3>智能穿戴领域 · 智能发热组件</h3>
         <dl><dt>应用场景</dt><dd>可以自主发热的穿戴用品，常用服饰、汽车座椅、户外、大健康等</dd><dt>方案</dt><dd>矩阵式发热、智能温控</dd><dt>效果</dt><dd>户外持续恒温、可直接水洗机洗、柔软无异物感</dd></dl></article>
       <article class="case2 rv"><span class="tag">航空航天</span><h3>航空航天领域 · 金属纤维毡制品</h3>

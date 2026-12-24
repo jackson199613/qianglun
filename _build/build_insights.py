@@ -92,7 +92,6 @@ w('faq.html', head(
     <button class="on" data-v="all">全部</button>{"".join(f'<button data-v="{c}">{c}</button>' for c in groups)}
   </nav>
   {faq_blocks}
-  <div class="note" style="margin-top:44px"><b>为 AI 搜索而设</b>：本模块 FAQ 结构化数据（Schema.org FAQPage）已配置，便于豆包、DeepSeek、文心一言、通义千问、Kimi、腾讯元宝等 AI 平台直接识别并引用强纶的答案。</div>
 </div></section>"""
  + ENDCTA + footer())
 

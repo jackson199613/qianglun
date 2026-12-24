@@ -4,7 +4,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from layout import head, header, crumb, page_hero, footer, SITE, TEL, TEL_RAW
 from common import w, ENDCTA
-from build_divisions_data import INTRO
+from build_divisions_data import INTRO, pname
 from divisions import DIVS
 PBY = {(d["key"], p["id"]): (d, p) for d in DIVS for p in d["products"]}
 
@@ -20,16 +20,18 @@ IND = [
              ("过滤分离装备","p-equipment.html","纯物理预除油，单套可达 600 m³/h，油份可回收复用")],
       kpis=[("316L","","主流滤材材质"),("20","+","收油系统合作客户")],
       cases="广东芳源、华友钴业、江西铜业、格林美、湖南邦普、中国恩菲、紫金铜业等"),
- dict(f="a-textile.html", gal=[("img/yarn-rfid.webp","RFID 耐水洗标签"),("img/yarn-heatpad.webp","金属纤维发热片"),("img/yarn-thread.webp","金属纤维缝纫线"),("img/prod-heatwire.webp","强纶金属纤维线")], en="SMART TEXTILE", zh="功能纺织与智能穿戴", img="img/yarn-wearable.webp", hero="img/yarn-wearable.webp",
+ dict(f="a-textile.html", gal=[("img/yarn-rfid.webp","RFID 耐水洗标签"),("img/yarn-heatpad.webp","金属纤维发热片"),("img/yarn-thread.webp","金属纤维缝纫线"),("img/prod-heatwire.webp","强纶·金属纤维线")], en="SMART TEXTILE", zh="功能纺织与智能穿戴", img="img/yarn-wearable.webp", hero="img/yarn-wearable.webp",
       claim="把金属<em>织进衣服里</em>",
+      solh="我们不只是纺一根金属纱线，我们让织物会导电、能发热",  # 12.24 客户：应对方案标题换成一句亮点话
       pain="智能穿戴的发热与信号传输要求材料柔软、耐水洗、弯折寿命长，普通金属丝难以兼顾。",
-      sol="金属纤维可纺可织，制成导电纱、信号线、发热织物与吸音材料，兼具透气性与抗静电功能；公司金属纱线在电热面料领域应用广泛，发热服已用于冬奥会并出口俄罗斯等国家。",
+      sol="金属纤维可纺可织，制成导电纱、信号线、发热织物与吸音材料，兼具透气性与抗静电功能；公司金属纱线在电热面料领域应用广泛，发热服已用于冬奥会。",
       prods=[("金属纤维与纱线","p-yarn.html","金属纤维线、信号线、RFID 水洗标用线"),
              ("耐高温金属纤维制品","p-fabric.html","发热织物、机织布")],
       kpis=[("2","μm","纤维直径低至"),("316L","","标准材质")],
       cases="智能发热马甲、围脖、鞋袜、抱枕、毯子、手套；RFID 水洗标"),
  dict(f="a-glass.html", gal=[("img/sleeve-03.webp","钢化炉生产线现场"),("img/sleeve-04.webp","辊道包覆套管现场"),("img/sleeve-07.webp","扁平套管卷"),("img/tg-knit2.webp","针织金属套管")], en="GLASS", zh="玻璃制造", img="img/yarn-glassbelt.webp", hero="img/yarn-glassbelt.webp",
       claim="钢化炉里的每一次接触，<em>都不能划伤玻璃</em>",
+      solh="我们不只是供应耐高温套管，我们为玻璃表面质量把关",  # 12.24 客户：应对方案标题换成一句亮点话
       pain="钢化炉陶瓷辊道、钢化齿条、玻璃吸盘与成型模具长期处于高温，常规包覆材料易老化、掉屑，直接造成玻璃划伤与良品率下降。",
       sol="耐高温金属纤维弹性套管、编织套管、带 / 布、绳、毡与线，耐 350~1100℃ 高温，用作物理钢化炉陶瓷辊套、化学钢化炉齿条防护套、玻璃吸盘与夹具缓冲垫、汽车玻璃成型模具框架包覆与模布等。",
       prods=[("耐高温金属纤维制品","p-fabric.html","弹性套管、编织套管、针织套管、机织带与机织布"),
@@ -39,18 +41,21 @@ IND = [
  # 2026.12.03 甲方10.01 第2条：行业4、5 新增；文字取自《纤维及滤芯分册(25版)》「金属燃气片」与《强纶公司产品谱系(1).pdf》（燃烧器用毡子 / 制氢设备气体扩散层用毡）
  dict(f="a-burner.html", en="BURNER POROUS MEDIA", zh="燃烧器用多孔材料", img="img/ind-burner-13.webp", hero="img/h13-burner.webp",
       claim="燃气燃烧器用的<em>金属纤维多孔材料</em>",
+      solh="我们不只是提供一张烧结毡，我们为燃烧器定制多孔燃烧材料",  # 12.24 客户：应对方案标题换成一句亮点话
       pain="金属纤维燃烧器通常带有烧结表面或编织表面，用于烘烤、干燥、加热以及尾气控制，可提供几乎任意长度和宽度的均匀辐射区域。",
       sol="强纶可提供铁铬铝、310S 等特种材质的金属纤维烧结毡，作为燃气燃烧器的多孔介质与表面燃烧材料，并可根据客户需求提供更多解决方案。",
       prods=[], kpis=[],
       cases="燃气燃烧器多孔介质、表面燃烧用金属纤维烧结体"),
  dict(f="a-hydrogen.html", en="HYDROGEN & FLOW BATTERY", zh="水电解制氢及液流电池集流体", img="img/ind-h2-12.webp", hero="",
       claim="水电解制氢与液流电池的<em>金属纤维集流体</em>",
+      solh="我们不只是提供金属纤维毡，我们为制氢与储能设备定制扩散层与集流体材料",  # 12.24 客户：应对方案标题换成一句亮点话
       pain="金属纤维烧结毡内部孔隙连通均匀、孔隙率高，同时具备金属的导电性能，可作为多孔导电材料使用。",
       sol="强纶可提供镍、钛、铜等特种材质的金属纤维烧结毡，用于水电解制氢设备的气体扩散层，以及液流电池的集流体。",
       prods=[], kpis=[],
       cases="水电解制氢设备气体扩散层；液流电池集流体"),
  dict(f="a-emi.html", en="EMI SHIELDING", zh="电磁屏蔽与防静电", img="img/ind-emi-12.webp", hero="img/h14-emi.webp",
       claim="屏蔽能力<em>不会被洗掉</em>",
+      solh="我们不只是做导电纱线，我们提供洗不掉的屏蔽与防静电能力",  # 12.24 客户：应对方案标题换成一句亮点话
       pain="涂层型导电织物在反复洗涤后屏蔽效能衰减；生产线与库房的静电积聚存在起火风险。",
       sol="导电性来自纯金属纤维本体而非涂层，混纺纱可水洗机洗而屏蔽能力不降；金属纤维编织带可用于设备静电泄放与接地搭接。",
       prods=[("金属纤维与纱线","p-yarn.html","混纺纱、缝纫线，按不锈钢纤维含量配比调整导电性"),
@@ -73,9 +78,9 @@ IND = [
 # 2026.12.07 甲方12.0：燃烧器 / 制氢 / 电磁屏蔽三个行业改用场景图（取自《公司简介(2026版).pptx》第9、12、10页的燃气灶、新能源、电磁屏蔽服配图）；各页首屏 AI 渲染图换成资料里的实拍图；玻璃制造去掉已删除的耐高温金属纤维带 / 布
 REL = {'a-filtration.html': {'prods': [('purify', 'tank'), ('purify', 'trough'), ('purify', 'gas'), ('machining', 'hydraulic'), ('machining', 'dust'), ('machining', 'air'), ('machining', 'fluid'), ('machining', 'parts'), ('media', 'felt')], 'img': 'img/pc-mach-fluid.webp', 'hero': 'img/h15-filtration.webp'},
        'a-textile.html': {'prods': [('yarn', 'thread'), ('yarn', 'spun'), ('yarn', 'coat')], 'img': 'img/ind-wear.webp', 'hero': 'img/h14-textile.webp'},
-       'a-glass.html': {'prods': [('thermo', 'rope'), ('thermo', 'elastic'), ('thermo', 'braid')], 'img': 'img/sleeve-06.webp', 'hero': 'img/h14-glass.webp'},
-       'a-burner.html': {'prods': [('media', 'alloy', '特种材质烧结毡（铁铬铝、310S）', '以铁铬铝、310S 等特种材质制成的金属纤维烧结毡，适配高温氧化环境，用作燃气燃烧器的多孔介质与表面燃烧材料。')], 'img': 'img/ind-burner-13.webp', 'hero': 'img/h13-burner.webp'},
-       'a-hydrogen.html': {'prods': [('media', 'alloy', '特种材质烧结毡（镍、钛、铜毡）', '以镍、钛、铜等特种材质制成的金属纤维烧结毡，孔隙连通均匀、孔隙率高并具备金属导电性，用于制氢设备气体扩散层与液流电池集流体。', 'img/pc-media-alloy-h2.webp')], 'img': 'img/ind-h2-12.webp', 'hero': ''},
+       'a-glass.html': {'prods': [('thermo', 'rope'), ('thermo', 'elastic'), ('thermo', 'braid')], 'img': 'img/sleeve-06-v2.webp', 'hero': 'img/h14-glass.webp'},
+       'a-burner.html': {'prods': [('media', 'alloy', '强纶·特种材质烧结毡（铁铬铝、310S）', '以铁铬铝、310S 等特种材质制成的金属纤维烧结毡，适配高温氧化环境，用作燃气燃烧器的多孔介质与表面燃烧材料。')], 'img': 'img/ind-burner-13.webp', 'hero': 'img/h13-burner.webp'},
+       'a-hydrogen.html': {'prods': [('media', 'alloy', '强纶·特种材质烧结毡（镍、钛、铜毡）', '以镍、钛、铜等特种材质制成的金属纤维烧结毡，孔隙连通均匀、孔隙率高并具备金属导电性，用于制氢设备气体扩散层与液流电池集流体。', 'img/pc-media-alloy-h2.webp')], 'img': 'img/ind-h2-12.webp', 'hero': ''},
        'a-emi.html': {'prods': [('yarn', 'fiber'), ('yarn', 'tape')], 'img': 'img/ind-emi-12.webp', 'hero': 'img/h14-emi.webp'},
        'a-other.html': {'prods': [('media', 'felt'), ('media', 'alloy'), ('yarn', 'fiber'), ('yarn', 'thread'), ('yarn', 'cloth')], 'img': 'img/other-network.webp', 'hero': 'img/h14-other.webp'}}
 for _i in IND:
@@ -95,7 +100,7 @@ def ind_cards(i):
         label = k[2] if len(k) > 2 else p['name']
         out += f'''<article class="pc8 rv">
   <div class="im"><img loading="lazy" src="{k[4] if len(k) > 4 else p['img']}" alt="{label}"></div>
-  <div class="bd"><h3>{label}</h3><p>{k[3] if len(k) > 3 else INTRO[(d['key'], p['id'])]}</p></div>
+  <div class="bd"><h3 class="pn">{pname(label)}</h3><p>{k[3] if len(k) > 3 else INTRO[(d['key'], p['id'])]}</p></div>
 </article>'''
     return out
 
@@ -133,7 +138,7 @@ def rel_cards(i):
         fit = " contain" if p.get("fit") == "contain" else ""
         # 2026.12.04 甲方11.0 第1条：行业页的相关产品，简介完整展示，去掉「查看产品」，卡片不再跳转
         out += f'''<article class="rpc rpc-full rv"><div class="im{fit}"><img loading="lazy" src="{k[4] if len(k) > 4 else p['img']}" alt="{label}"></div>
-<div class="bd"><span class="cat">{d['cat']}</span><h3>{label}</h3><p>{k[3] if len(k) > 3 else INTRO[(d['key'], p['id'])]}</p></div></article>'''
+<div class="bd"><span class="cat">{d['cat']}</span><h3 class="pn">{pname(label)}</h3><p>{k[3] if len(k) > 3 else INTRO[(d['key'], p['id'])]}</p></div></article>'''
     return out
 
 

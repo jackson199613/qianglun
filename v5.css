@@ -592,3 +592,14 @@ main p,main li,main dd,main td,.ph-lead,.ph p,footer .fbrand p{text-align:justif
 @media (max-width:1240px){.util .wrap>span{display:none}.util .util-links{padding-left:0;border-left:0}}
 /* 2026.12.22 页脚公司名下方加口号「强纶新材 · 智造未来」 */
 footer .fbrand p.fslogan{font-family:"Noto Serif SC","Songti SC",serif;font-size:19px;font-weight:700;letter-spacing:.2em;margin:16px 0 4px;text-align:left;color:inherit}
+
+/* 2026.12.24 产品名「强纶·XXX」：金色标签 + 金色短线，与下方说明区分 */
+h3.pn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;position:relative;padding-bottom:14px!important;margin-bottom:16px!important;border-bottom:1px solid var(--line);line-height:1.4}
+h3.pn::after{content:"";position:absolute;left:0;bottom:-1px;width:46px;height:3px;border-radius:2px;background:var(--ygrad)}
+h3.pn .pnb{display:inline-block;padding:2px 10px 3px;border-radius:7px;background:var(--ygrad);color:var(--ink);font-size:.8em;font-weight:800;letter-spacing:.08em;box-shadow:0 6px 14px -8px rgba(255,180,0,.9)}
+h3.pn .pnd{font-style:normal;color:var(--gold-3);font-weight:900;margin:0 6px}
+.rpc h3.pn{padding-bottom:12px!important;margin-bottom:4px!important}
+/* 2026.12.24 质量体系页：四张证书（三体系 + 国军标） */
+.certs.certs4{grid-template-columns:repeat(4,1fr)!important}
+.certs.certs4{gap:10px!important}.certs.certs4 figure{padding-left:8px;padding-right:8px}.certs.certs4 figcaption{font-size:13px!important;line-height:1.6}.certs.certs4 small{font-size:11.5px;word-break:break-all}
+@media(max-width:900px){.certs.certs4{grid-template-columns:1fr 1fr!important}}
