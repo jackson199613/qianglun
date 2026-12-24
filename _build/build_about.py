@@ -23,7 +23,7 @@ w('about.html', head(
     "企业简介 | 福建强纶新材料股份有限公司",
     "强纶新材创立于2002年，坐落福建龙岩，2017年股改并新三板挂牌（872336）。国家级专精特新“小巨人”企业，聚焦滤材滤器、流体净化、电热材料、多孔材料、特种纺织五大方向。",
     "强纶新材,福建强纶,金属纤维企业,872336,专精特新小巨人,企业简介",
-    "about.html", schema=schema_org, og_img="img/about-aerial-v4.webp")
+    "about.html", schema=schema_org, og_img="img/about-aerial-v5.webp")
  + header('about.html')
  + crumb([("关于强纶", None)])
  + page_hero("01", "ABOUT", "企业简介",
@@ -52,7 +52,7 @@ w('about.html', head(
       <div class="abz-tx">
         <p>{P[4]}</p>
       </div>
-      <figure class="abz-im"><img src="img/about-aerial-v4.webp" alt="强纶新材厂区全景" loading="lazy"><figcaption>厂区全景</figcaption></figure>
+      <figure class="abz-im"><img src="img/about-aerial-v5.webp" alt="强纶新材厂区全景" loading="lazy"><figcaption>厂区全景</figcaption></figure>
     </div>
     <div class="abz-end rv">
       <p>{P[5]}</p>
