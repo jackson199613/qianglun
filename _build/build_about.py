@@ -135,19 +135,16 @@ w('manufacturing.html', head(
     <figure><img src="img/mfg-qc-office.webp" alt="质检与生产管理" loading="lazy"><figcaption>质检与生产管理</figcaption></figure>
   </div>
 
-  <div class="g2 wide" style="margin-top:90px">
-    <div class="prose rv">
-      <h3 style="margin-top:0">产品自制范围</h3>
-      <p>从纤维到成品的关键工序均在厂内完成：纤维制备、梳理成条、纺纱织造、无纺成毡、真空烧结、折波成型、骨架加工、焊接装配、压力试验与出厂检验。这保证了<strong>精度一致性</strong>与<strong>交期可控</strong>，也使非标定制成为常态能力而非例外。</p>
-      <h3>非标定制</h3>
-      <p>可按客户的过滤精度、使用温度、介质、尺寸与接口等参数定制；液体情况复杂的客户，公司可<strong>免费提供前期实验设备并派技术人员入厂试验</strong>，用实测数据确定方案后再定型。</p>
-    </div>
-    <div class="rv d1">
-      <div class="gal c3" style="grid-template-columns:1fr 1fr">
-        <figure><img src="img/mfg-cart-range.webp" alt="金属纤维烧结滤芯批量生产" loading="lazy"><figcaption>滤芯批量生产</figcaption></figure>
-        <figure><img src="img/media-fan-15.webp" alt="金属纤维烧结毡" loading="lazy"><figcaption>烧结毡</figcaption></figure>
-      </div>
-    </div>
+  <!-- 2026.12.25 客户：右侧两张图放大、下面留白太多 → 文字两栏在上，两张大图并排在下 -->
+  <div class="g2 mfg-tx" style="margin-top:90px">
+    <div class="prose rv"><h3 style="margin-top:0">产品自制范围</h3>
+      <p>从纤维到成品的关键工序均在厂内完成：纤维制备、梳理成条、纺纱织造、无纺成毡、真空烧结、折波成型、骨架加工、焊接装配、压力试验与出厂检验。这保证了<strong>精度一致性</strong>与<strong>交期可控</strong>，也使非标定制成为常态能力而非例外。</p></div>
+    <div class="prose rv d1"><h3 style="margin-top:0">非标定制</h3>
+      <p>可按客户的过滤精度、使用温度、介质、尺寸与接口等参数定制；液体情况复杂的客户，公司可<strong>免费提供前期实验设备并派技术人员入厂试验</strong>，用实测数据确定方案后再定型。</p></div>
+  </div>
+  <div class="gal mfg2 rv">
+    <figure class="wht"><img src="img/mfg-cart-range-w.webp" alt="金属纤维烧结滤芯批量生产" loading="lazy"><figcaption>滤芯批量生产</figcaption></figure>
+    <figure><img src="img/media-fan-15.webp" alt="金属纤维烧结毡" loading="lazy"><figcaption>烧结毡</figcaption></figure>
   </div>
 </div></section>"""
  + ENDCTA + footer())

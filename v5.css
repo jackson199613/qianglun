@@ -616,3 +616,11 @@ h3.pn .pnw.lg{font-size:.84em;padding-left:11px;padding-right:11px;letter-spacin
 .qcols{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important}
 @media(max-width:960px){.qcols{grid-template-columns:1fr!important}}
 @media(max-width:900px){.certs.certs4{grid-template-columns:1fr 1fr!important}}
+
+/* 2026.12.25 制造能力页：产品自制范围 / 非标定制 两栏文字 + 下方两张大图 */
+.mfg-tx{grid-template-columns:1fr 1fr!important;gap:56px;align-items:start}
+.gal.mfg2{grid-template-columns:1fr 1fr;gap:22px;margin-top:38px}
+.gal.mfg2 figure{position:relative;aspect-ratio:16/9;overflow:hidden;margin:0}
+.gal.mfg2 figure.wht{background:#fff;border:1px solid var(--line)}
+.gal.mfg2 figcaption{left:16px;bottom:16px;font-size:14.5px;padding:6px 16px}
+@media(max-width:860px){.mfg-tx{grid-template-columns:1fr!important;gap:26px}.gal.mfg2{grid-template-columns:1fr}}
