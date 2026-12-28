@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """强纶官网 · 公共页头/页脚/头部模板"""
 
-SITE = "https://qianglun.netlify.app"
+SITE = "https://www.qlfiber.com"
 TEL_RAW = "15359927344"
 TEL = "153 5992 7344"
 ADDR = "福建省龙岩市东肖镇经济技术开发区黄邦路 11 号"

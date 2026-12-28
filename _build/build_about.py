@@ -17,7 +17,7 @@ P = [
  "强纶坚持创新驱动发展，建有省级新型研发机构、省级企业技术中心、博士后创新实践基地等科研平台，配备高端精密检测设备，与同济大学、厦门大学、厦门理工学院等高校深化产学研协同创新。公司是全国颗粒表征与分检及筛网标委会委员单位，参与制修订 5 项国家标准、1 项行业标准，累计授权发明专利 12 项、实用新型专利 44 项、外观专利 2 项，构建起完整自主的产业链技术与生产服务体系。",
  "展望未来，公司坚持 “协调创新、联合创业、利益共享” 的经营理念，深耕先进金属功能新材料研发与产业化，着力发展新质生产力、助力区域和行业高质量发展。",
 ]
-schema_org = '{"@context":"https://schema.org","@type":"Organization","name":"福建强纶新材料股份有限公司","alternateName":["强纶新材","FUJIAN QL METAL FIBER CO., LTD"],"url":"%s/","logo":"https://qianglun.netlify.app/img/logo.png","foundingDate":"2002-12","numberOfEmployees":{"@type":"QuantitativeValue","value":200},"tickerSymbol":"872336","address":{"@type":"PostalAddress","streetAddress":"龙岩市东肖镇经济技术开发区黄邦路11号","addressLocality":"龙岩市","addressRegion":"福建省","addressCountry":"CN"},"telephone":"+86-15359927344","description":"专注金属功能纤维及制品研发生产的高新技术企业，国家级专精特新“小巨人”企业。"}' % SITE
+schema_org = '{"@context":"https://schema.org","@type":"Organization","name":"福建强纶新材料股份有限公司","alternateName":["强纶新材","FUJIAN QL METAL FIBER CO., LTD"],"url":"%s/","logo":"https://www.qlfiber.com/img/logo.png","foundingDate":"2002-12","numberOfEmployees":{"@type":"QuantitativeValue","value":200},"tickerSymbol":"872336","address":{"@type":"PostalAddress","streetAddress":"龙岩市东肖镇经济技术开发区黄邦路11号","addressLocality":"龙岩市","addressRegion":"福建省","addressCountry":"CN"},"telephone":"+86-15359927344","description":"专注金属功能纤维及制品研发生产的高新技术企业，国家级专精特新“小巨人”企业。"}' % SITE
 
 w('about.html', head(
     "企业简介 | 福建强纶新材料股份有限公司",

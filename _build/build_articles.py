@@ -249,7 +249,7 @@ for i, a in enumerate(ART):
     nav += '</nav>'
     sc = ('{"@context":"https://schema.org","@type":"TechArticle","headline":"%s","datePublished":"%s",'
           '"author":{"@type":"Organization","name":"福建强纶新材料股份有限公司"},'
-          '"publisher":{"@type":"Organization","name":"福建强纶新材料股份有限公司","logo":{"@type":"ImageObject","url":"https://qianglun.netlify.app/img/logo.png"}},'
+          '"publisher":{"@type":"Organization","name":"福建强纶新材料股份有限公司","logo":{"@type":"ImageObject","url":"https://www.qlfiber.com/img/logo.png"}},'
           '"image":"%s/%s","mainEntityOfPage":"%s/%s.html"}' % (a['title'].replace('"', "'"), a['date'], SITE, a['img'], SITE, a['slug']))
     w(f"{a['slug']}.html", head(
         f"{a['title']} | 技术专栏 — 强纶新材",

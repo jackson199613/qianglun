@@ -72,4 +72,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://qianglun.netlify.app/sitemap.xml
+Sitemap: https://www.qlfiber.com/sitemap.xml
