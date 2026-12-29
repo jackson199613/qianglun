@@ -24,7 +24,7 @@ IND = [
       claim="把金属<em>织进衣服里</em>",
       solh="可以水洗的纯金属线",  # 12.24 客户：应对方案标题换成一句亮点话
       pain="智能穿戴的发热与信号传输要求材料柔软、耐水洗、弯折寿命长，普通金属丝难以兼顾。",
-      sol="金属纤维可纺可织，制成导电纱、信号线、发热织物与吸音材料，兼具透气性与抗静电功能；公司金属纱线在电热面料领域应用广泛，发热服已用于冬奥会。",
+      sol="金属纤维可纺可织，制成导电纱、信号线、发热织物与吸音材料，兼具透气性与抗静电功能；公司金属纱线在电热面料领域应用广泛：可水洗的纯金属线供应给发热服制造商，这些制造商的发热服已用于冬奥会。",
       prods=[("金属纤维与纱线","p-yarn.html","金属纤维线、信号线、RFID 水洗标用线"),
              ("耐高温金属纤维制品","p-fabric.html","发热织物、机织布")],
       kpis=[("2","μm","纤维直径低至"),("316L","","标准材质")],
@@ -46,7 +46,7 @@ IND = [
       sol="强纶可提供铁铬铝、310S 等特种材质的金属纤维烧结毡，作为燃气燃烧器的多孔介质与表面燃烧材料，并可根据客户需求提供更多解决方案。",
       prods=[], kpis=[],
       cases="燃气燃烧器多孔介质、表面燃烧用金属纤维烧结体"),
- dict(f="a-hydrogen.html", en="HYDROGEN & FLOW BATTERY", zh="水电解制氢及液流电池集流体", img="img/ind-h2-12.webp", hero="",
+ dict(f="a-hydrogen.html", en="HYDROGEN & FLOW BATTERY", zh="水电解制氢及液流电池集流体", img="img/ind-h2-13.webp", hero="",
       claim="水电解制氢与液流电池的<em>金属纤维集流体</em>",
       solh="不只提供纤维毡，更为制氢储能定制集流体",  # 12.24 客户：应对方案标题换成一句亮点话
       pain="金属纤维烧结毡内部孔隙连通均匀、孔隙率高，同时具备金属的导电性能，可作为多孔导电材料使用。",
@@ -80,7 +80,7 @@ REL = {'a-filtration.html': {'prods': [('purify', 'tank'), ('purify', 'trough'),
        'a-textile.html': {'prods': [('yarn', 'thread'), ('yarn', 'spun'), ('yarn', 'coat')], 'img': 'img/ind-wear.webp', 'hero': 'img/h14-textile.webp'},
        'a-glass.html': {'prods': [('thermo', 'rope'), ('thermo', 'elastic'), ('thermo', 'braid')], 'img': 'img/sleeve-06-v2.webp', 'hero': 'img/h14-glass.webp'},
        'a-burner.html': {'prods': [('media', 'alloy', '强纶·特种材质烧结毡（铁铬铝、310S）', '以铁铬铝、310S 等特种材质制成的金属纤维烧结毡，适配高温氧化环境，用作燃气燃烧器的多孔介质与表面燃烧材料。')], 'img': 'img/ind-burner-13.webp', 'hero': 'img/h13-burner.webp'},
-       'a-hydrogen.html': {'prods': [('media', 'alloy', '强纶·特种材质烧结毡（镍、钛、铜毡）', '以镍、钛、铜等特种材质制成的金属纤维烧结毡，孔隙连通均匀、孔隙率高并具备金属导电性，用于制氢设备气体扩散层与液流电池集流体。', 'img/pc-media-alloy-h2.webp')], 'img': 'img/ind-h2-12.webp', 'hero': ''},
+       'a-hydrogen.html': {'prods': [('media', 'alloy', '强纶·特种材质烧结毡（镍、钛、铜毡）', '以镍、钛、铜等特种材质制成的金属纤维烧结毡，孔隙连通均匀、孔隙率高并具备金属导电性，用于制氢设备气体扩散层与液流电池集流体。', 'img/pc-media-alloy-h2.webp')], 'img': 'img/ind-h2-13.webp', 'hero': ''},
        'a-emi.html': {'prods': [('yarn', 'fiber'), ('yarn', 'tape')], 'img': 'img/ind-emi-12.webp', 'hero': 'img/h14-emi.webp'},
        'a-other.html': {'prods': [('media', 'felt'), ('media', 'alloy'), ('yarn', 'fiber'), ('yarn', 'thread'), ('yarn', 'cloth')], 'img': 'img/other-network.webp', 'hero': 'img/h14-other.webp'}}
 for _i in IND:
