@@ -55,6 +55,9 @@ def pcards(ds):
   <div class="im"><img loading="lazy" src="{p['img']}" alt="{p['name']}"></div>
   <div class="bd"><h3 class="pn">{pname(p['name'])}</h3>{spec_html(d['key'], p['id'])}</div>
 </article>'''
+        # 2026.12.31 客户：滤芯分类 5 个产品，第 6 格空着，放一块「新材料，无限可能」
+        if d["key"] == "machining":
+            out += '''<aside class="pc8 pcslo rv" aria-label="新材料，无限可能"><div class="slo"><i class="en">NEW MATERIALS</i><b>新材料</b><span class="ln"></span><b class="g">无限可能</b><i class="en2">QL METAL FIBER</i></div></aside>'''
     return out
 
 

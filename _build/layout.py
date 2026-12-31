@@ -22,7 +22,7 @@ NAV = [
     ("应用领域", "applications.html", [("过滤分离", "a-filtration.html"), ("功能纺织与智能穿戴", "a-textile.html"), ("玻璃制造", "a-glass.html"),
                                 ("燃烧器用多孔材料", "a-burner.html"), ("水电解制氢及液流电池集流体", "a-hydrogen.html"), ("电磁屏蔽与防静电", "a-emi.html"), ("其他应用", "a-other.html")]),  # 10.01 第2条
     ("科研创新", "rd.html", [("科研总览", "rd.html"), ("研发中心与实验室", "lab.html"), ("检测能力", "testing.html"),
-                         ("专利与标准", "patents.html"), ("产学研合作", "coop.html"), ("科研成果", "achievements.html")]),
+                         ("专利与标准", "patents.html"), ("研发团队", "team.html"), ("科研成果", "achievements.html")]),
     ("技术支持", "selector.html", [("选型指南", "selector.html"), ("技术文章", "insights.html"), ("常见问题", "faq.html"), ("名词解释", "glossary.html")]),
     ("新闻动态", "news.html", []),
     ("联系我们", "contact.html", [("联系方式", "contact.html"), ("样品申请", "sample.html"), ("人才招聘", "jobs.html")]),

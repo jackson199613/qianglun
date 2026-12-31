@@ -33,7 +33,7 @@ INQ_FORM = QL_DOCS_JS + """<form class="form" id="inqForm" name="inquiry" method
   <label>过滤精度
     <select name="acc"><option>粗滤 · &gt; 20 μm</option><option>中精度 · 5 – 20 μm</option><option>高精度 · &lt; 5 μm</option><option>不确定</option></select></label>
   <label>处理流量<input name="flow" placeholder="例如 15 m³/h"></label>
-  <label class="full">上传图纸或参数文件<input name="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.dwg,.zip,.rar,.jpg,.png" multiple></label>
+  <label class="full upl">上传图纸或参数文件<span class="uplh">支持 PDF、Word、Excel、DWG、图片与压缩包，可多选</span><input name="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.dwg,.zip,.rar,.jpg,.png" multiple></label>
   <label class="full">补充说明<textarea name="msg" placeholder="现用滤材型号、设备接口、更换周期、遇到的问题等"></textarea></label>
   <button class="pill pill-ink" type="submit">提交询盘<svg class="i"><use href="#i-arrow"/></svg></button>
   <p class="ok" id="inqOk"></p>
@@ -177,7 +177,7 @@ w('sample.html', head(
         <label>规格 / 型号<input name="spec" placeholder="例如 25KIA3，或现用型号"></label>
         <label class="full">用途与应用场景<textarea name="use" placeholder="介质、温度、压力、精度要求，以及希望验证的内容"></textarea></label>
         <label class="full">收件信息 *<textarea name="addr" required placeholder="收件人、电话、详细地址"></textarea></label>
-        <label class="full">上传图纸或参数文件<input name="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.dwg,.zip,.rar,.jpg,.png" multiple></label>
+        <label class="full upl">上传图纸或参数文件<span class="uplh">支持 PDF、Word、Excel、DWG、图片与压缩包，可多选</span><input name="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.dwg,.zip,.rar,.jpg,.png" multiple></label>
         <button class="pill pill-ink" type="submit">提交申请<svg class="i"><use href="#i-arrow"/></svg></button>
         <p class="ok" id="smpOk"></p>
       </form>

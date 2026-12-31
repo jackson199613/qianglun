@@ -124,7 +124,7 @@ html = head(
     <div>
       <div class="kick cn">强纶新材 · 智造未来</div>
       <h1><em>金属纤维制品</em><br>领跑者</h1>
-      <p class="lead">二十余年专注金属纤维及其制品。从一根金属纤维，到烧结毡、滤芯滤片、金属纤维纱/线与成套净化装备，服务化纤与薄膜、石油化工、冶金、新能源、环保、玻璃制造、汽车、电子通讯与航空航天等行业。</p>
+      <p class="lead">二十余年专注金属纤维及其制品，参与制定多项国家标准和行业标准。从一根金属纤维，到烧结毡、滤芯滤片、金属纤维纱/线与成套净化装备，服务化纤与薄膜、石油化工、冶金、新能源、环保、玻璃制造、汽车、电子通讯与航空航天等行业，产品远销全球。</p>
       <div class="ctas">
         <a class="pill pill-gold" href="#industry">按行业找产品{ARW}</a>
         <a class="pill pill-line" href="products.html">产品中心</a>
@@ -186,7 +186,7 @@ html = head(
         <a href="patents.html"><b class="num">62<sup>项</sup></b><span>授权专利</span></a>
         <a href="lab.html"><b class="num">3<sup>项</sup></b><span>省级研发平台</span></a>
         <a href="patents.html"><b class="num">5<sup>+1</sup></b><span>参与制修订国家 / 行业标准</span></a>
-        <a href="coop.html"><b class="num">12<sup>项</sup></b><span>产学研合作</span></a>
+        <a href="team.html#coop"><b class="num">12<sup>项</sup></b><span>产学研合作</span></a>
       </div>
       <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a class="pill pill-gold" href="rd.html">进入科研创新{ARW}</a><a class="pill pill-line" href="lab.html">研发中心与实验室</a></div>
     </div>

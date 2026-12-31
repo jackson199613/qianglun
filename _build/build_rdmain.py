@@ -81,7 +81,7 @@ html = head(
 <section class="sec"><div class="wrap">
   <div class="sh rv"><h2>产学研<em>合作</em></h2><p>与多所高校及科研院所保持长期合作，既有联合攻关的课题，也有共建平台与实践基地。</p></div>
   <div class="unis rv">{"".join(f"<span>{u}</span>" for u in UNIS)}</div>
-  <div style="margin-top:24px"><a class="pill pill-line" href="coop.html">产学研合作详情{ARW}</a><a class="pill pill-line" style="margin-left:10px" href="achievements.html">科研成果</a></div>
+  <div style="margin-top:24px"><a class="pill pill-line" href="team.html">研发团队{ARW}</a><a class="pill pill-line" style="margin-left:10px" href="achievements.html">科研成果</a></div>
 </div></section>
 
 <section class="sec alt"><div class="wrap">

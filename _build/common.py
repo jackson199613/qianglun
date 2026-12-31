@@ -26,7 +26,7 @@ def anav(i):
     return _ABOUT_NAV.format(**{f'a{k}': ('on' if k == i else '') for k in range(7)})
 
 _RD_NAV = """<nav class="pillbar" style="margin-top:0">
-<a class="pb {a0}" href="rd.html">科研总览</a><a class="pb {a2}" href="lab.html">研发中心与实验室</a><a class="pb {a3}" href="testing.html">检测能力</a><a class="pb {a4}" href="patents.html">专利与标准</a><a class="pb {a5}" href="coop.html">产学研合作</a><a class="pb {a6}" href="achievements.html">科研成果</a></nav>"""
+<a class="pb {a0}" href="rd.html">科研总览</a><a class="pb {a2}" href="lab.html">研发中心与实验室</a><a class="pb {a3}" href="testing.html">检测能力</a><a class="pb {a4}" href="patents.html">专利与标准</a><a class="pb {a5}" href="team.html">研发团队</a><a class="pb {a6}" href="achievements.html">科研成果</a></nav>"""
 def rnav(i):
     return _RD_NAV.format(**{f'a{k}': ('on' if k == i else '') for k in range(7)})
 
